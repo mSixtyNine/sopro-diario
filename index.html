@@ -785,13 +785,11 @@
     // =========================================================================
     function build100Stages() {
       const stages = [];
-      const keys = ['Dó M', 'Fá M', 'Si♭ M', 'Sol M', 'Mi♭ M', 'Ré M', 'Lá♭ M', 'Lá M', 'Ré♭ M', 'Mi M', 'Si m', 'Dó♯ m'];
 
       for (let i = 1; i <= 100; i++) {
         const phaseId = Math.ceil(i / 20);
         const phase = PHASES[phaseId - 1];
         const code = `${phase.codePrefix}-${String(i).padStart(3, '0')}`;
-        const key = keys[(i - 1) % keys.length];
 
         // Área 1: Aquecimento (Stamp / Rippas / Plog)
         const wBooks = ['Stamp', 'Rippas', 'Plog_Method'];
@@ -848,19 +846,19 @@
         if (phaseId === 1) {
           a5Book = i % 2 === 0 ? 'Vizzutti_Bk2' : 'Clarke';
           a5Page = a5Book === 'Vizzutti_Bk2' ? (51 + (i % 15)) : (4 + (i % 10));
-          a5Title = a5Book === 'Vizzutti_Bk2' ? `Vizzutti Bk 2: Escalas ${key} (p. ${a5Page})` : `Clarke: First Study — ${key} (p. ${a5Page})`;
+          a5Title = a5Book === 'Vizzutti_Bk2' ? `Vizzutti Bk 2: Escalas (p. ${a5Page})` : `Clarke: First Study (p. ${a5Page})`;
         } else if (phaseId === 2) {
           a5Book = i % 2 === 0 ? 'Clarke' : 'Vizzutti_Bk2';
           a5Page = a5Book === 'Clarke' ? (10 + (i % 18)) : (7 + (i % 20));
-          a5Title = a5Book === 'Clarke' ? `Clarke: Technical Study #${Math.min(10, 2 + Math.floor((i - 20) / 4))}` : `Vizzutti Bk 2: Intervalos ${key} (p. ${a5Page})`;
+          a5Title = a5Book === 'Clarke' ? `Clarke: Technical Study #${Math.min(10, 2 + Math.floor((i - 20) / 4))}` : `Vizzutti Bk 2: Intervalos (p. ${a5Page})`;
         } else if (phaseId === 3) {
           a5Book = i % 3 === 0 ? 'Sachse' : (i % 2 === 0 ? 'Clarke' : 'Vizzutti_Bk2');
           a5Page = a5Book === 'Sachse' ? (3 + (i - 40)) : (a5Book === 'Clarke' ? (18 + (i % 20)) : (19 + (i % 28)));
-          a5Title = a5Book === 'Sachse' ? `Sachse: Transposição Estudo #${Math.max(1, i - 40)}` : (a5Book === 'Clarke' ? `Clarke: Study #${Math.min(10, 4 + Math.floor((i - 40) / 4))}` : `Vizzutti Bk 2: Acordes ${key} (p. ${a5Page})`);
+          a5Title = a5Book === 'Sachse' ? `Sachse: Transposição Estudo #${Math.max(1, i - 40)}` : (a5Book === 'Clarke' ? `Clarke: Study #${Math.min(10, 4 + Math.floor((i - 40) / 4))}` : `Vizzutti Bk 2: Acordes (p. ${a5Page})`);
         } else {
           a5Book = i % 2 === 0 ? 'Sachse' : 'Clarke';
           a5Page = a5Book === 'Sachse' ? (25 + (i - 60)) : (25 + (i % 24));
-          a5Title = a5Book === 'Sachse' ? `Sachse: Transposição Avançada #${Math.min(100, i)}` : `Clarke: Velocidade & Escalas — ${key} (p. ${a5Page})`;
+          a5Title = a5Book === 'Sachse' ? `Sachse: Transposição Avançada #${Math.min(100, i)}` : `Clarke: Velocidade & Escalas (p. ${a5Page})`;
         }
 
         // Área 6: Estudo / Melodia / Repertório
@@ -905,7 +903,7 @@
           id: i,
           code,
           phaseId,
-          title: `Etapa ${i}: ${phase.title} — ${key}`,
+          title: `Etapa ${i}: ${phase.title}`,
           subStages
         });
       }
