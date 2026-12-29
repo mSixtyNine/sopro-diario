@@ -113,6 +113,10 @@
 
             <!-- Botões rápidos mobile -->
             <div class="flex lg:hidden items-center gap-1.5">
+              <button type="button" onclick="openAuthModal('profile')" class="w-9 h-9 rounded-xl bg-slate-800 border border-amber-400/40 overflow-hidden flex items-center justify-center shrink-0" title="Perfil e Avatar">
+                <span id="header-user-avatar-mobile" class="w-8 h-8 flex items-center justify-center"></span>
+              </button>
+              <button type="button" onclick="openAuthModal('login')" class="px-2 py-2 rounded-xl bg-slate-800 border border-slate-700 text-[11px] font-bold text-sky-300" title="Trocar utilizador">⇄</button>
               <button id="btn-install-pwa-mobile" onclick="installPWA()" class="hidden items-center gap-1 px-2.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 transition" title="Instalar App">
                 📲
               </button>
@@ -145,6 +149,15 @@
 
           <!-- Botões rápidos desktop -->
           <div class="hidden lg:flex items-center gap-2">
+            <button type="button" onclick="openAuthModal('profile')" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-left transition" title="Editar perfil e avatar">
+              <span id="header-user-avatar" class="w-7 h-7 rounded-lg bg-slate-900 border border-amber-400/40 overflow-hidden flex items-center justify-center shrink-0"></span>
+              <span class="leading-tight">
+                <span id="header-user-name" class="block text-xs font-bold text-white max-w-[110px] truncate">Convidado</span>
+                <span id="header-user-age" class="block text-[10px] text-slate-400">--</span>
+              </span>
+            </button>
+            <button type="button" onclick="openAuthModal('login')" class="px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 hover:border-sky-400/50 text-xs font-semibold text-sky-300 transition" title="Trocar de utilizador">Trocar</button>
+            <button type="button" onclick="logoutCurrentUser()" class="px-2.5 py-2 rounded-xl bg-slate-800 border border-slate-700 hover:border-red-400/50 text-xs font-semibold text-red-300 transition" title="Terminar sessão">Sair</button>
             <button id="btn-install-pwa" onclick="installPWA()" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold shadow-lg shadow-emerald-500/20 transition" title="Instalar App">
               📲 Instalar
             </button>
@@ -549,6 +562,169 @@
     </div>
   </div>
 
+  <!-- MODAL: REGISTO / LOGIN / PERFIL DE UTILIZADOR -->
+  <div id="auth-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl my-auto">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-slate-800 border-b border-slate-700">
+        <div class="flex items-center gap-2">
+          <button type="button" id="auth-tab-login" onclick="setAuthModalTab('login')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition">Entrar</button>
+          <button type="button" id="auth-tab-register" onclick="setAuthModalTab('register')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition">Registar Utilizador</button>
+          <button type="button" id="auth-tab-recover" onclick="setAuthModalTab('recover')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition">Recuperar Palavra-passe</button>
+          <button type="button" id="auth-tab-profile" onclick="setAuthModalTab('profile')" class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition">Editar Perfil</button>
+        </div>
+        <button type="button" id="auth-close-btn" onclick="closeAuthModal()" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-bold">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- LOGIN -->
+        <form id="auth-login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-white">Entrar na sua conta</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Cada utilizador tem progresso, XP, peças extra e prémios isolados.</p>
+          </div>
+          <div id="auth-saved-users-wrap" class="hidden space-y-1.5">
+            <label class="text-xs font-semibold text-slate-400 block">Perfis neste dispositivo (clique para preencher)</label>
+            <div id="auth-saved-users-list" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Utilizador (user)</label>
+              <input id="login-username" type="text" required autocomplete="username" placeholder="ex: joao.sopro" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Palavra-passe (password)</label>
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
+            </div>
+          </div>
+          <p id="auth-login-error" class="text-xs text-red-400 font-semibold hidden"></p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <div class="flex flex-wrap items-center gap-4">
+              <button type="button" onclick="setAuthModalTab('register')" class="text-xs font-semibold text-sky-300 hover:underline">Ainda não tem conta? Criar novo utilizador</button>
+              <button type="button" onclick="setAuthModalTab('recover')" class="text-xs font-semibold text-amber-300 hover:underline">Esqueceu a palavra-passe?</button>
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">Entrar</button>
+          </div>
+        </form>
+
+        <!-- RECUPERAR PALAVRA-PASSE POR EMAIL -->
+        <form id="auth-recover-form" onsubmit="handleRecoverSubmit(event)" class="hidden space-y-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-white">Recuperar palavra-passe</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Verifique o utilizador e o email associado para definir uma nova palavra-passe (localmente neste dispositivo).</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Utilizador (user) *</label>
+              <input id="rec-username" type="text" required autocomplete="username" placeholder="ex: joao.sopro" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Email associado *</label>
+              <input id="rec-email" type="email" required autocomplete="email" placeholder="ex: joao@exemplo.pt" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Nova palavra-passe *</label>
+              <input id="rec-new-password" type="password" required minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
+            </div>
+          </div>
+          <p id="auth-recover-error" class="text-xs text-red-400 font-semibold hidden"></p>
+          <p id="auth-recover-success" class="text-xs text-emerald-400 font-semibold hidden"></p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button type="button" onclick="setAuthModalTab('login')" class="text-xs font-semibold text-sky-300 hover:underline">← Voltar ao login</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">Redefinir Palavra-passe</button>
+          </div>
+        </form>
+
+        <!-- REGISTO / EDITAR PERFIL -->
+        <form id="auth-profile-form" onsubmit="handleProfileSubmit(event)" class="hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-950/70 border border-slate-800 rounded-2xl p-4">
+            <div class="flex items-center gap-4">
+              <div id="avatar-preview-box" class="w-20 h-20 rounded-2xl bg-slate-800 border-2 border-amber-400/60 overflow-hidden flex items-center justify-center shrink-0 shadow-lg"></div>
+              <div>
+                <h3 id="profile-form-heading" class="text-lg font-extrabold text-white">Criar Novo Utilizador</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Personalize o avatar (sexo, forma do rosto, cabelo e constituição) e data de nascimento.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Utilizador (user) *</label>
+              <input id="reg-username" type="text" required autocomplete="username" placeholder="ex: maria.trompete" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Email de recuperação *</label>
+              <input id="reg-email" type="email" required autocomplete="email" placeholder="ex: maria@exemplo.pt" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
+            </div>
+            <div id="reg-password-wrap">
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Palavra-passe (password) *</label>
+              <input id="reg-password" type="password" required minlength="4" autocomplete="new-password" placeholder="Mínimo 4 caracteres" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Data de nascimento *</label>
+              <input id="reg-birthdate" type="date" required class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Sexo</label>
+              <select id="reg-sex" onchange="syncAvatarPreviewFromInputs()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="feminino">Feminino</option>
+                <option value="masculino">Masculino</option>
+                <option value="neutro">Neutro / Não especificado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Forma do rosto</label>
+              <select id="reg-face-shape" onchange="syncAvatarPreviewFromInputs()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="oval">Oval</option>
+                <option value="round">Redondo</option>
+                <option value="square">Quadrado</option>
+                <option value="heart">Coração / Triangular</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Tipo de cabelo</label>
+              <select id="reg-hair-type" onchange="syncAvatarPreviewFromInputs()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="short">Curto</option>
+                <option value="medium">Médio</option>
+                <option value="long">Comprido</option>
+                <option value="curly">Encaracolado</option>
+                <option value="bun">Apanhado / Coque</option>
+                <option value="bald">Raspado / Careca</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Constituição física</label>
+              <select id="reg-build" onchange="syncAvatarPreviewFromInputs()" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="slim">Magra / Esguia</option>
+                <option value="average">Média / Atlética</option>
+                <option value="broad">Robusta / Larga</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Tom de pele</label>
+              <div id="reg-skin-swatches" class="flex items-center gap-2 pt-1"></div>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-300 block mb-1">Cor do cabelo</label>
+              <div id="reg-hair-swatches" class="flex items-center gap-2 pt-1"></div>
+            </div>
+          </div>
+
+          <p id="auth-profile-error" class="text-xs text-red-400 font-semibold hidden"></p>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button type="button" onclick="randomizeAvatarInputs()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300">🎲 Aleatório</button>
+            <button type="submit" id="profile-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">Criar Conta</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
   <div id="print-report"></div>
 
@@ -557,27 +733,27 @@
     // 1. BIBLIOTECA COMPLETA DOS 21 LIVROS PDF (SEM BOLVIN / ARBAN MANUAL)
     // =========================================================================
     const BOOKS = [
-      { id: 'Vizzutti_Bk1', url: './pdf/vizzutti_bk1.pdf', name: 'Vizzutti - Trumpet Method_Bk1 - Technical Studies.pdf', short: 'Vizzutti Bk 1', author: 'Allen Vizzutti', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Notas Longas p. 7 • Lip Flex p. 15 • Técnica p. 32' },
-      { id: 'Vizzutti_Bk2', url: './pdf/vizzutti_bk2.pdf', name: 'Vizzutti - Trumpet Method_Bk2 - Harmonic Studies.pdf', short: 'Vizzutti Bk 2', author: 'Allen Vizzutti', area: 'Escalas & Técnica', levels: 'Interm. / Avançado', note: 'Intervalos p. 7 • Acordes p. 19 • Escalas p. 51' },
-      { id: 'Vizzutti_Bk3', url: './pdf/vizzutti_bk3.pdf', name: 'Vizzutti - Trumpet Method_Bk3 - Melodic Studies.pdf', short: 'Vizzutti Bk 3', author: 'Allen Vizzutti', area: 'Estudo / Melodia', levels: 'Interm. / Virtuoso', note: 'Interm. p. 7 • Vocalise p. 12 • Duetos p. 34' },
-      { id: 'Plog_Method', url: './pdf/plog_method.pdf', name: 'Plog - Method for trumpet Books 1234567.pdf', short: 'Plog Method (1–7)', author: 'Anthony Plog', area: 'Aquecimento & Técnica', levels: 'Todos os Níveis', note: 'Livros 1 a 7 integrados (ajustável com ✎)' },
-      { id: 'Nathan_OST', url: './pdf/nathan_ost.pdf', name: 'Nathan OST - Complete Studies.pdf', short: 'Nathan Ost Complete', author: 'Nathan Ost', area: 'Estudo / Repertório', levels: 'Inic. / Avançado', note: 'Early p. 5 • Char. p. 15 • Lyrical p. 38 • Min. p. 54' },
-      { id: 'Stamp', url: './pdf/stamp.pdf', name: 'James Stamp - Warm-ups and studies for Trumpet.pdf', short: 'James Stamp', author: 'James Stamp', area: 'Aquecimento & Som', levels: 'Todos os Níveis', note: 'Bending, bocal e exercícios de aquecimento' },
-      { id: 'Rippas', url: './pdf/rippas.pdf', name: 'Claude Rippas - Playing from the middle.pdf', short: 'Claude Rippas', author: 'Claude Rippas', area: 'Aquecimento & Centro', levels: 'Todos os Níveis', note: 'Foco no registo médio e estabilidade' },
-      { id: 'Arban', url: './pdf/arban.pdf', name: 'Arban - Complete Conservatory Method for Trumpet.pdf', short: 'Arban Complete', author: 'Jean-Baptiste Arban', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Método completo de conservatório' },
-      { id: 'Clarke', url: './pdf/clarke.pdf', name: 'Clarke - Technical Studies for the Cornet.pdf', short: 'Clarke Technical', author: 'Herbert L. Clarke', area: 'Escalas & Técnica', levels: 'Interm. / Virtuoso', note: 'Estudos 1–10 de fluidez e agilidade' },
-      { id: 'Cichowicz', url: './pdf/cichowicz.pdf', name: 'Cichowicz - Flow Studies.pdf', short: 'Cichowicz Flow Studies', author: 'Vincent Cichowicz', area: 'Som & Notas Longas', levels: 'Todos os Níveis', note: 'VC I: p. 11–20 • VC II: p. 21–29' },
-      { id: 'Bai_Lin', url: './pdf/bai_lin.pdf', name: 'Bai-Lin - Lip Flexibilities.pdf', short: 'Bai Lin Flexibilities', author: 'Bai Lin', area: 'Flexibilidade (Lip Slurs)', levels: 'Todos os Níveis', note: 'Ex. 1–40: p. 7–40' },
-      { id: 'Schlossberg', url: './pdf/schlossberg.pdf', name: 'Schlossberg - Daily Drill and Technical Studies for Trumpet.pdf', short: 'Schlossberg Drills', author: 'Max Schlossberg', area: 'Som & Flexibilidade', levels: 'Todos os Níveis', note: 'Drills I–VIII: p. 7–64' },
-      { id: 'Irons', url: './pdf/irons.pdf', name: 'Earl Irons - 27 Groups of Exercises.pdf', short: 'Earl Irons (27 Groups)', author: 'Earl D. Irons', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Avançado', note: '27 grupos progressivos de flexibilidade' },
-      { id: 'Brandt', url: './pdf/brandt.pdf', name: 'Brandt - Etudes for Trumpet.pdf', short: 'Vassily Brandt Etudes', author: 'Vassily Brandt', area: 'Estudo / Repertório', levels: 'Avançado / Virtuoso', note: '34 Estudos de Orquestra e Últimos Estudos' },
-      { id: 'Charlier', url: './pdf/charlier.pdf', name: 'Theo Charlier - 36 Etudes Trascendantes.pdf', short: 'Charlier (36 Etudes)', author: 'Theo Charlier', area: 'Estudo / Repertório', levels: 'Virtuoso / Profissional', note: '36 Estudos Transcendentes' },
-      { id: 'Collin', url: './pdf/collin.pdf', name: 'Colin - Advanced Lip Flexibilities.pdf', short: 'Charles Collin', author: 'Charles Colin', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Virtuoso', note: 'Flexibilidades avançadas Vol. 1–3' },
-      { id: 'Getchell_Bk1', url: './pdf/getchell_bk1.pdf', name: 'Getchell - Practical Studies - Book 1.pdf', short: 'Getchell Book 1', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: 'Estudos 1–64: p. 3–27' },
-      { id: 'Getchell_Bk2', url: './pdf/getchell_bk2.pdf', name: 'Getchell - Practical Studies - Book 2.pdf', short: 'Getchell Book 2', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Intermediário', note: 'Estudos 65–120' },
-      { id: 'Hering', url: './pdf/hering.pdf', name: 'Sigmund Hering - Forty Progressive Etudes for Trumpet.pdf', short: 'Sigmund Hering (40)', author: 'Sigmund Hering', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: '40 Estudos Progressivos' },
-      { id: 'Concone', url: './pdf/concone.pdf', name: 'Concone - Lyrical Studies for trumpet.pdf', short: 'Concone Lyrical', author: 'Giuseppe Concone', area: 'Estudo / Melodia', levels: 'Inic. / Avançado', note: 'Estudos 1–32: p. 2–35' },
-      { id: 'Sachse', url: './pdf/sachse.pdf', name: 'Sachse - 100 Transposition Studies.pdf', short: 'Sachse (100 Transp.)', author: 'Ernst Sachse', area: 'Escalas & Técnica', levels: 'Avançado / Virtuoso', note: '100 Estudos de Transposição' }
+      { id: 'Vizzutti_Bk1', url: './pdfs/vizzutti_bk1.pdf', name: 'Vizzutti - Trumpet Method_Bk1 - Technical Studies.pdf', short: 'Vizzutti Bk 1', author: 'Allen Vizzutti', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Notas Longas p. 7 • Lip Flex p. 15 • Técnica p. 32' },
+      { id: 'Vizzutti_Bk2', url: './pdfs/vizzutti_bk2.pdf', name: 'Vizzutti - Trumpet Method_Bk2 - Harmonic Studies.pdf', short: 'Vizzutti Bk 2', author: 'Allen Vizzutti', area: 'Escalas & Técnica', levels: 'Interm. / Avançado', note: 'Intervalos p. 7 • Acordes p. 19 • Escalas p. 51' },
+      { id: 'Vizzutti_Bk3', url: './pdfs/vizzutti_bk3.pdf', name: 'Vizzutti - Trumpet Method_Bk3 - Melodic Studies.pdf', short: 'Vizzutti Bk 3', author: 'Allen Vizzutti', area: 'Estudo / Melodia', levels: 'Interm. / Virtuoso', note: 'Interm. p. 7 • Vocalise p. 12 • Duetos p. 34' },
+      { id: 'Plog_Method', url: './pdfs/plog_method.pdf', name: 'Plog - Method for trumpet Books 1234567.pdf', short: 'Plog Method (1–7)', author: 'Anthony Plog', area: 'Aquecimento & Técnica', levels: 'Todos os Níveis', note: 'Livros 1 a 7 integrados (ajustável com ✎)' },
+      { id: 'Nathan_OST', url: './pdfs/nathan_ost.pdf', name: 'Nathan OST - Complete Studies.pdf', short: 'Nathan Ost Complete', author: 'Nathan Ost', area: 'Estudo / Repertório', levels: 'Inic. / Avançado', note: 'Early p. 5 • Char. p. 15 • Lyrical p. 38 • Min. p. 54' },
+      { id: 'Stamp', url: './pdfs/stamp.pdf', name: 'James Stamp - Warm-ups and studies for Trumpet.pdf', short: 'James Stamp', author: 'James Stamp', area: 'Aquecimento & Som', levels: 'Todos os Níveis', note: 'Bending, bocal e exercícios de aquecimento' },
+      { id: 'Rippas', url: './pdfs/rippas.pdf', name: 'Claude Rippas - Playing from the middle.pdf', short: 'Claude Rippas', author: 'Claude Rippas', area: 'Aquecimento & Centro', levels: 'Todos os Níveis', note: 'Foco no registo médio e estabilidade' },
+      { id: 'Arban', url: './pdfs/arban.pdf', name: 'Arban - Complete Conservatory Method for Trumpet.pdf', short: 'Arban Complete', author: 'Jean-Baptiste Arban', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Método completo de conservatório' },
+      { id: 'Clarke', url: './pdfs/clarke.pdf', name: 'Clarke - Technical Studies for the Cornet.pdf', short: 'Clarke Technical', author: 'Herbert L. Clarke', area: 'Escalas & Técnica', levels: 'Interm. / Virtuoso', note: 'Estudos 1–10 de fluidez e agilidade' },
+      { id: 'Cichowicz', url: './pdfs/cichowicz.pdf', name: 'Cichowicz - Flow Studies.pdf', short: 'Cichowicz Flow Studies', author: 'Vincent Cichowicz', area: 'Som & Notas Longas', levels: 'Todos os Níveis', note: 'VC I: p. 11–20 • VC II: p. 21–29' },
+      { id: 'Bai_Lin', url: './pdfs/bai_lin.pdf', name: 'Bai-Lin - Lip Flexibilities.pdf', short: 'Bai Lin Flexibilities', author: 'Bai Lin', area: 'Flexibilidade (Lip Slurs)', levels: 'Todos os Níveis', note: 'Ex. 1–40: p. 7–40' },
+      { id: 'Schlossberg', url: './pdfs/schlossberg.pdf', name: 'Schlossberg - Daily Drill and Technical Studies for Trumpet.pdf', short: 'Schlossberg Drills', author: 'Max Schlossberg', area: 'Som & Flexibilidade', levels: 'Todos os Níveis', note: 'Drills I–VIII: p. 7–64' },
+      { id: 'Irons', url: './pdfs/irons.pdf', name: 'Earl Irons - 27 Groups of Exercises.pdf', short: 'Earl Irons (27 Groups)', author: 'Earl D. Irons', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Avançado', note: '27 grupos progressivos de flexibilidade' },
+      { id: 'Brandt', url: './pdfs/brandt.pdf', name: 'Brandt - Etudes for Trumpet.pdf', short: 'Vassily Brandt Etudes', author: 'Vassily Brandt', area: 'Estudo / Repertório', levels: 'Avançado / Virtuoso', note: '34 Estudos de Orquestra e Últimos Estudos' },
+      { id: 'Charlier', url: './pdfs/charlier.pdf', name: 'Theo Charlier - 36 Etudes Trascendantes.pdf', short: 'Charlier (36 Etudes)', author: 'Theo Charlier', area: 'Estudo / Repertório', levels: 'Virtuoso / Profissional', note: '36 Estudos Transcendentes' },
+      { id: 'Collin', url: './pdfs/collin.pdf', name: 'Colin - Advanced Lip Flexibilities.pdf', short: 'Charles Collin', author: 'Charles Colin', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Virtuoso', note: 'Flexibilidades avançadas Vol. 1–3' },
+      { id: 'Getchell_Bk1', url: './pdfs/getchell_bk1.pdf', name: 'Getchell - Practical Studies - Book 1.pdf', short: 'Getchell Book 1', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: 'Estudos 1–64: p. 3–27' },
+      { id: 'Getchell_Bk2', url: './pdfs/getchell_bk2.pdf', name: 'Getchell - Practical Studies - Book 2.pdf', short: 'Getchell Book 2', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Intermediário', note: 'Estudos 65–120' },
+      { id: 'Hering', url: './pdfs/hering.pdf', name: 'Sigmund Hering - Forty Progressive Etudes for Trumpet.pdf', short: 'Sigmund Hering (40)', author: 'Sigmund Hering', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: '40 Estudos Progressivos' },
+      { id: 'Concone', url: './pdfs/concone.pdf', name: 'Concone - Lyrical Studies for trumpet.pdf', short: 'Concone Lyrical', author: 'Giuseppe Concone', area: 'Estudo / Melodia', levels: 'Inic. / Avançado', note: 'Estudos 1–32: p. 2–35' },
+      { id: 'Sachse', url: './pdfs/sachse.pdf', name: 'Sachse - 100 Transposition Studies.pdf', short: 'Sachse (100 Transp.)', author: 'Ernst Sachse', area: 'Escalas & Técnica', levels: 'Avançado / Virtuoso', note: '100 Estudos de Transposição' }
     ];
 
     // =========================================================================
@@ -757,8 +933,433 @@
     // =========================================================================
     // 4. ESTADO PERSISTENTE (localStorage: sopro_diario_state_v6)
     // =========================================================================
-    const STORAGE_KEY = 'sopro_diario_state_v6';
-    const pdftore = {};
+    const STORAGE_KEY_PREFIX = 'sopro_diario_state_v6_user_';
+    const USERS_REGISTRY_KEY = 'sopro_diario_users_v1';
+    const SESSION_USER_KEY = 'sopro_diario_session_user_v1';
+    let STORAGE_KEY = STORAGE_KEY_PREFIX + 'guest';
+    const pdfStore = {};
+
+    const SKIN_COLORS = ['#fde6d8', '#f3c6a5', '#dfa278', '#b87a52', '#7c4d32', '#4a2e1f'];
+    const HAIR_COLORS = ['#1e1b18', '#4a2c18', '#7c4a21', '#b45309', '#d97706', '#94a3b8', '#e2e8f0', '#991b1b'];
+    let draftAvatar = { skin: SKIN_COLORS[1], hairColor: HAIR_COLORS[0] };
+    let authModalMode = 'login';
+    let currentUserRecord = null;
+
+    function normalizeUsername(u) {
+      return String(u || '').trim().toLowerCase();
+    }
+
+    async function hashPassword(password, salt) {
+      const text = `${salt}:${password}`;
+      try {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (_) {}
+      // Fallback determinístico simples caso crypto.subtle não esteja disponível
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+
+    function loadUsersRegistry() {
+      try {
+        const raw = localStorage.getItem(USERS_REGISTRY_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (_) { return {}; }
+    }
+
+    function saveUsersRegistry(reg) {
+      try { localStorage.setItem(USERS_REGISTRY_KEY, JSON.stringify(reg)); } catch (_) {}
+    }
+
+    function calculateAge(birthdateStr) {
+      if (!birthdateStr) return null;
+      const d = new Date(birthdateStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return null;
+      const now = new Date();
+      let age = now.getFullYear() - d.getFullYear();
+      const m = now.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+      return age >= 0 ? age : null;
+    }
+
+    function renderAvatarSVG(profile) {
+      const p = profile || {};
+      const sex = p.sex || 'neutro';
+      const faceShape = p.faceShape || 'oval';
+      const hairType = p.hairType || 'short';
+      const build = p.build || 'average';
+      const skin = p.skin || SKIN_COLORS[1];
+      const hair = p.hairColor || HAIR_COLORS[0];
+
+      const shoulderRx = build === 'slim' ? 24 : (build === 'broad' ? 35 : 30);
+      const shoulderY = build === 'slim' ? 78 : (build === 'broad' ? 74 : 76);
+
+      let facePath = '';
+      if (faceShape === 'round') {
+        facePath = `<circle cx="40" cy="40" r="20" fill="${skin}" />`;
+      } else if (faceShape === 'square') {
+        facePath = `<rect x="22" y="21" width="36" height="38" rx="8" fill="${skin}" />`;
+      } else if (faceShape === 'heart') {
+        facePath = `<path d="M21 32 C21 20, 59 20, 59 32 C59 46, 48 59, 40 62 C32 59, 21 46, 21 32 Z" fill="${skin}" />`;
+      } else {
+        facePath = `<ellipse cx="40" cy="40" rx="18" ry="22" fill="${skin}" />`;
+      }
+
+      let backHair = '';
+      let frontHair = '';
+      if (hairType === 'long') {
+        backHair = `<path d="M18 35 C18 16, 62 16, 62 35 L65 71 L15 71 Z" fill="${hair}" />`;
+        frontHair = `<path d="M22 33 C25 19, 55 19, 58 33 C51 27, 29 27, 22 33 Z" fill="${hair}" />`;
+      } else if (hairType === 'medium') {
+        backHair = `<path d="M20 34 C20 17, 60 17, 60 34 L61 56 L19 56 Z" fill="${hair}" />`;
+        frontHair = `<path d="M22 32 C28 20, 52 20, 58 32 C49 27, 31 27, 22 32 Z" fill="${hair}" />`;
+      } else if (hairType === 'curly') {
+        backHair = `<circle cx="24" cy="30" r="10" fill="${hair}" /><circle cx="34" cy="20" r="10" fill="${hair}" /><circle cx="46" cy="20" r="10" fill="${hair}" /><circle cx="56" cy="30" r="10" fill="${hair}" /><circle cx="22" cy="43" r="8" fill="${hair}" /><circle cx="58" cy="43" r="8" fill="${hair}" />`;
+      } else if (hairType === 'bun') {
+        backHair = `<circle cx="40" cy="13" r="10" fill="${hair}" />`;
+        frontHair = `<path d="M22 34 C24 20, 56 20, 58 34 C50 26, 30 26, 22 34 Z" fill="${hair}" />`;
+      } else if (hairType === 'short') {
+        frontHair = `<path d="M22 35 C23 19, 57 19, 58 35 C52 25, 28 25, 22 35 Z" fill="${hair}" />`;
+      }
+
+      const lashOrBrow = sex === 'feminino'
+        ? `<path d="M28 33 Q33 30 37 33" stroke="${hair}" stroke-width="1.6" fill="none" /><path d="M43 33 Q47 30 52 33" stroke="${hair}" stroke-width="1.6" fill="none" />`
+        : `<path d="M27 33 L37 32" stroke="${hair}" stroke-width="2.4" stroke-linecap="round" /><path d="M43 32 L53 33" stroke="${hair}" stroke-width="2.4" stroke-linecap="round" />`;
+
+      const shirtColor = sex === 'feminino' ? '#f59e0b' : (sex === 'masculino' ? '#38bdf8' : '#10b981');
+
+      return `<svg viewBox="0 0 80 84" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        ${backHair}
+        <ellipse cx="40" cy="${shoulderY}" rx="${shoulderRx}" ry="16" fill="${shirtColor}" opacity="0.9" />
+        <rect x="34" y="54" width="12" height="12" rx="4" fill="${skin}" />
+        ${facePath}
+        ${lashOrBrow}
+        <circle cx="33" cy="39" r="2.4" fill="#0f172a" />
+        <circle cx="47" cy="39" r="2.4" fill="#0f172a" />
+        <path d="M35 49 Q40 53 45 49" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round" />
+        ${frontHair}
+      </svg>`;
+    }
+
+    function updateHeaderUserBadge() {
+      const reg = loadUsersRegistry();
+      const activeUser = localStorage.getItem(SESSION_USER_KEY);
+      const rec = activeUser && reg[activeUser] ? reg[activeUser] : null;
+      currentUserRecord = rec;
+
+      const nameEl = document.getElementById('header-user-name');
+      const ageEl = document.getElementById('header-user-age');
+      const avDesk = document.getElementById('header-user-avatar');
+      const avMob = document.getElementById('header-user-avatar-mobile');
+
+      if (rec) {
+        const age = calculateAge(rec.birthdate);
+        if (nameEl) nameEl.textContent = rec.username;
+        if (ageEl) ageEl.textContent = age !== null ? `${age} anos` : (rec.birthdate || 'Perfil');
+        const svg = renderAvatarSVG(rec.avatar || {});
+        if (avDesk) avDesk.innerHTML = svg;
+        if (avMob) avMob.innerHTML = svg;
+      } else {
+        if (nameEl) nameEl.textContent = 'Entrar';
+        if (ageEl) ageEl.textContent = 'Sem sessão';
+        const svg = renderAvatarSVG({});
+        if (avDesk) avDesk.innerHTML = svg;
+        if (avMob) avMob.innerHTML = svg;
+      }
+    }
+
+    function renderColorSwatches() {
+      const skinWrap = document.getElementById('reg-skin-swatches');
+      const hairWrap = document.getElementById('reg-hair-swatches');
+      if (skinWrap) {
+        skinWrap.innerHTML = SKIN_COLORS.map(c => `<button type="button" onclick="draftAvatar.skin='${c}'; renderColorSwatches(); syncAvatarPreviewFromInputs();" class="w-6 h-6 rounded-full border-2 ${draftAvatar.skin === c ? 'border-amber-400 scale-110' : 'border-slate-700'}" style="background:${c}"></button>`).join('');
+      }
+      if (hairWrap) {
+        hairWrap.innerHTML = HAIR_COLORS.map(c => `<button type="button" onclick="draftAvatar.hairColor='${c}'; renderColorSwatches(); syncAvatarPreviewFromInputs();" class="w-6 h-6 rounded-full border-2 ${draftAvatar.hairColor === c ? 'border-sky-400 scale-110' : 'border-slate-700'}" style="background:${c}"></button>`).join('');
+      }
+    }
+
+    function syncAvatarPreviewFromInputs() {
+      const profile = {
+        sex: document.getElementById('reg-sex')?.value || 'neutro',
+        faceShape: document.getElementById('reg-face-shape')?.value || 'oval',
+        hairType: document.getElementById('reg-hair-type')?.value || 'short',
+        build: document.getElementById('reg-build')?.value || 'average',
+        skin: draftAvatar.skin,
+        hairColor: draftAvatar.hairColor
+      };
+      const box = document.getElementById('avatar-preview-box');
+      if (box) box.innerHTML = renderAvatarSVG(profile);
+    }
+
+    function randomizeAvatarInputs() {
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      document.getElementById('reg-sex').value = pick(['feminino', 'masculino', 'neutro']);
+      document.getElementById('reg-face-shape').value = pick(['oval', 'round', 'square', 'heart']);
+      document.getElementById('reg-hair-type').value = pick(['short', 'medium', 'long', 'curly', 'bun', 'bald']);
+      document.getElementById('reg-build').value = pick(['slim', 'average', 'broad']);
+      draftAvatar.skin = pick(SKIN_COLORS);
+      draftAvatar.hairColor = pick(HAIR_COLORS);
+      renderColorSwatches();
+      syncAvatarPreviewFromInputs();
+    }
+
+    function openAuthModal(mode = 'login', required = false) {
+      const modal = document.getElementById('auth-modal');
+      const closeBtn = document.getElementById('auth-close-btn');
+      if (closeBtn) closeBtn.classList.toggle('hidden', required);
+      setAuthModalTab(mode);
+      modal.classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    function setAuthModalTab(mode) {
+      authModalMode = mode;
+      const reg = loadUsersRegistry();
+      const activeUser = localStorage.getItem(SESSION_USER_KEY);
+      const activeRec = activeUser && reg[activeUser] ? reg[activeUser] : null;
+
+      const loginForm = document.getElementById('auth-login-form');
+      const recoverForm = document.getElementById('auth-recover-form');
+      const profForm = document.getElementById('auth-profile-form');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabReg = document.getElementById('auth-tab-register');
+      const tabRecover = document.getElementById('auth-tab-recover');
+      const tabProf = document.getElementById('auth-tab-profile');
+
+      tabProf.classList.toggle('hidden', !activeRec);
+      document.getElementById('auth-login-error').classList.add('hidden');
+      document.getElementById('auth-recover-error').classList.add('hidden');
+      document.getElementById('auth-recover-success').classList.add('hidden');
+      document.getElementById('auth-profile-error').classList.add('hidden');
+
+      const setBtn = (el, active) => {
+        el.className = active
+          ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition'
+          : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition';
+      };
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        recoverForm.classList.add('hidden');
+        profForm.classList.add('hidden');
+        setBtn(tabLogin, true); setBtn(tabReg, false); setBtn(tabRecover, false); setBtn(tabProf, false);
+
+        const users = Object.values(reg);
+        const wrap = document.getElementById('auth-saved-users-wrap');
+        const list = document.getElementById('auth-saved-users-list');
+        if (users.length > 0 && wrap && list) {
+          wrap.classList.remove('hidden');
+          list.innerHTML = users.map(u => `
+            <button type="button" onclick="document.getElementById('login-username').value='${escapeAttr(u.username)}'; document.getElementById('login-password').focus();" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 text-xs font-semibold text-white transition">
+              <span class="w-6 h-6 rounded-md overflow-hidden inline-block">${renderAvatarSVG(u.avatar || {})}</span>
+              <span>${u.username}</span>
+            </button>
+          `).join('');
+        } else if (wrap) {
+          wrap.classList.add('hidden');
+        }
+      } else if (mode === 'recover') {
+        loginForm.classList.add('hidden');
+        profForm.classList.add('hidden');
+        recoverForm.classList.remove('hidden');
+        setBtn(tabLogin, false); setBtn(tabReg, false); setBtn(tabRecover, true); setBtn(tabProf, false);
+        const preUser = document.getElementById('login-username')?.value || (activeRec ? activeRec.username : '');
+        document.getElementById('rec-username').value = preUser;
+        document.getElementById('rec-email').value = activeRec && activeRec.email ? activeRec.email : '';
+        document.getElementById('rec-new-password').value = '';
+      } else {
+        loginForm.classList.add('hidden');
+        recoverForm.classList.add('hidden');
+        profForm.classList.remove('hidden');
+        const isEdit = mode === 'profile' && activeRec;
+        setBtn(tabLogin, false); setBtn(tabReg, !isEdit); setBtn(tabRecover, false); setBtn(tabProf, Boolean(isEdit));
+
+        document.getElementById('profile-form-heading').textContent = isEdit ? 'Editar Perfil e Avatar' : 'Criar Novo Utilizador';
+        document.getElementById('profile-submit-btn').textContent = isEdit ? 'Guardar Alterações' : 'Criar Conta';
+        document.getElementById('reg-password-wrap').classList.toggle('hidden', Boolean(isEdit));
+        document.getElementById('reg-password').required = !isEdit;
+
+        const userInp = document.getElementById('reg-username');
+        userInp.disabled = Boolean(isEdit);
+        if (isEdit) {
+          const av = activeRec.avatar || {};
+          userInp.value = activeRec.username;
+          document.getElementById('reg-email').value = activeRec.email || '';
+          document.getElementById('reg-birthdate').value = activeRec.birthdate || '';
+          document.getElementById('reg-sex').value = av.sex || 'neutro';
+          document.getElementById('reg-face-shape').value = av.faceShape || 'oval';
+          document.getElementById('reg-hair-type').value = av.hairType || 'short';
+          document.getElementById('reg-build').value = av.build || 'average';
+          draftAvatar = { skin: av.skin || SKIN_COLORS[1], hairColor: av.hairColor || HAIR_COLORS[0] };
+        } else {
+          userInp.value = '';
+          document.getElementById('reg-email').value = '';
+          document.getElementById('reg-password').value = '';
+          document.getElementById('reg-birthdate').value = '';
+          document.getElementById('reg-sex').value = 'neutro';
+          document.getElementById('reg-face-shape').value = 'oval';
+          document.getElementById('reg-hair-type').value = 'short';
+          document.getElementById('reg-build').value = 'average';
+          draftAvatar = { skin: SKIN_COLORS[1], hairColor: HAIR_COLORS[0] };
+        }
+        renderColorSwatches();
+        syncAvatarPreviewFromInputs();
+      }
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('auth-login-error');
+      const uname = normalizeUsername(document.getElementById('login-username').value);
+      const pass = document.getElementById('login-password').value;
+      const reg = loadUsersRegistry();
+      const rec = reg[uname];
+      if (!rec) {
+        errEl.textContent = 'Utilizador não encontrado neste dispositivo.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const hash = await hashPassword(pass, rec.salt);
+      if (hash !== rec.passwordHash) {
+        errEl.textContent = 'Palavra-passe incorreta.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      activateUserSession(uname);
+      closeAuthModal();
+      showToast('Sessão iniciada', `Bem-vindo, ${rec.username}!`, '🎺');
+    }
+
+    async function handleProfileSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('auth-profile-error');
+      const reg = loadUsersRegistry();
+      const activeUser = localStorage.getItem(SESSION_USER_KEY);
+      const isEdit = authModalMode === 'profile' && activeUser && reg[activeUser];
+
+      const uname = isEdit ? activeUser : normalizeUsername(document.getElementById('reg-username').value);
+      const email = String(document.getElementById('reg-email').value || '').trim().toLowerCase();
+      const birthdate = document.getElementById('reg-birthdate').value;
+      const avatar = {
+        sex: document.getElementById('reg-sex').value,
+        faceShape: document.getElementById('reg-face-shape').value,
+        hairType: document.getElementById('reg-hair-type').value,
+        build: document.getElementById('reg-build').value,
+        skin: draftAvatar.skin,
+        hairColor: draftAvatar.hairColor
+      };
+
+      if (!uname || uname.length < 2) {
+        errEl.textContent = 'Indique um nome de utilizador válido.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (!email || !email.includes('@')) {
+        errEl.textContent = 'Indique um email válido para recuperação.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (isEdit) {
+        reg[activeUser].email = email;
+        reg[activeUser].birthdate = birthdate;
+        reg[activeUser].avatar = avatar;
+        saveUsersRegistry(reg);
+        updateHeaderUserBadge();
+        closeAuthModal();
+        showToast('Perfil atualizado', 'Email, avatar e data de nascimento guardados.', '✅');
+        return;
+      }
+
+      if (reg[uname]) {
+        errEl.textContent = 'Esse nome de utilizador já existe.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const pass = document.getElementById('reg-password').value;
+      const salt = Math.random().toString(36).slice(2, 10);
+      const passwordHash = await hashPassword(pass, salt);
+
+      reg[uname] = {
+        username: uname,
+        email,
+        salt,
+        passwordHash,
+        birthdate,
+        avatar,
+        createdAt: new Date().toISOString()
+      };
+      saveUsersRegistry(reg);
+      activateUserSession(uname);
+      closeAuthModal();
+      showToast('Utilizador criado!', `Registo separado ativo para ${uname}.`, '🎉');
+    }
+
+    function activateUserSession(uname) {
+      localStorage.setItem(SESSION_USER_KEY, uname);
+      STORAGE_KEY = STORAGE_KEY_PREFIX + uname;
+      state = loadState();
+      updateHeaderUserBadge();
+      renderAll();
+    }
+
+    async function handleRecoverSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('auth-recover-error');
+      const okEl = document.getElementById('auth-recover-success');
+      errEl.classList.add('hidden');
+      okEl.classList.add('hidden');
+
+      const uname = normalizeUsername(document.getElementById('rec-username').value);
+      const email = String(document.getElementById('rec-email').value || '').trim().toLowerCase();
+      const newPass = document.getElementById('rec-new-password').value;
+
+      const reg = loadUsersRegistry();
+      const rec = reg[uname];
+      if (!rec || !rec.email || rec.email.toLowerCase() !== email) {
+        errEl.textContent = 'Utilizador ou email associado não correspondem.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!newPass || newPass.length < 4) {
+        errEl.textContent = 'A nova palavra-passe deve ter pelo menos 4 caracteres.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const salt = Math.random().toString(36).slice(2, 10);
+      rec.salt = salt;
+      rec.passwordHash = await hashPassword(newPass, salt);
+      saveUsersRegistry(reg);
+
+      okEl.textContent = 'Palavra-passe redefinida com sucesso. Já pode entrar.';
+      okEl.classList.remove('hidden');
+      document.getElementById('login-username').value = uname;
+      document.getElementById('login-password').value = '';
+      showToast('Palavra-passe atualizada', `Conta ${uname} recuperada.`, '🔑');
+    }
+
+    function logoutCurrentUser() {
+      localStorage.removeItem(SESSION_USER_KEY);
+      STORAGE_KEY = STORAGE_KEY_PREFIX + 'guest';
+      updateHeaderUserBadge();
+      openAuthModal('login', true);
+      showToast('Sessão terminada', 'Entre ou registe um utilizador.', '🔒');
+    }
 
     let state = {
       currentStageId: 1,
@@ -787,7 +1388,7 @@
 
     let currentPdfDoc = null;
     let currentPdfPage = 1;
-    let currentpdfcale = 1.25;
+    let currentPdfScale = 1.25;
     let currentRenderTask = null;
     let currentPdfFitWidth = false;
 
@@ -1439,9 +2040,9 @@
     // =========================================================================
     // 9. BIBLIOTECA PDF (21 LIVROS), INDEXEDDB SEGURA E LEITOR PDF.JS
     // =========================================================================
-    const PDF_DB_NAME = 'SoproDiariopdf';
+    const PDF_DB_NAME = 'SoproDiarioPDFs';
     const PDF_DB_VERSION = 1;
-    const PDF_STORE_NAME = 'pdf';
+    const PDF_STORE_NAME = 'pdfs';
     let pdfDbInstance = null;
 
     function openPdfDatabase() {
@@ -1507,7 +2108,7 @@
       });
     }
 
-    async function loadAllpdfFromIndexedDB() {
+    async function loadAllPdfsFromIndexedDB() {
       try {
         const db = await openPdfDatabase();
         const records = await new Promise((resolve, reject) => {
@@ -1516,7 +2117,7 @@
             const store = tx.objectStore(PDF_STORE_NAME);
             const req = store.getAll();
             req.onsuccess = () => resolve(req.result || []);
-            req.onerror = () => reject(req.error || new Error('Erro ao ler pdf.'));
+            req.onerror = () => reject(req.error || new Error('Erro ao ler PDFs.'));
           } catch (err) {
             reject(err);
           }
@@ -1525,24 +2126,24 @@
         records.forEach(rec => {
           if (!rec || !rec.bookId || !rec.data) return;
           const bytes = new Uint8Array(rec.data);
-          if (pdftore[rec.bookId] && pdftore[rec.bookId].url) {
-            URL.revokeObjectURL(pdftore[rec.bookId].url);
+          if (pdfStore[rec.bookId] && pdfStore[rec.bookId].url) {
+            URL.revokeObjectURL(pdfStore[rec.bookId].url);
           }
           const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-          pdftore[rec.bookId] = {
+          pdfStore[rec.bookId] = {
             data: bytes,
             url: blobUrl,
             fileName: rec.fileName || getBookById(rec.bookId).name,
             size: Number(rec.size) || bytes.byteLength,
             savedInDb: true
           };
-          state.lastAttachedNames[rec.bookId] = pdftore[rec.bookId].fileName;
+          state.lastAttachedNames[rec.bookId] = pdfStore[rec.bookId].fileName;
           changed = true;
         });
         if (changed) saveState();
         renderLibrary();
       } catch (err) {
-        updatepdftorageBadge();
+        updatePdfStorageBadge();
       }
     }
 
@@ -1553,10 +2154,10 @@
       return mb < 1 ? `${(b / 1024).toFixed(0)} KB` : `${mb.toFixed(1)} MB`;
     }
 
-    function updatepdftorageBadge() {
+    function updatePdfStorageBadge() {
       const badge = document.getElementById('pdf-storage-badge');
       if (!badge) return;
-      const savedEntries = Object.values(pdftore).filter(e => e && e.savedInDb);
+      const savedEntries = Object.values(pdfStore).filter(e => e && e.savedInDb);
       const totalBytes = savedEntries.reduce((acc, e) => acc + (Number(e.size) || (e.data ? e.data.byteLength : 0)), 0);
       badge.textContent = `${savedEntries.length} / ${BOOKS.length} livros guardados • ${formatBytesMB(totalBytes)}`;
       badge.className = savedEntries.length > 0
@@ -1583,10 +2184,10 @@
       const grid = document.getElementById('pdf-library-grid');
       if (!grid) return;
       updatePdfEngineBadge();
-      updatepdftorageBadge();
+      updatePdfStorageBadge();
 
       grid.innerHTML = BOOKS.map(book => {
-        const attached = pdftore[book.id];
+        const attached = pdfStore[book.id];
         const hasRemote = Boolean(book.url);
         const targetPage = getBookDefaultPage(book.id);
         const isSaved = Boolean(attached && attached.savedInDb);
@@ -1633,7 +2234,7 @@
       try {
         const buffer = await file.arrayBuffer();
         const bytes = new Uint8Array(buffer);
-        if (pdftore[bookId] && pdftore[bookId].url) URL.revokeObjectURL(pdftore[bookId].url);
+        if (pdfStore[bookId] && pdfStore[bookId].url) URL.revokeObjectURL(pdfStore[bookId].url);
         const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
 
         let savedInDb = false;
@@ -1644,7 +2245,7 @@
           showToast('Guardado apenas nesta sessão', 'Não foi possível gravar na IndexedDB.', '⚠️');
         }
 
-        pdftore[bookId] = { data: bytes, url: blobUrl, fileName: file.name, size: buffer.byteLength, savedInDb };
+        pdfStore[bookId] = { data: bytes, url: blobUrl, fileName: file.name, size: buffer.byteLength, savedInDb };
         state.lastAttachedNames[bookId] = file.name;
         saveState();
         showToast(savedInDb ? 'PDF guardado permanentemente' : 'PDF anexado!', getBookById(bookId).short, savedInDb ? '💾' : '📄');
@@ -1663,8 +2264,8 @@
 
     async function removeAttachedPdf(bookId) {
       const book = getBookById(bookId);
-      if (pdftore[bookId] && pdftore[bookId].url) URL.revokeObjectURL(pdftore[bookId].url);
-      delete pdftore[bookId];
+      if (pdfStore[bookId] && pdfStore[bookId].url) URL.revokeObjectURL(pdfStore[bookId].url);
+      delete pdfStore[bookId];
       if (state.lastAttachedNames && state.lastAttachedNames[bookId]) {
         delete state.lastAttachedNames[bookId];
         saveState();
@@ -1685,10 +2286,10 @@
     }
 
     async function openPdfAtPage(bookId, page, title) {
-      let attached = pdftore[bookId];
+      let attached = pdfStore[bookId];
       const book = getBookById(bookId);
 
-      // Tenta carregar diretamente do repositório GitHub Pages (./pdf/...)
+      // Tenta carregar diretamente do repositório GitHub Pages (./pdfs/...)
       if (!attached && book.url) {
         try {
           const resp = await fetch(encodeURI(book.url));
@@ -1697,7 +2298,7 @@
             const bytes = new Uint8Array(buffer);
             const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
             attached = { data: bytes, url: blobUrl, fileName: book.name, size: buffer.byteLength, savedInDb: false };
-            pdftore[bookId] = attached;
+            pdfStore[bookId] = attached;
           }
         } catch (_) {}
       }
@@ -1761,11 +2362,11 @@
         const container = document.getElementById('pdf-canvas-container');
         if (currentPdfFitWidth && container.clientWidth > 40) {
           const base = pdfPage.getViewport({ scale: 1 });
-          currentpdfcale = Math.max(0.5, Math.min(2.5, (container.clientWidth - 40) / base.width));
+          currentPdfScale = Math.max(0.5, Math.min(2.5, (container.clientWidth - 40) / base.width));
           currentPdfFitWidth = false;
         }
-        const viewport = pdfPage.getViewport({ scale: currentpdfcale });
-        document.getElementById('pdf-zoom-label').textContent = `${Math.round(currentpdfcale * 100)}%`;
+        const viewport = pdfPage.getViewport({ scale: currentPdfScale });
+        document.getElementById('pdf-zoom-label').textContent = `${Math.round(currentPdfScale * 100)}%`;
 
         const canvas = document.getElementById('pdf-canvas');
         const ctx = canvas.getContext('2d');
@@ -1789,7 +2390,7 @@
     function pdfPrevPage() { if (currentPdfDoc && currentPdfPage > 1) renderPdfPage(currentPdfPage - 1); }
     function pdfNextPage() { if (currentPdfDoc && currentPdfPage < currentPdfDoc.numPages) renderPdfPage(currentPdfPage + 1); }
     function pdfJumpToPage(val) { if (currentPdfDoc) renderPdfPage(val); }
-    function pdfChangeZoom(delta) { currentPdfFitWidth = false; currentpdfcale = Math.max(0.4, Math.min(3.5, Number((currentpdfcale + delta).toFixed(2)))); renderPdfPage(currentPdfPage); }
+    function pdfChangeZoom(delta) { currentPdfFitWidth = false; currentPdfScale = Math.max(0.4, Math.min(3.5, Number((currentPdfScale + delta).toFixed(2)))); renderPdfPage(currentPdfPage); }
     function pdfFitWidth() { currentPdfFitWidth = true; renderPdfPage(currentPdfPage); }
     function closePdfModal() {
       if (currentRenderTask) { try { currentRenderTask.cancel(); } catch (_) {} currentRenderTask = null; }
@@ -2122,14 +2723,26 @@
 
     // Arranque síncrono e seguro (IndexedDB carrega depois, em background)
     document.addEventListener('DOMContentLoaded', () => {
+      const reg = loadUsersRegistry();
+      const activeUser = localStorage.getItem(SESSION_USER_KEY);
+      if (activeUser && reg[activeUser]) {
+        STORAGE_KEY = STORAGE_KEY_PREFIX + activeUser;
+      } else {
+        localStorage.removeItem(SESSION_USER_KEY);
+        STORAGE_KEY = STORAGE_KEY_PREFIX + 'guest';
+      }
       state = loadState();
+      updateHeaderUserBadge();
       isPdfJsReady();
       renderAll();
       switchTab('inicio');
+      if (!activeUser || !reg[activeUser]) {
+        openAuthModal(Object.keys(reg).length > 0 ? 'login' : 'register', true);
+      }
 
-      // Carrega pdf guardados em background sem bloquear a interface
+      // Carrega PDFs guardados em background sem bloquear a interface
       setTimeout(() => {
-        loadAllpdfFromIndexedDB();
+        loadAllPdfsFromIndexedDB();
       }, 0);
 
       document.addEventListener('keydown', (e) => {
