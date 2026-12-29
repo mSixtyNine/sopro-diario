@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sopro Diário — Estudo de Trompete</title>
+  <title>Sopro Diário</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sopro Diário" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -72,7 +71,7 @@
     .beat-dot.active {
       transform: scale(1.3);
       background-color: #fbbf24;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.8);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.85);
     }
     .beat-dot.active-accent {
       transform: scale(1.45);
@@ -95,7 +94,7 @@
 
           <!-- Logótipo SVG original + Título -->
           <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('aquecimento')">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('inicio')">
               <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-amber-500/40 flex items-center justify-center shadow-lg shadow-amber-500/10 shrink-0">
                 <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logótipo Sopro Diário">
                   <path d="M6 25H18C23 25 26 21 29 14C29.6 12.6 31 12.6 31.3 14.1C32.2 19 32.2 29 31.3 33.9C31 35.4 29.6 35.4 29 34C26 27 23 23 18 23" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -109,9 +108,6 @@
                 <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-amber-400 to-sky-300 bg-clip-text text-transparent">
                   Sopro Diário
                 </h1>
-                <p class="text-[11px] sm:text-xs text-slate-400 font-medium">
-                  4 Pilares • 100 Etapas
-                </p>
               </div>
             </div>
 
@@ -167,19 +163,22 @@
           </div>
         </div>
 
-        <!-- Barra de Separadores -->
+        <!-- Barra de Separadores (6 vistas exatas) -->
         <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1" role="tablist">
-          <button data-tab="aquecimento" onclick="switchTab('aquecimento')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
-            🔥 Aquecimento Diário
+          <button data-tab="inicio" onclick="switchTab('inicio')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+            🏠 Início
+          </button>
+          <button data-tab="atual" onclick="switchTab('atual')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
+            🎯 Etapa Atual
           </button>
           <button data-tab="plano" onclick="switchTab('plano')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
-            📚 Plano (100 Etapas)
+            📚 Todas as Etapas
           </button>
           <button data-tab="biblioteca" onclick="switchTab('biblioteca')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
             🗂️ Biblioteca PDF
           </button>
           <button data-tab="premios" onclick="switchTab('premios')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
-            🏆 Prémios e Conquistas
+            🏆 Prémios (100)
           </button>
           <button data-tab="ferramentas" onclick="switchTab('ferramentas')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2">
             🎛️ Ferramentas
@@ -191,62 +190,93 @@
     <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-      <!-- 1. VISTA: AQUECIMENTO DIÁRIO (PILARES 1 E 2) -->
-      <section id="view-aquecimento" class="tab-view space-y-6">
-        <div class="bg-gradient-to-br from-slate-800 via-slate-800/90 to-slate-900 border border-amber-500/30 rounded-2xl p-5 sm:p-6 shadow-xl">
+      <!-- 1. VISTA: INÍCIO (ECRÃ INICIAL POR DEFEITO) -->
+      <section id="view-inicio" class="tab-view space-y-6">
+        <div class="bg-gradient-to-br from-slate-800 via-slate-800/95 to-slate-900 border border-amber-500/30 rounded-2xl p-5 sm:p-6 shadow-xl">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-2">
-                Pilares 1 e 2 • Rotina Diária (20–30 min)
+            <div class="space-y-1.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30" id="dash-current-badge">
+                Etapa Atual: 1 / 100
               </span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Aquecimento e Flexibilidade</h2>
-              <p class="text-slate-300 mt-1 text-sm sm:text-base max-w-2xl">
-                Páginas verificadas com os ficheiros PDF anexados (índice exato do leitor PDF). Prepare a embocadura e o fluxo de ar antes de avançar para o Arban, Vizzutti, Ost e Repertório.
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white" id="dash-hero-title">Painel de Estudo</h2>
+              <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+                Acompanhe o seu tempo global, sessões de treino, evolução por fase e peças extra em preparação.
               </p>
             </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <div class="text-right">
-                <p class="text-xs text-slate-400">Aquecimento de hoje</p>
-                <p class="text-lg font-bold text-amber-400" id="warmup-status-text">0 / 6 concluídos</p>
-              </div>
-              <button onclick="resetWarmupDay()" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-500/40 text-xs font-semibold text-slate-300 hover:text-amber-300 transition">
-                Reiniciar Dia
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="switchTab('atual')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                Continuar Etapa Atual →
               </button>
             </div>
           </div>
         </div>
 
-        <div id="warmup-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        <!-- Cartões de Estatísticas -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="dash-stats-grid"></div>
+
+        <!-- Evolução Global + 5 Fases -->
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold text-white">Evolução do Plano (5 Fases / Graus)</h3>
+              <p class="text-xs text-slate-400">Clique numa fase para filtrar na vista "Todas as Etapas".</p>
+            </div>
+            <span class="text-xs font-bold text-sky-300" id="dash-global-pct-label">0% concluído</span>
+          </div>
+          <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-700/70">
+            <div id="dash-global-bar" class="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-sky-400 rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div id="dash-phases-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1"></div>
+        </div>
+
+        <!-- Peças Extra a Trabalhar -->
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-extrabold text-white">🎵 Peças Extra a Trabalhar</h3>
+              <p class="text-xs text-slate-400">Adicione repertório, concertos ou peças de orquestra e registe o tempo e sessões.</p>
+            </div>
+            <button onclick="openExtraPieceModal()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition self-start sm:self-auto">
+              + Adicionar Peça Extra
+            </button>
+          </div>
+          <div id="extra-pieces-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
       </section>
 
-      <!-- 2. VISTA: PLANO COMPLETO DE 100 ETAPAS (4 FASES / 4 PILARES) -->
+      <!-- 2. VISTA: ETAPA ATUAL (FOCADA) -->
+      <section id="view-atual" class="tab-view hidden space-y-5">
+        <div id="current-stage-header" class="bg-slate-800/90 border border-amber-500/30 rounded-2xl p-5 space-y-4"></div>
+        <div id="current-stage-exercises" class="space-y-3"></div>
+      </section>
+
+      <!-- 3. VISTA: TODAS AS ETAPAS (100 ETAPAS) -->
       <section id="view-plano" class="tab-view hidden space-y-5">
         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-2xl font-extrabold text-white">Plano Completo de 100 Etapas</h2>
-              <p class="text-sm text-slate-400 mt-0.5">Harmonização de Cichowicz, Bai Lin, Schlossberg, Vizzutti (Bk 1, 2 e 3), Arban/Bolvin, Getchell, Concone e Nathan Ost.</p>
+              <h2 class="text-2xl font-extrabold text-white">Todas as Etapas (1–100)</h2>
+              <p class="text-sm text-slate-400 mt-0.5">5 Fases / Graus • 6 Áreas de Treino por etapa • 21 Livros PDF integrados.</p>
             </div>
             <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-amber-300 self-start sm:self-auto" id="plano-filtered-count">
               100 etapas
             </span>
           </div>
 
-          <!-- Cartões de progresso por fase -->
-          <div id="phase-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          <div id="phase-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
 
-          <!-- Barra de Pesquisa e Filtros -->
           <div class="flex flex-col md:flex-row gap-3 pt-1">
             <div class="flex-1 relative">
-              <input id="stage-search-input" type="text" placeholder="Pesquisar etapa, exercício, livro (ex: Cichowicz, Vizzutti, Nathan Ost, Concone, Getchell)..." oninput="onFilterChange()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-500 outline-none" />
+              <input id="stage-search-input" type="text" placeholder="Pesquisar etapa, exercício, livro ou área (ex: INI-INT-001, Rippas, Clarke, Charlier, Sachse)..." oninput="onFilterChange()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-500 outline-none" />
             </div>
             <div class="flex flex-wrap sm:flex-nowrap gap-2">
               <select id="phase-filter-select" onchange="onFilterChange()" class="flex-1 sm:flex-none rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-xs font-semibold text-white focus:border-amber-500 outline-none">
                 <option value="all">Todas as Fases (1–100)</option>
-                <option value="1">Fase 1 (Etapas 1–25)</option>
-                <option value="2">Fase 2 (Etapas 26–50)</option>
-                <option value="3">Fase 3 (Etapas 51–75)</option>
-                <option value="4">Fase 4 (Etapas 76–100)</option>
+                <option value="1">Fase 1: Inic. / Interm. (1–20)</option>
+                <option value="2">Fase 2: Intermediário (21–40)</option>
+                <option value="3">Fase 3: Interm. / Avanç. (41–60)</option>
+                <option value="4">Fase 4: Avançado (61–80)</option>
+                <option value="5">Fase 5: Virtuoso / Prof. (81–100)</option>
               </select>
               <select id="status-filter-select" onchange="onFilterChange()" class="flex-1 sm:flex-none rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-xs font-semibold text-white focus:border-amber-500 outline-none">
                 <option value="all">Estado: Todas</option>
@@ -257,47 +287,62 @@
           </div>
         </div>
 
-        <!-- Lista de Etapas -->
         <div id="stages-container" class="space-y-4"></div>
-
-        <!-- Controlo de Paginação -->
         <div id="stages-pagination" class="flex flex-wrap items-center justify-between gap-3 bg-slate-800/80 border border-slate-700/80 rounded-2xl px-4 py-3"></div>
       </section>
 
-      <!-- 3. VISTA: BIBLIOTECA PDF -->
+      <!-- 4. VISTA: BIBLIOTECA PDF (21 LIVROS) -->
       <section id="view-biblioteca" class="tab-view hidden space-y-6">
         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl font-extrabold text-white">Biblioteca PDF (12 Livros)</h2>
+            <h2 class="text-2xl font-extrabold text-white">Biblioteca PDF (21 Livros)</h2>
             <p class="text-sm text-slate-400 mt-1">
-              Anexe os seus ficheiros PDF locais. Todas as referências usam o <strong class="text-amber-300">número exato da página do PDF</strong> (incluindo capa e preliminares) para abrir no exercício certo.
+              Anexe os seus ficheiros PDF locais uma única vez: ficam <strong class="text-emerald-300">guardados automaticamente no navegador (IndexedDB)</strong> e abrem na <strong class="text-amber-300">página real do PDF</strong>.
             </p>
           </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-sky-300 whitespace-nowrap" id="pdf-engine-badge">
-            A verificar PDF.js...
-          </span>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-amber-300 whitespace-nowrap" id="pdf-storage-badge">
+              0 / 21 livros guardados • 0 MB
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-sky-300 whitespace-nowrap" id="pdf-engine-badge">
+              A verificar PDF.js...
+            </span>
+          </div>
         </div>
 
         <div id="pdf-library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- 4. VISTA: PRÉMIOS E CONQUISTAS -->
-      <section id="view-premios" class="tab-view hidden space-y-6">
-        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl font-extrabold text-white">Prémios e Conquistas</h2>
-            <p class="text-sm text-slate-400 mt-1">Desbloqueie medalhas ao completar os 4 Pilares, as 4 Fases e marcos importantes das 100 Etapas.</p>
+      <!-- 5. VISTA: PRÉMIOS (100 — 1 POR ETAPA) -->
+      <section id="view-premios" class="tab-view hidden space-y-5">
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-white">Prémios (100)</h2>
+              <p class="text-sm text-slate-400 mt-1">Um prémio único por cada etapa (Etapa 1 a Etapa 100), desbloqueado automaticamente ao concluir todas as 6 áreas da etapa.</p>
+            </div>
+            <div class="bg-slate-900 border border-amber-500/30 rounded-xl px-4 py-2 text-center shrink-0">
+              <p class="text-[11px] uppercase tracking-wider text-slate-400">Desbloqueados</p>
+              <p class="text-xl font-black text-amber-400" id="badges-count">0 / 100</p>
+            </div>
           </div>
-          <div class="bg-slate-900 border border-amber-500/30 rounded-xl px-4 py-2 text-center">
-            <p class="text-[11px] uppercase tracking-wider text-slate-400">Conquistadas</p>
-            <p class="text-xl font-black text-amber-400" id="badges-count">0 / 8</p>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
+            <div id="badges-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-sky-400 transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="badge-search-input" type="text" placeholder="Pesquisar prémio ou etapa..." oninput="renderBadges()" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-amber-500 outline-none" />
+            <div class="flex gap-1.5">
+              <button onclick="setBadgeFilter('all')" id="bf-all" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Todos</button>
+              <button onclick="setBadgeFilter('unlocked')" id="bf-unlocked" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300">Desbloqueados</button>
+              <button onclick="setBadgeFilter('locked')" id="bf-locked" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300">Por desbloquear</button>
+            </div>
           </div>
         </div>
 
-        <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </section>
 
-      <!-- 5. VISTA: FERRAMENTAS -->
+      <!-- 6. VISTA: FERRAMENTAS -->
       <section id="view-ferramentas" class="tab-view hidden space-y-6">
         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5">
           <h2 class="text-2xl font-extrabold text-white">Ferramentas de Estudo</h2>
@@ -313,21 +358,21 @@
 
     <!-- RODAPÉ -->
     <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
-      Sopro Diário • Programa Completo de 4 Pilares, 100 Etapas
+      Sopro Diário
     </footer>
   </div>
 
-  <!-- MODAL: LEITOR DE PDF -->
-  <div id="pdf-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-800 border-b border-slate-700">
+  <!-- MODAL: LEITOR DE PDF COM BARRA DE METRÓNOMO E AFINADOR -->
+  <div id="pdf-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-6xl h-[94vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-800 border-b border-slate-700">
         <div class="min-w-0">
           <h3 id="pdf-modal-title" class="text-sm sm:text-base font-bold text-amber-300 truncate">Leitor PDF</h3>
           <p id="pdf-modal-subtitle" class="text-xs text-slate-400 truncate"></p>
         </div>
         <div class="flex items-center gap-2">
           <a id="pdf-modal-newtab" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-sky-300 transition inline-flex items-center gap-1">
-            Abrir em Nova Aba ↗
+            Nova Aba ↗
           </a>
           <a id="pdf-modal-download" href="#" download="" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold text-slate-200 transition inline-flex items-center gap-1">
             Descarregar
@@ -338,33 +383,61 @@
         </div>
       </div>
 
-      <!-- Barra de controlos PDF.js -->
-      <div id="pdf-controls-bar" class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-slate-800/80 border-b border-slate-700/80">
-        <div class="flex items-center gap-1.5">
-          <button onclick="pdfPrevPage()" id="pdf-prev-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 disabled:opacity-40 transition" title="Página anterior (Seta Esquerda)">
-            ← Anterior
-          </button>
-          <div class="flex items-center gap-1.5 px-2 text-xs text-slate-300">
-            <span>Pág.</span>
-            <input id="pdf-page-input" type="number" min="1" value="1" onchange="pdfJumpToPage(this.value)" onkeydown="if(event.key==='Enter'){pdfJumpToPage(this.value); this.blur();}" class="w-14 text-center rounded-lg bg-slate-900 border border-slate-600 px-1.5 py-1 text-xs font-bold text-amber-300 focus:border-amber-500 outline-none" />
-            <span>de <strong id="pdf-page-count" class="text-white">-</strong></span>
-          </div>
-          <button onclick="pdfNextPage()" id="pdf-next-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 disabled:opacity-40 transition" title="Página seguinte (Seta Direita)">
-            Seguinte →
-          </button>
+      <!-- Barra Compacta de Metrónomo e Afinador integrada no PDF -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-slate-900/95 border-b border-slate-700/80">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">🎯 Metrónomo:</span>
+          <button onclick="changeBpm(-5)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200">-5</button>
+          <button onclick="changeBpm(-1)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200">−</button>
+          <span class="w-16 text-center font-mono text-xs font-black text-white bg-slate-800 border border-slate-700 rounded-lg py-1"><span class="metro-bpm-val">80</span> BPM</span>
+          <button onclick="changeBpm(1)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200">+</button>
+          <button onclick="changeBpm(5)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200">+5</button>
+          <select id="pdf-metro-beats" onchange="setMetroBeats(this.value)" title="Fórmula de compasso (time signature)" class="rounded-lg bg-slate-800 border border-slate-700 px-2 py-1 text-[11px] font-bold text-amber-300 outline-none focus:border-amber-500 cursor-pointer">
+            <option value="2">2/4</option>
+            <option value="3">3/4</option>
+            <option value="4" selected>4/4</option>
+            <option value="5">5/4</option>
+            <option value="6">6/8</option>
+            <option value="7">7/8</option>
+          </select>
+          <button onclick="toggleMetronome()" id="pdf-metro-toggle" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Iniciar</button>
+          <div id="pdf-metro-dot" class="beat-dot w-3.5 h-3.5 rounded-full bg-slate-700 shrink-0" title="Pulso"></div>
         </div>
 
-        <div class="flex items-center gap-1.5">
-          <button onclick="pdfChangeZoom(-0.2)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition" title="Reduzir zoom">−</button>
-          <span id="pdf-zoom-label" class="w-12 text-center text-xs font-mono font-bold text-sky-300">100%</span>
-          <button onclick="pdfChangeZoom(0.2)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition" title="Aumentar zoom">+</button>
-          <button onclick="pdfFitWidth()" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/40 text-xs font-semibold text-amber-300 transition">
-            Ajustar largura
-          </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">🎙️ Afinador:</span>
+          <div class="flex rounded-lg overflow-hidden border border-slate-700 bg-slate-800">
+            <button onclick="setTunerTranspose('Bb')" id="pdf-tuner-bb" class="px-2 py-1 text-[11px] font-bold bg-sky-500 text-slate-950">Si♭</button>
+            <button onclick="setTunerTranspose('C')" id="pdf-tuner-c" class="px-2 py-1 text-[11px] font-bold text-slate-300">Dó</button>
+          </div>
+          <button onclick="toggleTuner()" id="pdf-tuner-toggle" class="px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">Ativar Mic</button>
+          <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 min-w-[115px] justify-between">
+            <span id="pdf-tuner-note" class="font-mono text-xs font-black text-white">--</span>
+            <span id="pdf-tuner-cents" class="font-mono text-[11px] font-bold text-slate-400">0 c</span>
+          </div>
         </div>
       </div>
 
-      <div id="pdf-fallback-banner" class="hidden px-4 py-2 bg-amber-500/15 border-b border-amber-500/30 text-xs text-amber-200">
+      <!-- Barra de controlos PDF.js -->
+      <div id="pdf-controls-bar" class="flex flex-wrap items-center justify-between gap-2 px-4 py-1.5 bg-slate-800/80 border-b border-slate-700/80">
+        <div class="flex items-center gap-1.5">
+          <button onclick="pdfPrevPage()" id="pdf-prev-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 disabled:opacity-40 transition">← Anterior</button>
+          <div class="flex items-center gap-1.5 px-2 text-xs text-slate-300">
+            <span>Pág.</span>
+            <input id="pdf-page-input" type="number" min="1" value="1" onchange="pdfJumpToPage(this.value)" onkeydown="if(event.key==='Enter'){pdfJumpToPage(this.value); this.blur();}" class="w-14 text-center rounded-lg bg-slate-900 border border-slate-600 px-1.5 py-0.5 text-xs font-bold text-amber-300 focus:border-amber-500 outline-none" />
+            <span>de <strong id="pdf-page-count" class="text-white">-</strong></span>
+          </div>
+          <button onclick="pdfNextPage()" id="pdf-next-btn" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 disabled:opacity-40 transition">Seguinte →</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="pdfChangeZoom(-0.2)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200">−</button>
+          <span id="pdf-zoom-label" class="w-12 text-center text-xs font-mono font-bold text-sky-300">100%</span>
+          <button onclick="pdfChangeZoom(0.2)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200">+</button>
+          <button onclick="pdfFitWidth()" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-amber-500/20 border border-slate-700 text-xs font-semibold text-amber-300">Ajustar largura</button>
+        </div>
+      </div>
+
+      <div id="pdf-fallback-banner" class="hidden px-4 py-1.5 bg-amber-500/15 border-b border-amber-500/30 text-xs text-amber-200">
         A usar leitor nativo do navegador (fallback automático) porque o PDF.js não está disponível ou não pôde renderizar este ficheiro.
       </div>
 
@@ -379,6 +452,55 @@
     </div>
   </div>
 
+  <!-- MODAL: REGISTAR TREINO SEM CONCLUIR -->
+  <div id="log-practice-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <div>
+        <h3 class="text-base font-extrabold text-amber-300">⏱ Registar Treino</h3>
+        <p id="log-practice-label" class="text-xs text-slate-300 mt-1"></p>
+      </div>
+      <div class="space-y-2">
+        <label class="text-xs font-semibold text-slate-400 block">Minutos trabalhados (sem concluir o exercício)</label>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setLogMinutes(5)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300">5 min</button>
+          <button onclick="setLogMinutes(10)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300">10 min</button>
+          <button onclick="setLogMinutes(15)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300">15 min</button>
+          <button onclick="setLogMinutes(20)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300">20 min</button>
+        </div>
+        <input id="log-practice-minutes" type="number" min="1" max="300" value="10" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-sm font-bold text-white focus:border-amber-500 outline-none" />
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeLogPracticeModal()" class="px-4 py-2 rounded-xl bg-slate-700 text-slate-200 text-xs font-semibold">Cancelar</button>
+        <button onclick="saveLogPractice()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">Registar Sessão</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADICIONAR / EDITAR PEÇA EXTRA -->
+  <div id="extra-piece-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-amber-300" id="extra-modal-title">Adicionar Peça Extra</h3>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-400 block mb-1">Nome da Peça *</label>
+          <input id="ep-name" type="text" placeholder="Ex: Concerto em Mi♭ (Haydn) - 1.º and." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-400 block mb-1">Compositor / Fonte (opcional)</label>
+          <input id="ep-composer" type="text" placeholder="Ex: Joseph Haydn" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-500 outline-none" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-400 block mb-1">Notas de Estudo (opcional)</label>
+          <textarea id="ep-notes" rows="2" placeholder="Ex: Trabalhar articulação nos compassos 35–48..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:border-amber-500 outline-none"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeExtraPieceModal()" class="px-4 py-2 rounded-xl bg-slate-700 text-slate-200 text-xs font-semibold">Cancelar</button>
+        <button onclick="saveExtraPiece()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">Guardar Peça</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: AVISO PDF NÃO ANEXADO -->
   <div id="pdf-missing-modal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
@@ -386,7 +508,7 @@
       <div>
         <h3 class="text-lg font-bold text-white">Ficheiro PDF não anexado</h3>
         <p class="text-sm text-slate-300 mt-1">
-          Para abrir a página <strong id="missing-pdf-page" class="text-amber-300"></strong>, anexe o livro (ou reanexe se recarregou a página):
+          Para abrir a página <strong id="missing-pdf-page" class="text-amber-300"></strong>, anexe o livro:
         </p>
         <p id="missing-pdf-book" class="text-xs font-mono text-sky-300 bg-slate-900 px-3 py-2 rounded-lg mt-2 break-all"></p>
       </div>
@@ -395,9 +517,7 @@
           Anexar PDF Agora
           <input id="missing-pdf-input" type="file" accept=".pdf,application/pdf" class="hidden" />
         </label>
-        <button onclick="closeMissingPdfModal()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold text-sm transition">
-          Cancelar
-        </button>
+        <button onclick="closeMissingPdfModal()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold text-sm transition">Cancelar</button>
       </div>
     </div>
   </div>
@@ -434,407 +554,183 @@
 
   <script>
     // =========================================================================
-    // 1. BIBLIOTECA DE 12 LIVROS (COM OFFSET VERIFICADO NOS PDFs FORNECIDOS)
+    // 1. BIBLIOTECA COMPLETA DOS 21 LIVROS PDF (SEM BOLVIN / ARBAN MANUAL)
     // =========================================================================
     const BOOKS = [
-      { id: 'cichowicz', name: 'Cichowicz - Long Tone Studies.pdf', short: 'Cichowicz Long Tone Studies', pages: 58, note: 'VC I: p. 11–20 • VC II: p. 21–29' },
-      { id: 'bailin', name: 'Bai-Lin - Lip Flexibilities.pdf', short: 'Bai Lin Flexibilities', pages: 40, note: 'Ex. 1–40: p. 6–40 (offset 0 em Ex. 1–3)' },
-      { id: 'schlossberg', name: 'Schlossberg - Daily Drill and Technical Studies for Trumpet (1).pdf', short: 'Schlossberg Daily Drills', pages: 68, note: 'Drills I–VIII: p. 7–64 (offset +6)' },
-      { id: 'vizzutti1', name: 'Vizzutti - Trumpet Method_Bk1 - Technical Studies.pdf', short: 'Vizzutti Bk 1 Technical', pages: 131, note: 'Long Tones p. 7 • Lip Flex p. 15 • Tech p. 32 • Tonguing p. 78' },
-      { id: 'vizzutti2', name: 'Vizzutti - Trumpet Method_Bk2 - Harmonic Studies.pdf', short: 'Vizzutti Bk 2 Harmonic', pages: 106, note: 'Intervals p. 7 • Chords p. 19 • Scales p. 51' },
-      { id: 'vizzutti3', name: 'Vizzutti - Trumpet Method_Bk3 - Melodic Studies.pdf', short: 'Vizzutti Bk 3 Melodic', pages: 84, note: 'Interm. p. 7 • Vocalise p. 12 • Duets p. 34 • Adv. p. 60' },
-      { id: 'arban', name: 'Arban - Complete Conservatory Method for Trumpet.pdf', short: 'Arban Complete Method', pages: null, note: 'Método completo Arban (ajustável com ✎)' },
-      { id: 'bolvin', name: 'Bolvin - Arban Manual.pdf', short: 'Bolvin Arban Manual', pages: null, note: 'Manual Bolvin (ajustável com ✎)' },
-      { id: 'getchell1', name: 'Getchell - Practical Studies - Book 1 (1).pdf', short: 'Getchell Book 1', pages: 32, note: 'Estudos 1–64: p. 3–27 • Escalas: p. 28–32 (offset +1)' },
-      { id: 'getchell2', name: 'Getchell - Practical Studies Book 2.pdf', short: 'Getchell Book 2', pages: null, note: 'Estudos 65–120 (ajustável com ✎)' },
-      { id: 'concone', name: 'Concone - Lyrical Studies for trumpet (1).pdf', short: 'Concone Lyrical Studies', pages: 35, note: 'Estudos 1–32: p. 2–35 (1–2 por página)' },
-      { id: 'ost', name: 'Nathan OST - Complete Studies.pdf', short: 'Nathan Ost Complete', pages: 67, note: 'Early p. 5 • Char. p. 15 • Lyrical p. 38 • Min. p. 54' }
+      { id: 'Vizzutti_Bk1', url: './pdfs/vizzutti_bk1.pdf', name: 'Vizzutti - Trumpet Method_Bk1 - Technical Studies.pdf', short: 'Vizzutti Bk 1', author: 'Allen Vizzutti', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Notas Longas p. 7 • Lip Flex p. 15 • Técnica p. 32' },
+      { id: 'Vizzutti_Bk2', url: './pdfs/vizzutti_bk2.pdf', name: 'Vizzutti - Trumpet Method_Bk2 - Harmonic Studies.pdf', short: 'Vizzutti Bk 2', author: 'Allen Vizzutti', area: 'Escalas & Técnica', levels: 'Interm. / Avançado', note: 'Intervalos p. 7 • Acordes p. 19 • Escalas p. 51' },
+      { id: 'Vizzutti_Bk3', url: './pdfs/vizzutti_bk3.pdf', name: 'Vizzutti - Trumpet Method_Bk3 - Melodic Studies.pdf', short: 'Vizzutti Bk 3', author: 'Allen Vizzutti', area: 'Estudo / Melodia', levels: 'Interm. / Virtuoso', note: 'Interm. p. 7 • Vocalise p. 12 • Duetos p. 34' },
+      { id: 'Plog_Method', url: './pdfs/plog_method.pdf', name: 'Plog - Method for trumpet Books 1234567.pdf', short: 'Plog Method (1–7)', author: 'Anthony Plog', area: 'Aquecimento & Técnica', levels: 'Todos os Níveis', note: 'Livros 1 a 7 integrados (ajustável com ✎)' },
+      { id: 'Nathan_OST', url: './pdfs/nathan_ost.pdf', name: 'Nathan OST - Complete Studies.pdf', short: 'Nathan Ost Complete', author: 'Nathan Ost', area: 'Estudo / Repertório', levels: 'Inic. / Avançado', note: 'Early p. 5 • Char. p. 15 • Lyrical p. 38 • Min. p. 54' },
+      { id: 'Stamp', url: './pdfs/stamp.pdf', name: 'James Stamp - Warm-ups and studies for Trumpet.pdf', short: 'James Stamp', author: 'James Stamp', area: 'Aquecimento & Som', levels: 'Todos os Níveis', note: 'Bending, bocal e exercícios de aquecimento' },
+      { id: 'Rippas', url: './pdfs/rippas.pdf', name: 'Claude Rippas - Playing from the middle.pdf', short: 'Claude Rippas', author: 'Claude Rippas', area: 'Aquecimento & Centro', levels: 'Todos os Níveis', note: 'Foco no registo médio e estabilidade' },
+      { id: 'Arban', url: './pdfs/arban.pdf', name: 'Arban - Complete Conservatory Method for Trumpet.pdf', short: 'Arban Complete', author: 'Jean-Baptiste Arban', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Método completo de conservatório' },
+      { id: 'Clarke', url: './pdfs/clarke.pdf', name: 'Clarke - Technical Studies for the Cornet.pdf', short: 'Clarke Technical', author: 'Herbert L. Clarke', area: 'Escalas & Técnica', levels: 'Interm. / Virtuoso', note: 'Estudos 1–10 de fluidez e agilidade' },
+      { id: 'Cichowicz', url: './pdfs/cichowicz.pdf', name: 'Cichowicz - Flow Studies.pdf', short: 'Cichowicz Flow Studies', author: 'Vincent Cichowicz', area: 'Som & Notas Longas', levels: 'Todos os Níveis', note: 'VC I: p. 11–20 • VC II: p. 21–29' },
+      { id: 'Bai_Lin', url: './pdfs/bai_lin.pdf', name: 'Bai-Lin - Lip Flexibilities.pdf', short: 'Bai Lin Flexibilities', author: 'Bai Lin', area: 'Flexibilidade (Lip Slurs)', levels: 'Todos os Níveis', note: 'Ex. 1–40: p. 7–40' },
+      { id: 'Schlossberg', url: './pdfs/schlossberg.pdf', name: 'Schlossberg - Daily Drill and Technical Studies for Trumpet.pdf', short: 'Schlossberg Drills', author: 'Max Schlossberg', area: 'Som & Flexibilidade', levels: 'Todos os Níveis', note: 'Drills I–VIII: p. 7–64' },
+      { id: 'Irons', url: './pdfs/irons.pdf', name: 'Earl Irons - 27 Groups of Exercises.pdf', short: 'Earl Irons (27 Groups)', author: 'Earl D. Irons', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Avançado', note: '27 grupos progressivos de flexibilidade' },
+      { id: 'Brandt', url: './pdfs/brandt.pdf', name: 'Brandt - Etudes for Trumpet.pdf', short: 'Vassily Brandt Etudes', author: 'Vassily Brandt', area: 'Estudo / Repertório', levels: 'Avançado / Virtuoso', note: '34 Estudos de Orquestra e Últimos Estudos' },
+      { id: 'Charlier', url: './pdfs/charlier.pdf', name: 'Theo Charlier - 36 Etudes Trascendantes.pdf', short: 'Charlier (36 Etudes)', author: 'Theo Charlier', area: 'Estudo / Repertório', levels: 'Virtuoso / Profissional', note: '36 Estudos Transcendentes' },
+      { id: 'Collin', url: './pdfs/collin.pdf', name: 'Colin - Advanced Lip Flexibilities.pdf', short: 'Charles Collin', author: 'Charles Colin', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Virtuoso', note: 'Flexibilidades avançadas Vol. 1–3' },
+      { id: 'Getchell_Bk1', url: './pdfs/getchell_bk1.pdf', name: 'Getchell - Practical Studies - Book 1.pdf', short: 'Getchell Book 1', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: 'Estudos 1–64: p. 3–27' },
+      { id: 'Getchell_Bk2', url: './pdfs/getchell_bk2.pdf', name: 'Getchell - Practical Studies - Book 2.pdf', short: 'Getchell Book 2', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Intermediário', note: 'Estudos 65–120' },
+      { id: 'Hering', url: './pdfs/hering.pdf', name: 'Sigmund Hering - Forty Progressive Etudes for Trumpet.pdf', short: 'Sigmund Hering (40)', author: 'Sigmund Hering', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: '40 Estudos Progressivos' },
+      { id: 'Concone', url: './pdfs/concone.pdf', name: 'Concone - Lyrical Studies for trumpet.pdf', short: 'Concone Lyrical', author: 'Giuseppe Concone', area: 'Estudo / Melodia', levels: 'Inic. / Avançado', note: 'Estudos 1–32: p. 2–35' },
+      { id: 'Sachse', url: './pdfs/sachse.pdf', name: 'Sachse - 100 Transposition Studies.pdf', short: 'Sachse (100 Transp.)', author: 'Ernst Sachse', area: 'Escalas & Técnica', levels: 'Avançado / Virtuoso', note: '100 Estudos de Transposição' }
     ];
 
-    // Mapeamento exato das páginas reais dos PDFs anexados:
-    // Getchell Book 1 (32 págs PDF): PDF pág = página impressa + 1
-    const GETCHELL1_STUDY_PAGE = {
-      1:3,2:3,3:4,4:4,5:5,6:5,7:6,8:6,9:6,10:7,11:7,12:8,13:8,14:9,15:9,16:9,
-      17:10,18:10,19:11,20:11,21:11,22:12,23:12,24:12,25:13,26:13,27:14,28:14,29:14,
-      30:15,31:15,32:15,33:16,34:16,35:16,36:17,37:17,38:17,39:18,40:18,41:18,
-      42:19,43:19,44:20,45:20,46:20,47:21,48:21,49:21,50:22,51:22,52:22,53:23,
-      54:23,55:23,56:24,57:24,58:25,59:25,60:26,61:26,62:26,63:27,64:27
-    };
-
-    // Concone Lyrical Studies (35 págs PDF): mapa exato por número de estudo
-    const CONCONE_STUDY_PAGE = {
-      1:2,2:2,3:3,4:4,5:5,6:6,7:6,8:7,9:8,10:8,11:9,12:10,13:11,14:12,15:13,16:14,
-      17:15,18:17,19:18,20:19,21:20,22:21,23:23,24:24,25:25,26:26,27:28,28:29,29:31,30:32,31:33,32:35
-    };
-
-    // Cichowicz Long Tone Studies (58 págs PDF): VC I Groups A–J (p. 11–20), VC II Groups A–I (p. 21–29)
-    const CICHOWICZ_VCI = ['A','B','C','D','E','F','G','H','I','J']; // p. 11..20
-    const CICHOWICZ_VCII = ['A','B','C','D','E','F','G','H','I'];    // p. 21..29
-
-    // Bai Lin (40 págs PDF): Ex. 1=p.7, 2=p.8, 3=p.9, 4=p.10...
-    function baiLinPdfPage(exNum) {
-      if (exNum <= 3) return exNum + 6; // Ex.1->7, Ex.2->8, Ex.3->9
-      if (exNum <= 5) return 10;        // II começa na p.10
-      if (exNum <= 10) return 11;
-      if (exNum <= 13) return Math.min(14, 11 + (exNum - 10));
-      if (exNum <= 18) return Math.min(19, 14 + (exNum - 13));
-      if (exNum <= 23) return Math.min(24, 19 + (exNum - 18));
-      if (exNum <= 30) return Math.min(31, 24 + (exNum - 23));
-      return Math.min(40, 31 + (exNum - 30));
-    }
-
-    // Schlossberg Daily Drills (68 págs PDF): PDF pág = página impressa + 6
-    function schlossbergPdfPage(printedPage) {
-      return Math.min(64, Math.max(7, printedPage + 6));
-    }
-
     // =========================================================================
-    // 2. AQUECIMENTO DIÁRIO (PILARES 1 E 2) — PÁGINAS PDF EXATAS
+    // 2. AS 5 FASES / GRAUS (20 ETAPAS CADA) E AS 6 ÁREAS DE TREINO
     // =========================================================================
-    const DEFAULT_WARMUP = [
-      {
-        id: 'w_p1_1', pillar: 1, pillarLabel: 'Pilar 1 • Aquecimento e Som',
-        title: 'Respiração e Bocal (Schlossberg Intro)', durationSec: 120,
-        bookId: 'schlossberg', bookLabel: 'Schlossberg', page: 6,
-        tip: 'Comece com 2 minutos no bocal (Sol–Dó) com ar relaxado e sílabas Ta/Tu/Tee conforme as notas introdutórias de Schlossberg.', xp: 15
-      },
-      {
-        id: 'w_p1_2', pillar: 1, pillarLabel: 'Pilar 1 • Aquecimento e Som',
-        title: 'Vizzutti Bk 1 — Warm Up & Buzzing', durationSec: 180,
-        bookId: 'vizzutti1', bookLabel: 'Vizzutti Bk 1', page: 4,
-        tip: 'Deslize suavemente no bocal para um som cheio ("fat") e sem falhas. Depois faça notas longas #1, #3 ou #4 (pág. 7–10).', xp: 20
-      },
-      {
-        id: 'w_p1_3', pillar: 1, pillarLabel: 'Pilar 1 • Aquecimento e Som',
-        title: 'Cichowicz — Long Tone Studies VC I (Group A)', durationSec: 180,
-        bookId: 'cichowicz', bookLabel: 'Cichowicz', page: 11,
-        tip: 'Início no Sol médio (d=50). Liberte o ar sem bloquear ("blocking") e mantenha o fluxo contínuo em toda a frase.', xp: 20
-      },
-      {
-        id: 'w_p2_1', pillar: 2, pillarLabel: 'Pilar 2 • Flexibilidade',
-        title: 'Bai Lin — Flexibilidades Simples (Ex. 1)', durationSec: 150,
-        bookId: 'bailin', bookLabel: 'Bai Lin', page: 7,
-        tip: 'Embocadura, garganta e língua relaxadas. Foque na suavidade da transição com fluxo de ar constante.', xp: 20
-      },
-      {
-        id: 'w_p2_2', pillar: 2, pillarLabel: 'Pilar 2 • Flexibilidade',
-        title: 'Schlossberg — Long Note Drills (Ex. 1–3)', durationSec: 150,
-        bookId: 'schlossberg', bookLabel: 'Schlossberg', page: 7,
-        tip: 'Toque muito lento (Very slow) sem pressão excessiva do bocal; deixe o fluxo de ar conduzir a afinação.', xp: 20
-      },
-      {
-        id: 'w_p2_3', pillar: 2, pillarLabel: 'Pilar 2 • Flexibilidade',
-        title: 'Vizzutti Bk 1 — Lip Flexibilities (Ex. 1)', durationSec: 120,
-        bookId: 'vizzutti1', bookLabel: 'Vizzutti Bk 1', page: 15,
-        tip: 'Articule suavemente a primeira nota e ligue as seguintes mantendo o centro da afinação e o apoio diafragmático.', xp: 15
-      }
-    ];
-
     const PHASES = [
-      { id: 1, title: 'Fase 1: Fundamentos e Ritmos', range: 'Etapas 1–25', icon: '🥉', color: 'amber' },
-      { id: 2, title: 'Fase 2: Intervalos, Menores e Duplo', range: 'Etapas 26–50', icon: '🎺', color: 'sky' },
-      { id: 3, title: 'Fase 3: Triplo, Arpejos e Transposição', range: 'Etapas 51–75', icon: '⚡', color: 'emerald' },
-      { id: 4, title: 'Fase 4: Característicos e Virtuosismo', range: 'Etapas 76–100', icon: '👑', color: 'amber' }
+      { id: 1, title: 'Iniciante / Intermediário', range: 'Etapas 1–20', codePrefix: 'INI-INT', icon: '🥉', color: 'amber' },
+      { id: 2, title: 'Intermediário', range: 'Etapas 21–40', codePrefix: 'INT', icon: '🎺', color: 'sky' },
+      { id: 3, title: 'Intermediário / Avançado', range: 'Etapas 41–60', codePrefix: 'INT-AVA', icon: '⚡', color: 'emerald' },
+      { id: 4, title: 'Avançado', range: 'Etapas 61–80', codePrefix: 'AVA', icon: '🔥', color: 'purple' },
+      { id: 5, title: 'Virtuoso / Profissional', range: 'Etapas 81–100', codePrefix: 'VIR-PRO', icon: '👑', color: 'amber' }
     ];
 
+    const AREA_META = [
+      { num: 1, label: 'Aquecimento', colorClass: 'text-amber-400', xp: 10 },
+      { num: 2, label: 'Som & Notas Longas', colorClass: 'text-sky-400', xp: 10 },
+      { num: 3, label: 'Flexibilidade (Lip Slurs)', colorClass: 'text-indigo-300', xp: 10 },
+      { num: 4, label: 'Articulação & Língua', colorClass: 'text-emerald-400', xp: 10 },
+      { num: 5, label: 'Escalas & Técnica', colorClass: 'text-orange-300', xp: 10 },
+      { num: 6, label: 'Estudo / Melodia / Repertório', colorClass: 'text-purple-300', xp: 15 }
+    ];
+
+    function getBookById(id) {
+      return BOOKS.find(b => b.id === id) || { id, name: `${id}.pdf`, short: id, author: '', area: '', levels: '', note: '' };
+    }
+
     // =========================================================================
-    // 3. GERADOR DAS 100 ETAPAS (12 LIVROS HARMONIZADOS + PÁGINAS PDF EXATAS)
+    // 3. GERADOR DAS 100 ETAPAS (5 FASES × 20 ETAPAS × 6 ÁREAS = 600 EXERCÍCIOS)
     // =========================================================================
     function build100Stages() {
       const stages = [];
-      const easyMajorKeys = ['Dó M', 'Fá M', 'Si♭ M', 'Mi♭ M', 'Lá♭ M', 'Sol M', 'Ré M', 'Lá M', 'Mi M'];
-      const minorKeys = ['Lá m', 'Mi m', 'Ré m', 'Sol m', 'Si m', 'Fá♯ m', 'Dó m', 'Fá m'];
+      const keys = ['Dó M', 'Fá M', 'Si♭ M', 'Sol M', 'Mi♭ M', 'Ré M', 'Lá♭ M', 'Lá M', 'Ré♭ M', 'Mi M', 'Si m', 'Dó♯ m'];
 
       for (let i = 1; i <= 100; i++) {
-        let phaseId = 1;
-        if (i > 75) phaseId = 4;
-        else if (i > 50) phaseId = 3;
-        else if (i > 25) phaseId = 2;
+        const phaseId = Math.ceil(i / 20);
+        const phase = PHASES[phaseId - 1];
+        const code = `${phase.codePrefix}-${String(i).padStart(3, '0')}`;
+        const key = keys[(i - 1) % keys.length];
 
-        // ---- PILAR 1: Som & Fluxo (Cichowicz VC I/II ou Vizzutti Bk 1 Long Tones) ----
-        let p1Book = 'cichowicz', p1Title = '', p1Page = 11;
-        if (i % 5 === 0) {
-          const ltNum = ((Math.floor(i / 5) - 1) % 8) + 1;
-          p1Book = 'vizzutti1';
-          p1Title = `Vizzutti Bk 1: Long Tones #${ltNum}`;
-          p1Page = 6 + ltNum; // p.7..14
-        } else if (i <= 50) {
-          const idx = (i - 1) % 10;
-          p1Title = `Cichowicz VC I: Group ${CICHOWICZ_VCI[idx]}`;
-          p1Page = 11 + idx; // p.11..20
-        } else {
-          const idx = (i - 51) % 9;
-          p1Title = `Cichowicz VC II: Group ${CICHOWICZ_VCII[idx]}`;
-          p1Page = 21 + idx; // p.21..29
-        }
+        // Área 1: Aquecimento (Stamp / Rippas / Plog)
+        const wBooks = ['Stamp', 'Rippas', 'Plog_Method'];
+        const a1Book = wBooks[(i - 1) % 3];
+        const a1Page = a1Book === 'Stamp' ? (4 + ((i - 1) % 20)) : (a1Book === 'Rippas' ? (3 + ((i - 1) % 18)) : (5 + ((i - 1) % 30)));
+        const a1Title = a1Book === 'Stamp'
+          ? `Stamp: Warm-Up & Bending #${((i - 1) % 12) + 1}`
+          : (a1Book === 'Rippas' ? `Rippas: Centering Exercise #${((i - 1) % 15) + 1}` : `Plog Bk ${Math.min(7, phaseId)}: Warm-Up p.${a1Page}`);
 
-        // ---- PILAR 2: Flexibilidade (Bai Lin, Schlossberg, Vizzutti Bk 1 Lip Flex) ----
-        let p2Book = 'bailin', p2Title = '', p2Page = 7;
-        if (i % 3 === 1) {
-          const ex = Math.min(39, Math.ceil(i / 2.6));
-          p2Book = 'bailin';
-          p2Title = `Bai Lin: Lip Flexibilities Ex. ${ex}`;
-          p2Page = baiLinPdfPage(ex);
-        } else if (i % 3 === 2) {
-          const printed = 1 + ((i - 1) % 45);
-          p2Book = 'schlossberg';
-          p2Title = `Schlossberg: Daily Drills (p. impr. ${printed})`;
-          p2Page = schlossbergPdfPage(printed);
-        } else {
-          const vfPage = 15 + ((Math.floor(i / 3) - 1) % 17); // p.15..31
-          p2Book = 'vizzutti1';
-          p2Title = `Vizzutti Bk 1: Lip Flexibilities (p. ${vfPage})`;
-          p2Page = vfPage;
-        }
+        // Área 2: Som & Notas Longas (Cichowicz / Schlossberg / Vizzutti Bk1)
+        const sBooks = ['Cichowicz', 'Schlossberg', 'Vizzutti_Bk1'];
+        const a2Book = sBooks[(i - 1) % 3];
+        const a2Page = a2Book === 'Cichowicz' ? (11 + ((i - 1) % 19)) : (a2Book === 'Schlossberg' ? (7 + ((i - 1) % 24)) : (7 + ((i - 1) % 8)));
+        const a2Title = a2Book === 'Cichowicz'
+          ? `Cichowicz: Flow Studies ${i <= 50 ? 'VC I' : 'VC II'} (p. ${a2Page})`
+          : (a2Book === 'Schlossberg' ? `Schlossberg: Long Note Drill (p. ${a2Page})` : `Vizzutti Bk 1: Long Tones #${((i - 1) % 8) + 1}`);
 
-        // ---- PILAR 3: Técnica (Arban / Vizzutti Bk 1 & Bk 2) ----
-        let p3Title = '', p3Book = 'arban', p3Page = 12;
-        // ---- PILAR 4: Repertório e Estudos Melódicos (Getchell 1/2, Concone, Vizzutti Bk 3, Nathan Ost, Arban Solos) ----
-        let p4Title = '', p4Book = 'getchell1', p4Page = 3;
-
-        let title = `Etapa ${i}`;
-
+        // Área 3: Flexibilidade (Bai Lin / Irons / Collin)
+        let a3Book = 'Bai_Lin', a3Page = 7 + ((i - 1) % 32), a3Title = '';
         if (phaseId === 1) {
-          if (i <= 8) {
-            const syncPages = [23, 23, 24, 24, 25, 25, 24, 26];
-            title = `Etapa ${i}: Primeiros Estudos e Síncopas (Bolvin L.${i})`;
-            if (i % 2 === 0) {
-              p3Book = 'vizzutti1';
-              p3Page = 32 + (i - 2);
-              p3Title = `Vizzutti Bk 1: Technical Studies (p. ${p3Page})`;
-            } else {
-              p3Book = 'arban';
-              p3Page = syncPages[i - 1];
-              p3Title = `Arban: First Studies & Síncopas (p. ${p3Page})`;
-            }
-            const gNum = i;
-            p4Book = i % 3 === 0 ? 'concone' : 'getchell1';
-            if (p4Book === 'concone') {
-              const cNum = Math.ceil(i / 3);
-              p4Page = CONCONE_STUDY_PAGE[cNum] || 2;
-              p4Title = `Concone: Lyrical Study #${cNum}`;
-            } else {
-              p4Page = GETCHELL1_STUDY_PAGE[gNum] || 3;
-              p4Title = `Getchell Bk 1: Study #${gNum}`;
-            }
-          } else if (i <= 17) {
-            const key = easyMajorKeys[(i - 9) % easyMajorKeys.length];
-            title = `Etapa ${i}: Ritmos, Cromática e ${key} (Bolvin L.${i})`;
-            if (i % 3 === 0) {
-              p3Book = 'vizzutti2';
-              p3Page = 51 + (i - 9);
-              p3Title = `Vizzutti Bk 2: Scales — ${key} (p. ${p3Page})`;
-            } else {
-              p3Book = 'arban';
-              p3Page = 59 + ((i - 9) % 16);
-              p3Title = `Arban: Escala ${key} • Ritmos (p. ${p3Page})`;
-            }
-            if (i % 4 === 0) {
-              p4Book = 'ost';
-              p4Page = 5 + Math.floor((i - 9) / 2); // Early Trumpeter p. 5..12
-              p4Title = `Nathan Ost: 21 Early Trumpeter (p. ${p4Page})`;
-            } else if (i % 3 === 0) {
-              const cNum = 3 + Math.floor((i - 9) / 3);
-              p4Book = 'concone';
-              p4Page = CONCONE_STUDY_PAGE[cNum] || 3;
-              p4Title = `Concone: Lyrical Study #${cNum}`;
-            } else {
-              const gNum = 9 + (i - 9) * 2;
-              p4Book = 'getchell1';
-              p4Page = GETCHELL1_STUDY_PAGE[gNum] || 7;
-              p4Title = `Getchell Bk 1: Study #${gNum}`;
-            }
-          } else if (i <= 21) {
-            title = `Etapa ${i}: Grupetos, Cromática e 6/8 (Bolvin L.${i})`;
-            p3Book = 'vizzutti1';
-            p3Page = 66 + (i - 18);
-            p3Title = `Vizzutti Bk 1: Finger Flexibilities (p. ${p3Page})`;
-            const gNum = 28 + (i - 18) * 3;
-            p4Book = i % 2 === 0 ? 'ost' : 'getchell1';
-            p4Page = i % 2 === 0 ? 9 + Math.floor((i - 18) / 2) : (GETCHELL1_STUDY_PAGE[gNum] || 14);
-            p4Title = i % 2 === 0 ? `Nathan Ost: Early Trumpeter (p. ${p4Page})` : `Getchell Bk 1: Study #${gNum}`;
-          } else {
-            const revs = ['Síncopas (p. 23–25)', 'Slurs (p. 39–47)', 'Escalas Maiores + Cromática', 'Tonguing Simples'];
-            title = `Etapa ${i}: Revisão Fase 1 — ${revs[i - 22]}`;
-            p3Book = 'arban';
-            p3Page = [23, 39, 59, 12][i - 22];
-            p3Title = `Arban Revisão: ${revs[i - 22]}`;
-            p4Book = i === 25 ? 'concone' : 'vizzutti3';
-            p4Page = i === 25 ? CONCONE_STUDY_PAGE[7] : (7 + (i - 22));
-            p4Title = i === 25 ? 'Concone #7 (Performance)' : `Vizzutti Bk 3: Intermediate Etude (p. ${p4Page})`;
-          }
-        } else if (phaseId === 2) {
-          if (i <= 37) {
-            const intLabels = ['3.ªs', '4.ªs', '5.ªs', '6.ªs'];
-            title = `Etapa ${i}: Intervalos, Menores e Duplo (Bolvin L.${i - 4})`;
-            if (i % 2 === 0) {
-              p3Book = 'vizzutti2';
-              p3Page = 7 + (i - 26); // Interval Studies p. 7..18
-              p3Title = `Vizzutti Bk 2: Interval Studies — ${intLabels[(i - 26) % 4]} (p. ${p3Page})`;
-            } else {
-              p3Book = 'arban';
-              p3Page = 126 + Math.min(3, Math.floor((i - 26) / 3));
-              p3Title = `Arban: Intervalos (${intLabels[(i - 26) % 4]}) • ${minorKeys[(i - 26) % minorKeys.length]}`;
-            }
-            if (i % 4 === 0) {
-              p4Book = 'ost';
-              p4Page = 15 + Math.floor((i - 26) / 2); // Characteristic p. 15..35
-              p4Title = `Nathan Ost: Characteristic Studies (p. ${p4Page})`;
-            } else if (i % 3 === 0) {
-              const cNum = 8 + Math.floor((i - 26) / 2);
-              p4Book = 'concone';
-              p4Page = CONCONE_STUDY_PAGE[cNum] || 7;
-              p4Title = `Concone: Lyrical Study #${cNum}`;
-            } else {
-              const gNum = Math.min(64, 38 + (i - 26) * 2);
-              p4Book = 'getchell1';
-              p4Page = GETCHELL1_STUDY_PAGE[gNum] || 17;
-              p4Title = `Getchell Bk 1: Study #${gNum}`;
-            }
-          } else if (i <= 46) {
-            title = `Etapa ${i}: Articulação Dupla/Tripla e Ornamentos (Bolvin L.${i - 4})`;
-            if (i % 2 === 0) {
-              p3Book = 'vizzutti1';
-              p3Page = 82 + (i - 38); // Double Tonguing p. 82..95
-              p3Title = `Vizzutti Bk 1: Double Tonguing (p. ${p3Page})`;
-            } else {
-              p3Book = 'arban';
-              p3Page = 155 + (i - 38);
-              p3Title = `Arban: Articulação Tripla & Ornamentos (p. ${p3Page})`;
-            }
-            p4Book = i % 2 === 0 ? 'vizzutti3' : 'concone';
-            p4Page = i % 2 === 0 ? (12 + Math.floor((i - 38) / 2)) : (CONCONE_STUDY_PAGE[12 + Math.floor((i - 38) / 2)] || 10);
-            p4Title = i % 2 === 0 ? `Vizzutti Bk 3: Vocalise Studies (p. ${p4Page})` : `Concone: Lyrical Study #${12 + Math.floor((i - 38) / 2)}`;
-          } else {
-            const revs2 = ['Intervalos (3.ªs a 6.ªs)', 'Escalas Menores', 'Ornamentos', 'Tonguing Duplo'];
-            title = `Etapa ${i}: Revisão Fase 2 — ${revs2[i - 47]}`;
-            p3Book = 'vizzutti2';
-            p3Page = [18, 75, 19, 27][i - 47];
-            p3Title = `Vizzutti Bk 2 Revisão: ${revs2[i - 47]} (p. ${p3Page})`;
-            const cNum = 15 + (i - 47);
-            p4Book = 'concone';
-            p4Page = CONCONE_STUDY_PAGE[cNum] || 13;
-            p4Title = `Concone: Lyrical Study #${cNum}`;
-          }
-        } else if (phaseId === 3) {
-          if (i <= 65) {
-            title = `Etapa ${i}: Triplo, Acordes e Transposição (Bolvin L.${i - 10})`;
-            if (i <= 57) {
-              p3Book = 'vizzutti1';
-              p3Page = 96 + (i - 51); // Triple Tonguing p. 96..109
-              p3Title = `Vizzutti Bk 1: Triple Tonguing (p. ${p3Page})`;
-            } else {
-              p3Book = 'vizzutti2';
-              p3Page = 19 + (i - 58) * 2; // Chordal Studies p. 19..50
-              p3Title = `Vizzutti Bk 2: Chordal Studies (p. ${p3Page})`;
-            }
-            if (i % 3 === 0) {
-              p4Book = 'ost';
-              p4Page = 38 + Math.floor((i - 51) / 2); // Lyrical Studies p. 38..51
-              p4Title = `Nathan Ost: 21 Lyrical Studies (p. ${p4Page})`;
-            } else if (i % 2 === 1) {
-              p4Book = 'vizzutti3';
-              p4Page = 21 + Math.floor((i - 51) / 2); // Rhythmic Etudes p. 21..33
-              p4Title = `Vizzutti Bk 3: Rhythmic Etudes (p. ${p4Page})`;
-            } else {
-              const cNum = 18 + Math.floor((i - 51) / 2);
-              p4Book = 'concone';
-              p4Page = CONCONE_STUDY_PAGE[cNum] || 17;
-              p4Title = `Concone: Lyrical Study #${cNum}`;
-            }
-          } else if (i <= 72) {
-            title = `Etapa ${i}: Odd Groupings, Velocidade e Duetos (Bolvin L.${i - 10})`;
-            p3Book = 'vizzutti1';
-            p3Page = 110 + (i - 66); // Odd Groupings p. 110..119
-            p3Title = `Vizzutti Bk 1: Odd Groupings (p. ${p3Page})`;
-            p4Book = i % 2 === 0 ? 'vizzutti3' : 'ost';
-            p4Page = i % 2 === 0 ? (34 + (i - 66) * 2) : (54 + (i - 66)); // Duets p.34 / Miniature p.54
-            p4Title = i % 2 === 0 ? `Vizzutti Bk 3: Concert Duets (p. ${p4Page})` : `Nathan Ost: 21 Miniature Etudes (p. ${p4Page})`;
-          } else {
-            const revs3 = ['Triplo em Arpejos', 'Duplo em Cromáticas', 'Acordes & Intervalos'];
-            title = `Etapa ${i}: Revisão Fase 3 — ${revs3[i - 73]}`;
-            p3Book = 'vizzutti2';
-            p3Page = [23, 84, 45][i - 73];
-            p3Title = `Vizzutti Bk 2 Revisão: ${revs3[i - 73]} (p. ${p3Page})`;
-            const cNum = 23 + (i - 73);
-            p4Book = 'concone';
-            p4Page = CONCONE_STUDY_PAGE[cNum] || 23;
-            p4Title = `Concone: Lyrical Study #${cNum}`;
-          }
+          a3Book = i % 3 === 0 ? 'Irons' : 'Bai_Lin';
+          a3Page = a3Book === 'Irons' ? (4 + Math.ceil(i / 4)) : (7 + Math.floor(i / 2));
+          a3Title = a3Book === 'Irons' ? `Earl Irons: Group #${Math.ceil(i / 4)}` : `Bai Lin: Lip Flexibility Ex. ${Math.ceil(i / 2)}`;
+        } else if (phaseId <= 3) {
+          const fBooks = ['Bai_Lin', 'Irons', 'Collin'];
+          a3Book = fBooks[(i - 1) % 3];
+          a3Page = a3Book === 'Irons' ? (6 + ((i - 1) % 24)) : (a3Book === 'Collin' ? (8 + ((i - 1) % 35)) : (12 + ((i - 1) % 28)));
+          a3Title = a3Book === 'Irons' ? `Earl Irons: Group #${((i - 1) % 27) + 1}` : (a3Book === 'Collin' ? `Charles Collin: Advanced Flex (p. ${a3Page})` : `Bai Lin: Lip Flexibilities (p. ${a3Page})`);
         } else {
-          // Fase 4: Etapas 76–100
-          if (i <= 89) {
-            const charNum = i - 75;
-            title = `Etapa ${i}: Estudo Característico n.º ${charNum} e Registo Agudo`;
-            if (i % 2 === 0) {
-              p3Book = 'vizzutti1';
-              p3Page = 120 + Math.min(8, Math.floor((i - 76) / 2)); // Upper Register p. 120..128
-              p3Title = `Vizzutti Bk 1: Upper Register & Endurance (p. ${p3Page})`;
-            } else {
-              p3Book = 'arban';
-              p3Page = [132, 135, 136, 138][charNum % 4];
-              p3Title = `Arban: Velocity & Transp. (p. ${p3Page})`;
-            }
-            if (i % 3 === 0) {
-              p4Book = 'vizzutti3';
-              p4Page = 60 + Math.min(18, (i - 76)); // Advanced Etudes p. 60..80
-              p4Title = `Vizzutti Bk 3: Advanced Etudes (p. ${p4Page})`;
-            } else if (i % 3 === 1) {
-              p4Book = 'ost';
-              p4Page = 15 + Math.min(20, (i - 76) * 2); // Ost Characteristic
-              p4Title = `Nathan Ost: Characteristic Study (p. ${p4Page})`;
-            } else {
-              p4Book = 'arban';
-              p4Page = charNum === 14 ? 298 : 284 + charNum;
-              p4Title = `Arban: Estudo Característico #${charNum}`;
-            }
-          } else if (i <= 96) {
-            const soloIdx = i - 89;
-            const soloPages = [301, 305, 309, 313, 317, 320, 323];
-            title = `Etapa ${i}: Solo / Fantasia n.º ${soloIdx}`;
-            p3Book = 'vizzutti3';
-            p3Page = 68 + soloIdx;
-            p3Title = `Vizzutti Bk 3: Advanced Etude (p. ${p3Page})`;
-            p4Book = 'arban';
-            p4Page = soloPages[soloIdx - 1];
-            p4Title = `Arban Solo / Fantasia #${soloIdx} (p. ${p4Page})`;
-          } else if (i === 97) {
-            title = 'Etapa 97: Solo / Fantasia n.º 12';
-            p3Book = 'vizzutti3'; p3Page = 77;
-            p3Title = 'Vizzutti Bk 3: Grand Concert Etude (p. 77)';
-            p4Book = 'arban'; p4Page = 344;
-            p4Title = 'Arban Solo #12 (variações e expressão)';
-          } else if (i === 98) {
-            title = 'Etapa 98: A Arte de Frasear (Melodias Cantabile)';
-            p3Book = 'ost'; p3Page = 48;
-            p3Title = 'Nathan Ost: 21 Lyrical Studies (p. 48)';
-            p4Book = 'concone'; p4Page = CONCONE_STUDY_PAGE[29];
-            p4Title = 'Concone: Lyrical Study #29';
-          } else if (i === 99) {
-            title = 'Etapa 99: Carnaval de Veneza (Secções e Variações)';
-            p3Book = 'arban'; p3Page = 339;
-            p3Title = 'Arban: Estudo lento das variações (p. 339)';
-            p4Book = 'arban'; p4Page = 339;
-            p4Title = 'Arban Solo #11 — Carnaval de Veneza (p. 339–343)';
-          } else {
-            title = 'Etapa 100: Consolidação Final — Execução Integral';
-            p3Book = 'arban'; p3Page = 339;
-            p3Title = 'Arban: Run-through completo sem paragens';
-            p4Book = 'concone'; p4Page = CONCONE_STUDY_PAGE[32];
-            p4Title = 'Carnaval de Veneza (integral) + Concone #32 (p. 35)';
-          }
+          a3Book = i % 2 === 0 ? 'Collin' : 'Irons';
+          a3Page = a3Book === 'Collin' ? (25 + ((i - 1) % 45)) : (18 + ((i - 1) % 18));
+          a3Title = a3Book === 'Collin' ? `Charles Collin: Vol. ${phaseId === 5 ? 3 : 2} (p. ${a3Page})` : `Earl Irons: Advanced Group (p. ${a3Page})`;
         }
+
+        // Área 4: Articulação & Língua (Arban / Vizzutti Bk1)
+        const a4Book = i % 2 === 0 ? 'Vizzutti_Bk1' : 'Arban';
+        let a4Title = '', a4Page = 12;
+        if (phaseId === 1) {
+          a4Page = a4Book === 'Vizzutti_Bk1' ? (78 + (i % 6)) : (12 + (i % 14));
+          a4Title = a4Book === 'Vizzutti_Bk1' ? `Vizzutti Bk 1: Single Tonguing (p. ${a4Page})` : `Arban: Articulação Simples (p. ${a4Page})`;
+        } else if (phaseId === 2) {
+          a4Page = a4Book === 'Vizzutti_Bk1' ? (82 + (i % 12)) : (155 + (i % 15));
+          a4Title = a4Book === 'Vizzutti_Bk1' ? `Vizzutti Bk 1: Double Tonguing (p. ${a4Page})` : `Arban: Articulação Dupla (p. ${a4Page})`;
+        } else if (phaseId === 3) {
+          a4Page = a4Book === 'Vizzutti_Bk1' ? (96 + (i % 12)) : (165 + (i % 18));
+          a4Title = a4Book === 'Vizzutti_Bk1' ? `Vizzutti Bk 1: Triple Tonguing (p. ${a4Page})` : `Arban: Articulação Tripla (p. ${a4Page})`;
+        } else {
+          a4Page = a4Book === 'Vizzutti_Bk1' ? (108 + (i % 14)) : (175 + (i % 20));
+          a4Title = `Virtuosismo em Articulação (${a4Book === 'Vizzutti_Bk1' ? 'Vizzutti' : 'Arban'} p. ${a4Page})`;
+        }
+
+        // Área 5: Escalas & Técnica (Clarke / Vizzutti Bk2 / Sachse)
+        let a5Book = 'Clarke', a5Page = 5 + ((i - 1) % 30), a5Title = '';
+        if (phaseId === 1) {
+          a5Book = i % 2 === 0 ? 'Vizzutti_Bk2' : 'Clarke';
+          a5Page = a5Book === 'Vizzutti_Bk2' ? (51 + (i % 15)) : (4 + (i % 10));
+          a5Title = a5Book === 'Vizzutti_Bk2' ? `Vizzutti Bk 2: Escalas ${key} (p. ${a5Page})` : `Clarke: First Study — ${key} (p. ${a5Page})`;
+        } else if (phaseId === 2) {
+          a5Book = i % 2 === 0 ? 'Clarke' : 'Vizzutti_Bk2';
+          a5Page = a5Book === 'Clarke' ? (10 + (i % 18)) : (7 + (i % 20));
+          a5Title = a5Book === 'Clarke' ? `Clarke: Technical Study #${Math.min(10, 2 + Math.floor((i - 20) / 4))}` : `Vizzutti Bk 2: Intervalos ${key} (p. ${a5Page})`;
+        } else if (phaseId === 3) {
+          a5Book = i % 3 === 0 ? 'Sachse' : (i % 2 === 0 ? 'Clarke' : 'Vizzutti_Bk2');
+          a5Page = a5Book === 'Sachse' ? (3 + (i - 40)) : (a5Book === 'Clarke' ? (18 + (i % 20)) : (19 + (i % 28)));
+          a5Title = a5Book === 'Sachse' ? `Sachse: Transposição Estudo #${Math.max(1, i - 40)}` : (a5Book === 'Clarke' ? `Clarke: Study #${Math.min(10, 4 + Math.floor((i - 40) / 4))}` : `Vizzutti Bk 2: Acordes ${key} (p. ${a5Page})`);
+        } else {
+          a5Book = i % 2 === 0 ? 'Sachse' : 'Clarke';
+          a5Page = a5Book === 'Sachse' ? (25 + (i - 60)) : (25 + (i % 24));
+          a5Title = a5Book === 'Sachse' ? `Sachse: Transposição Avançada #${Math.min(100, i)}` : `Clarke: Velocidade & Escalas — ${key} (p. ${a5Page})`;
+        }
+
+        // Área 6: Estudo / Melodia / Repertório
+        let a6Book = 'Getchell_Bk1', a6Page = 3, a6Title = '';
+        if (phaseId === 1) {
+          const rBooks = ['Getchell_Bk1', 'Hering', 'Concone', 'Nathan_OST'];
+          a6Book = rBooks[(i - 1) % 4];
+          a6Page = a6Book === 'Getchell_Bk1' ? (2 + i) : (a6Book === 'Concone' ? (1 + Math.ceil(i / 2)) : (4 + Math.ceil(i / 2)));
+          a6Title = `${getBookById(a6Book).short}: Estudo #${i}`;
+        } else if (phaseId === 2) {
+          const rBooks = ['Getchell_Bk2', 'Hering', 'Concone', 'Vizzutti_Bk3'];
+          a6Book = rBooks[(i - 1) % 4];
+          a6Page = 6 + ((i - 20) % 28);
+          a6Title = `${getBookById(a6Book).short}: Estudo Melódico #${i - 10}`;
+        } else if (phaseId === 3) {
+          const rBooks = ['Nathan_OST', 'Vizzutti_Bk3', 'Concone', 'Brandt'];
+          a6Book = rBooks[(i - 1) % 4];
+          a6Page = a6Book === 'Brandt' ? (4 + ((i - 40) % 20)) : (15 + ((i - 40) % 30));
+          a6Title = `${getBookById(a6Book).short}: Estudo Característico (p. ${a6Page})`;
+        } else if (phaseId === 4) {
+          const rBooks = ['Brandt', 'Vizzutti_Bk3', 'Nathan_OST', 'Charlier'];
+          a6Book = rBooks[(i - 1) % 4];
+          a6Page = a6Book === 'Charlier' ? (3 + ((i - 60) % 25)) : (15 + ((i - 60) % 35));
+          a6Title = `${getBookById(a6Book).short}: Estudo Avançado (p. ${a6Page})`;
+        } else {
+          const rBooks = ['Charlier', 'Brandt', 'Vizzutti_Bk3', 'Arban'];
+          a6Book = rBooks[(i - 1) % 4];
+          a6Page = a6Book === 'Charlier' ? (10 + ((i - 80) * 2)) : (a6Book === 'Arban' ? (300 + ((i - 80) * 2)) : (30 + ((i - 80) % 35)));
+          a6Title = a6Book === 'Arban' ? `Arban: Solo / Fantasia (p. ${a6Page})` : `${getBookById(a6Book).short}: Estudo Transcendente (p. ${a6Page})`;
+        }
+
+        const subStages = [
+          { id: `s${i}_a1`, area: 1, label: AREA_META[0].label, title: a1Title, bookId: a1Book, page: a1Page, xp: AREA_META[0].xp },
+          { id: `s${i}_a2`, area: 2, label: AREA_META[1].label, title: a2Title, bookId: a2Book, page: a2Page, xp: AREA_META[1].xp },
+          { id: `s${i}_a3`, area: 3, label: AREA_META[2].label, title: a3Title, bookId: a3Book, page: a3Page, xp: AREA_META[2].xp },
+          { id: `s${i}_a4`, area: 4, label: AREA_META[3].label, title: a4Title, bookId: a4Book, page: a4Page, xp: AREA_META[3].xp },
+          { id: `s${i}_a5`, area: 5, label: AREA_META[4].label, title: a5Title, bookId: a5Book, page: a5Page, xp: AREA_META[4].xp },
+          { id: `s${i}_a6`, area: 6, label: AREA_META[5].label, title: a6Title, bookId: a6Book, page: a6Page, xp: AREA_META[5].xp }
+        ];
 
         stages.push({
           id: i,
+          code,
           phaseId,
-          title,
-          subStages: [
-            { id: `s${i}_p1`, pillar: 1, label: 'Pilar 1 • Som', title: p1Title, bookId: p1Book, page: p1Page, xp: 10 },
-            { id: `s${i}_p2`, pillar: 2, label: 'Pilar 2 • Flexibilidade', title: p2Title, bookId: p2Book, page: p2Page, xp: 10 },
-            { id: `s${i}_p3`, pillar: 3, label: 'Pilar 3 • Técnica', title: p3Title, bookId: p3Book, page: p3Page, xp: 15 },
-            { id: `s${i}_p4`, pillar: 4, label: 'Pilar 4 • Repertório', title: p4Title, bookId: p4Book, page: p4Page, xp: 15 }
-          ]
+          title: `Etapa ${i}: ${phase.title} — ${key}`,
+          subStages
         });
       }
       return stages;
@@ -842,40 +738,52 @@
 
     const ALL_STAGES = build100Stages();
 
-    const BADGES = [
-      { id: 'b_first', title: 'Primeiro Sopro', icon: '🌬️', desc: 'Concluiu o seu primeiro exercício.', check: (s) => (s.warmupDone.length + s.subDone.length) >= 1 },
-      { id: 'b_warm', title: 'Mestre do Aquecimento', icon: '🔥', desc: 'Concluiu todos os 6 exercícios dos Pilares 1 e 2.', check: (s) => DEFAULT_WARMUP.every(w => s.warmupDone.includes(w.id)) },
-      { id: 'b_p1', title: 'Bronze da Fase 1', icon: '🥉', desc: 'Concluiu todas as Etapas 1–25.', check: (s) => isPhaseComplete(1, s) },
-      { id: 'b_p2', title: 'Prata da Fase 2', icon: '🎺', desc: 'Concluiu todas as Etapas 26–50.', check: (s) => isPhaseComplete(2, s) },
-      { id: 'b_p3', title: 'Ouro da Fase 3', icon: '⚡', desc: 'Concluiu todas as Etapas 51–75.', check: (s) => isPhaseComplete(3, s) },
-      { id: 'b_p4', title: 'Virtuoso da Fase 4', icon: '👑', desc: 'Concluiu todas as Etapas 76–100.', check: (s) => isPhaseComplete(4, s) },
-      { id: 'b_50', title: 'Meio Caminho', icon: '🧭', desc: 'Concluiu 50 etapas completas.', check: (s) => countCompletedStages(s) >= 50 },
-      { id: 'b_100', title: 'Mestre do Sopro', icon: '🏆', desc: 'Concluiu 100% das 100 Etapas!', check: (s) => countCompletedStages(s) >= 100 }
-    ];
+    // 100 Prémios (exatamente 1 por etapa 1–100)
+    const BADGES = ALL_STAGES.map(st => {
+      const p = PHASES[st.phaseId - 1];
+      const icons = ['🥉', '🎺', '⚡', '🔥', '👑'];
+      return {
+        id: `badge_stage_${st.id}`,
+        stageId: st.id,
+        phaseId: st.phaseId,
+        code: st.code,
+        icon: st.id === 100 ? '🏆' : icons[st.phaseId - 1],
+        title: `Medalha Etapa ${st.id}`,
+        desc: `Concluir todas as 6 áreas da ${st.title}.`,
+        phaseTitle: p.title
+      };
+    });
 
     // =========================================================================
-    // 4. ESTADO PERSISTENTE (sopro_diario_state_v5)
+    // 4. ESTADO PERSISTENTE (localStorage: sopro_diario_state_v6)
     // =========================================================================
-    const STORAGE_KEY = 'sopro_diario_state_v5';
+    const STORAGE_KEY = 'sopro_diario_state_v6';
     const pdfStore = {};
 
     let state = {
-      warmupDone: [],
+      currentStageId: 1,
       subDone: [],
+      practiceLog: {},
+      extraPieces: [],
       pageOverrides: {},
       unlockedBadges: [],
       xp: 0,
       lastAttachedNames: {}
     };
 
-    let activeTab = 'aquecimento';
+    let activeTab = 'inicio';
     let quickToolTab = 'metronomo';
+    let badgeFilter = 'all';
     let pendingPdfOpen = null;
     let editingPageTarget = null;
-    const warmupTimers = {};
+    let loggingPracticeTarget = null;
+    let editingExtraPieceId = null;
     const openAccordions = new Set([1]);
     let currentPage = 1;
     const STAGES_PER_PAGE = 10;
+
+    // Cronómetros ao vivo
+    const liveTimers = {};
 
     let currentPdfDoc = null;
     let currentPdfPage = 1;
@@ -884,15 +792,26 @@
     let currentPdfFitWidth = false;
 
     function loadState() {
-      const defaults = { warmupDone: [], subDone: [], pageOverrides: {}, unlockedBadges: [], xp: 0, lastAttachedNames: {} };
+      const defaults = {
+        currentStageId: 1,
+        subDone: [],
+        practiceLog: {},
+        extraPieces: [],
+        pageOverrides: {},
+        unlockedBadges: [],
+        xp: 0,
+        lastAttachedNames: {}
+      };
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sopro_diario_state_v4');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaults;
         const p = JSON.parse(raw);
         if (!p || typeof p !== 'object') return defaults;
         return {
-          warmupDone: Array.isArray(p.warmupDone) ? p.warmupDone : [],
+          currentStageId: Math.min(100, Math.max(1, Number(p.currentStageId) || 1)),
           subDone: Array.isArray(p.subDone) ? p.subDone : [],
+          practiceLog: p.practiceLog && typeof p.practiceLog === 'object' ? p.practiceLog : {},
+          extraPieces: Array.isArray(p.extraPieces) ? p.extraPieces : [],
           pageOverrides: p.pageOverrides && typeof p.pageOverrides === 'object' ? p.pageOverrides : {},
           unlockedBadges: Array.isArray(p.unlockedBadges) ? p.unlockedBadges : [],
           xp: Number(p.xp) || 0,
@@ -904,11 +823,7 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('Erro ao gravar localStorage:', e);
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function isPdfJsReady() {
@@ -939,10 +854,6 @@
       return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
 
-    function getBookById(id) {
-      return BOOKS.find(b => b.id === id) || { id, name: `${id}.pdf`, short: id, pages: null, note: '' };
-    }
-
     function getEffectivePage(key, defaultPage) {
       return state.pageOverrides && state.pageOverrides[key] ? Number(state.pageOverrides[key]) : defaultPage;
     }
@@ -955,23 +866,50 @@
       return ALL_STAGES.filter(stage => isStageComplete(stage, st)).length;
     }
 
-    function isPhaseComplete(phaseId, st = state) {
-      const pStages = ALL_STAGES.filter(s => s.phaseId === phaseId);
-      return pStages.length > 0 && pStages.every(stage => isStageComplete(stage, st));
+    function getPracticeStat(subId) {
+      return state.practiceLog[subId] || { count: 0, minutes: 0 };
+    }
+
+    function formatMinutes(totalMins) {
+      const m = Math.max(0, Math.round(Number(totalMins) || 0));
+      if (m < 60) return `${m} min`;
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      return `${h}h ${String(r).padStart(2, '0')}m`;
+    }
+
+    function getGlobalTimeMinutes() {
+      let sum = 0;
+      Object.values(state.practiceLog).forEach(entry => { sum += Number(entry.minutes) || 0; });
+      state.extraPieces.forEach(p => { sum += Number(p.minutes) || 0; });
+      return sum;
+    }
+
+    function getGlobalSessionsCount() {
+      let sum = 0;
+      Object.values(state.practiceLog).forEach(entry => { sum += Number(entry.count) || 0; });
+      state.extraPieces.forEach(p => { sum += Number(p.count) || 0; });
+      return sum;
+    }
+
+    function getStageTimeMinutes(stageId) {
+      const stage = ALL_STAGES.find(s => s.id === stageId);
+      if (!stage) return 0;
+      return stage.subStages.reduce((acc, sub) => acc + (getPracticeStat(sub.id).minutes || 0), 0);
     }
 
     function getLevelInfo(xp) {
-      if (xp >= 4000) return { level: 6, name: 'Mestre do Sopro' };
-      if (xp >= 2500) return { level: 5, name: 'Virtuoso' };
-      if (xp >= 1400) return { level: 4, name: 'Solista' };
-      if (xp >= 700) return { level: 3, name: 'Trompetista' };
-      if (xp >= 250) return { level: 2, name: 'Praticante' };
+      if (xp >= 5500) return { level: 6, name: 'Mestre do Sopro' };
+      if (xp >= 3500) return { level: 5, name: 'Virtuoso' };
+      if (xp >= 2000) return { level: 4, name: 'Solista' };
+      if (xp >= 1000) return { level: 3, name: 'Trompetista' };
+      if (xp >= 350) return { level: 2, name: 'Praticante' };
       return { level: 1, name: 'Aprendiz' };
     }
 
     function updateHeaderStats() {
-      const totalSubs = ALL_STAGES.length * 4 + DEFAULT_WARMUP.length;
-      const doneSubs = state.subDone.length + state.warmupDone.length;
+      const totalSubs = ALL_STAGES.length * 6;
+      const doneSubs = state.subDone.length;
       const pct = totalSubs ? Math.round((doneSubs / totalSubs) * 100) : 0;
       const doneStages = countCompletedStages();
       const lvl = getLevelInfo(state.xp);
@@ -999,11 +937,12 @@
 
     function checkAndUnlockBadges() {
       let changed = false;
-      BADGES.forEach(b => {
-        if (!state.unlockedBadges.includes(b.id) && b.check(state)) {
-          state.unlockedBadges.push(b.id);
+      ALL_STAGES.forEach(st => {
+        const badgeId = `badge_stage_${st.id}`;
+        if (isStageComplete(st) && !state.unlockedBadges.includes(badgeId)) {
+          state.unlockedBadges.push(badgeId);
           changed = true;
-          showToast('Medalha desbloqueada!', b.title, b.icon);
+          showToast('🏆 Prémio Desbloqueado!', `Medalha Etapa ${st.id} (${st.code})`, '🏆');
         }
       });
       if (changed) {
@@ -1024,51 +963,112 @@
           : 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80';
       });
 
+      if (tabName === 'inicio') renderDashboard();
+      if (tabName === 'atual') renderCurrentStage();
       if (tabName === 'ferramentas') mountToolsIntoView();
       if (tabName === 'biblioteca') renderLibrary();
+      if (tabName === 'premios') renderBadges();
     }
 
-    function formatMMSS(sec) {
-      const s = Math.max(0, Number(sec) || 0);
-      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    }
+    // =========================================================================
+    // 5. DASHBOARD (ECRÃ INICIAL POR DEFEITO)
+    // =========================================================================
+    function renderDashboard() {
+      const currStage = ALL_STAGES.find(s => s.id === state.currentStageId) || ALL_STAGES[0];
+      const doneStages = countCompletedStages();
+      const globalMins = getGlobalTimeMinutes();
+      const stageMins = getStageTimeMinutes(currStage.id);
+      const totalSessions = getGlobalSessionsCount();
+      const totalSubs = ALL_STAGES.length * 6;
+      const pct = Math.round((state.subDone.length / totalSubs) * 100);
 
-    function renderWarmup() {
-      const list = document.getElementById('warmup-list');
-      if (!list) return;
-      const doneCount = DEFAULT_WARMUP.filter(w => state.warmupDone.includes(w.id)).length;
-      document.getElementById('warmup-status-text').textContent = `${doneCount} / ${DEFAULT_WARMUP.length} concluídos`;
+      document.getElementById('dash-current-badge').textContent = `Etapa Atual: ${currStage.id} / 100 • ${currStage.code}`;
+      document.getElementById('dash-hero-title').textContent = currStage.title;
+      document.getElementById('dash-global-pct-label').textContent = `${pct}% concluído (${state.subDone.length}/${totalSubs} exercícios)`;
+      document.getElementById('dash-global-bar').style.width = `${pct}%`;
 
-      list.innerHTML = DEFAULT_WARMUP.map(w => {
-        const isDone = state.warmupDone.includes(w.id);
-        if (!warmupTimers[w.id]) warmupTimers[w.id] = { remaining: w.durationSec, running: false, interval: null };
-        const t = warmupTimers[w.id];
-        const pg = getEffectivePage(w.id, w.page);
+      document.getElementById('dash-stats-grid').innerHTML = `
+        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+          <p class="text-xs text-slate-400">Tempo Global de Estudo</p>
+          <p class="text-2xl font-black text-amber-400 mt-1">${formatMinutes(globalMins)}</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">${totalSessions} sessões registadas</p>
+        </div>
+        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+          <p class="text-xs text-slate-400">Tempo na Etapa Atual</p>
+          <p class="text-2xl font-black text-sky-400 mt-1">${formatMinutes(stageMins)}</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Etapa ${currStage.id} (${currStage.subStages.filter(s => state.subDone.includes(s.id)).length}/6 concluídos)</p>
+        </div>
+        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+          <p class="text-xs text-slate-400">Etapas Concluídas</p>
+          <p class="text-2xl font-black text-emerald-400 mt-1">${doneStages} / 100</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">${state.subDone.length} exercícios concluídos</p>
+        </div>
+        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+          <p class="text-xs text-slate-400">Prémios Desbloqueados</p>
+          <p class="text-2xl font-black text-purple-300 mt-1">${state.unlockedBadges.length} / 100</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">${state.xp} XP acumulados</p>
+        </div>
+      `;
 
+      document.getElementById('dash-phases-grid').innerHTML = PHASES.map(p => {
+        const pStages = ALL_STAGES.filter(s => s.phaseId === p.id);
+        const done = pStages.filter(s => isStageComplete(s)).length;
+        const pPct = Math.round((done / pStages.length) * 100);
         return `
-          <div class="rounded-2xl p-5 border transition ${isDone ? 'bg-slate-800/70 border-amber-500/50' : 'bg-slate-800 border-slate-700 hover:border-slate-600'} flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-start gap-3">
-                  <button onclick="toggleWarmup('${w.id}', ${w.xp})" class="mt-0.5 shrink-0 w-7 h-7 rounded-lg border-2 flex items-center justify-center transition ${isDone ? 'bg-amber-500 border-amber-400 text-slate-950 font-bold' : 'border-slate-500 hover:border-amber-400'}">${isDone ? '✓' : ''}</button>
-                  <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider ${w.pillar === 1 ? 'text-amber-400' : 'text-sky-400'}">${w.pillarLabel} • +${w.xp} XP</span>
-                    <h3 class="text-base sm:text-lg font-extrabold ${isDone ? 'text-amber-300 line-through decoration-amber-500/60' : 'text-white'}">${w.title}</h3>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 shrink-0">
-                  <span class="font-mono text-xs font-bold text-sky-300" id="timer-display-${w.id}">${formatMMSS(t.remaining)}</span>
-                  <button onclick="toggleWarmupTimer('${w.id}')" class="text-xs px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-amber-300 font-bold" id="timer-btn-${w.id}">${t.running ? 'Pausar' : 'Iniciar'}</button>
+          <div onclick="switchTab('plano'); document.getElementById('phase-filter-select').value='${p.id}'; onFilterChange();" class="cursor-pointer rounded-xl bg-slate-900/80 border border-slate-700 hover:border-amber-500/40 p-3 transition">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-bold text-white truncate">${p.icon} ${p.range}</span>
+              <span class="font-bold text-sky-300">${pPct}%</span>
+            </div>
+            <p class="text-[11px] text-slate-400 truncate mb-2">${p.title}</p>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 transition-all duration-300" style="width:${pPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderExtraPieces();
+    }
+
+    // ---- Peças Extra ----
+    function renderExtraPieces() {
+      const container = document.getElementById('extra-pieces-list');
+      if (!container) return;
+      if (!state.extraPieces.length) {
+        container.innerHTML = `<div class="col-span-full rounded-xl bg-slate-900/60 border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">Nenhuma peça extra adicionada. Clique em <strong class="text-amber-300">+ Adicionar Peça Extra</strong> para registar repertório paralelo.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.extraPieces.map(ep => {
+        const timerKey = `ep_${ep.id}`;
+        const t = liveTimers[timerKey] || { sec: 0, running: false };
+        return `
+          <div class="rounded-2xl p-4 border transition ${ep.done ? 'bg-slate-900/60 border-emerald-500/40' : 'bg-slate-900/80 border-slate-700'} flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <button onclick="toggleExtraPieceDone('${ep.id}')" class="mt-0.5 shrink-0 w-6 h-6 rounded-lg border-2 flex items-center justify-center transition ${ep.done ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-bold' : 'border-slate-500 hover:border-amber-400'}">${ep.done ? '✓' : ''}</button>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-sm ${ep.done ? 'text-emerald-300 line-through' : 'text-white'} truncate">${ep.name}</h4>
+                  ${ep.composer ? `<p class="text-xs text-sky-300">${ep.composer}</p>` : ''}
+                  ${ep.notes ? `<p class="text-xs text-slate-400 mt-1">${ep.notes}</p>` : ''}
                 </div>
               </div>
-              <div class="bg-slate-900/60 border border-slate-700/60 rounded-xl p-3">
-                <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-amber-300">Dica:</strong> ${w.tip}</p>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openExtraPieceModal('${ep.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs" title="Editar">✎</button>
+                <button onclick="deleteExtraPiece('${ep.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-red-500/20 text-slate-400 hover:text-red-300 text-xs" title="Remover">🗑</button>
               </div>
             </div>
-            <div class="flex items-center gap-2">
-              <div class="inline-flex items-center rounded-xl overflow-hidden border border-slate-700 bg-slate-900">
-                <button onclick="openPdfAtPage('${w.bookId}', ${pg}, '${escapeAttr(w.title)}')" class="px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/15 transition">Abrir PDF — ${w.bookLabel} Pág. ${pg}</button>
-                <button onclick="openEditPageModal('${w.id}', ${pg}, '${escapeAttr(w.title)}')" class="px-2 py-1.5 text-xs text-slate-400 hover:text-amber-300 border-l border-slate-700" title="Editar página">✎</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+              <div class="flex items-center gap-1.5 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700">${ep.count || 0} treinos</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-800 text-sky-300 border border-slate-700">${formatMinutes(ep.minutes || 0)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="lt-btn-${timerKey}" onclick="toggleLiveTimer('${timerKey}', 'extra', '${ep.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${t.running ? 'bg-red-500/20 text-red-300 border border-red-500/40' : 'bg-slate-800 text-emerald-300 border border-slate-700 hover:border-emerald-400'}">
+                  ${t.running ? `⏹ Parar (${formatSecMMSS(t.sec)})` : '▶ Cronómetro'}
+                </button>
+                <button onclick="quickLogExtraPiece('${ep.id}')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[11px] font-bold">+10 min</button>
               </div>
             </div>
           </div>
@@ -1076,66 +1076,209 @@
       }).join('');
     }
 
-    function toggleWarmup(id, xp) {
-      const idx = state.warmupDone.indexOf(id);
-      if (idx >= 0) {
-        state.warmupDone.splice(idx, 1);
-        state.xp = Math.max(0, state.xp - xp);
+    function openExtraPieceModal(editId = null) {
+      editingExtraPieceId = editId;
+      const modal = document.getElementById('extra-piece-modal');
+      if (editId) {
+        const ep = state.extraPieces.find(x => x.id === editId);
+        document.getElementById('extra-modal-title').textContent = 'Editar Peça Extra';
+        document.getElementById('ep-name').value = ep ? ep.name : '';
+        document.getElementById('ep-composer').value = ep ? ep.composer || '' : '';
+        document.getElementById('ep-notes').value = ep ? ep.notes || '' : '';
       } else {
-        state.warmupDone.push(id);
-        state.xp += xp;
-        showToast('Aquecimento atualizado!', `+${xp} XP`, '🔥');
+        document.getElementById('extra-modal-title').textContent = 'Adicionar Peça Extra';
+        document.getElementById('ep-name').value = '';
+        document.getElementById('ep-composer').value = '';
+        document.getElementById('ep-notes').value = '';
+      }
+      modal.classList.remove('hidden');
+    }
+    function closeExtraPieceModal() { document.getElementById('extra-piece-modal').classList.add('hidden'); editingExtraPieceId = null; }
+    function saveExtraPiece() {
+      const name = document.getElementById('ep-name').value.trim();
+      if (!name) { showToast('Nome obrigatório', 'Indique o nome da peça.', '⚠️'); return; }
+      const composer = document.getElementById('ep-composer').value.trim();
+      const notes = document.getElementById('ep-notes').value.trim();
+      if (editingExtraPieceId) {
+        const ep = state.extraPieces.find(x => x.id === editingExtraPieceId);
+        if (ep) { ep.name = name; ep.composer = composer; ep.notes = notes; }
+      } else {
+        state.extraPieces.push({ id: `ep_${Date.now()}`, name, composer, notes, count: 0, minutes: 0, done: false });
       }
       saveState();
-      checkAndUnlockBadges();
-      updateHeaderStats();
-      renderWarmup();
+      closeExtraPieceModal();
+      renderDashboard();
+      showToast('Peça guardada!', name, '🎵');
+    }
+    function toggleExtraPieceDone(id) {
+      const ep = state.extraPieces.find(x => x.id === id);
+      if (ep) { ep.done = !ep.done; saveState(); renderDashboard(); }
+    }
+    function deleteExtraPiece(id) {
+      state.extraPieces = state.extraPieces.filter(x => x.id !== id);
+      saveState();
+      renderDashboard();
+      showToast('Peça removida', '', '🗑');
+    }
+    function quickLogExtraPiece(id) {
+      const ep = state.extraPieces.find(x => x.id === id);
+      if (!ep) return;
+      ep.count = (ep.count || 0) + 1;
+      ep.minutes = (ep.minutes || 0) + 10;
+      saveState();
+      renderDashboard();
+      showToast('Treino registado!', `${ep.name} (+10 min)`, '⏱️');
     }
 
-    function toggleWarmupTimer(id) {
-      const t = warmupTimers[id];
-      if (!t) return;
+    // =========================================================================
+    // 6. REGISTO DE TREINO SEM CONCLUIR & CRONÓMETRO AO VIVO
+    // =========================================================================
+    function formatSecMMSS(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function openLogPracticeModal(subId, label) {
+      loggingPracticeTarget = subId;
+      document.getElementById('log-practice-label').textContent = label;
+      document.getElementById('log-practice-minutes').value = 10;
+      document.getElementById('log-practice-modal').classList.remove('hidden');
+    }
+    function closeLogPracticeModal() { document.getElementById('log-practice-modal').classList.add('hidden'); loggingPracticeTarget = null; }
+    function setLogMinutes(m) { document.getElementById('log-practice-minutes').value = m; }
+    function saveLogPractice() {
+      const mins = Math.max(1, Number(document.getElementById('log-practice-minutes').value) || 1);
+      if (!loggingPracticeTarget) return;
+      recordPractice(loggingPracticeTarget, mins);
+      closeLogPracticeModal();
+    }
+    function recordPractice(subId, mins) {
+      if (!state.practiceLog[subId]) state.practiceLog[subId] = { count: 0, minutes: 0 };
+      state.practiceLog[subId].count += 1;
+      state.practiceLog[subId].minutes += mins;
+      saveState();
+      showToast('Treino registado!', `+${mins} min (sem concluir o exercício)`, '⏱️');
+      if (activeTab === 'inicio') renderDashboard();
+      if (activeTab === 'atual') renderCurrentStage();
+      if (activeTab === 'plano') renderStages();
+    }
+
+    function toggleLiveTimer(timerKey, kind, id) {
+      if (!liveTimers[timerKey]) liveTimers[timerKey] = { sec: 0, running: false, interval: null };
+      const t = liveTimers[timerKey];
       if (t.running) {
         clearInterval(t.interval);
         t.running = false;
-      } else {
-        if (t.remaining <= 0) {
-          const item = DEFAULT_WARMUP.find(w => w.id === id);
-          t.remaining = item ? item.durationSec : 120;
-        }
-        t.running = true;
-        t.interval = setInterval(() => {
-          t.remaining--;
-          const disp = document.getElementById(`timer-display-${id}`);
-          if (disp) disp.textContent = formatMMSS(t.remaining);
-          if (t.remaining <= 0) {
-            clearInterval(t.interval);
-            t.running = false;
-            const btn = document.getElementById(`timer-btn-${id}`);
-            if (btn) btn.textContent = 'Iniciar';
-            showToast('Tempo concluído!', 'Avance para o próximo exercício.', '⏱️');
+        const mins = Math.max(1, Math.round(t.sec / 60));
+        t.sec = 0;
+        if (kind === 'sub') {
+          recordPractice(id, mins);
+        } else if (kind === 'extra') {
+          const ep = state.extraPieces.find(x => x.id === id);
+          if (ep) {
+            ep.count = (ep.count || 0) + 1;
+            ep.minutes = (ep.minutes || 0) + mins;
+            saveState();
+            showToast('Cronómetro parado!', `${ep.name} (+${mins} min)`, '⏱️');
           }
-        }, 1000);
-      }
-      const btn = document.getElementById(`timer-btn-${id}`);
-      if (btn) btn.textContent = t.running ? 'Pausar' : 'Iniciar';
-    }
-
-    function resetWarmupDay() {
-      DEFAULT_WARMUP.forEach(w => {
-        if (warmupTimers[w.id]) {
-          clearInterval(warmupTimers[w.id].interval);
-          warmupTimers[w.id].running = false;
-          warmupTimers[w.id].remaining = w.durationSec;
         }
-      });
-      state.warmupDone = [];
-      saveState();
-      updateHeaderStats();
-      renderWarmup();
-      showToast('Aquecimento reiniciado', 'Pronto para a sessão de hoje!', '🔄');
+        renderAll();
+      } else {
+        t.running = true;
+        t.sec = 0;
+        t.interval = setInterval(() => {
+          t.sec += 1;
+          const btn = document.getElementById(`lt-btn-${timerKey}`);
+          if (btn) btn.textContent = `⏹ Parar (${formatSecMMSS(t.sec)})`;
+        }, 1000);
+        renderAll();
+      }
     }
 
+    // =========================================================================
+    // 7. VISTA FOCADA: ETAPA ATUAL
+    // =========================================================================
+    function setCurrentStage(stageId) {
+      state.currentStageId = Math.min(100, Math.max(1, Number(stageId) || 1));
+      saveState();
+      renderCurrentStage();
+      renderDashboard();
+    }
+
+    function renderExerciseRowHTML(sub) {
+      const sDone = state.subDone.includes(sub.id);
+      const book = getBookById(sub.bookId);
+      const pg = getEffectivePage(sub.id, sub.page);
+      const meta = AREA_META[sub.area - 1];
+      const pStat = getPracticeStat(sub.id);
+      const timerKey = `sub_${sub.id}`;
+      const t = liveTimers[timerKey] || { sec: 0, running: false };
+
+      return `
+        <div class="p-3.5 sm:px-5 rounded-xl bg-slate-900/60 border border-slate-700/70 flex flex-col lg:flex-row lg:items-center justify-between gap-3 hover:bg-slate-800/60 transition">
+          <div class="flex items-start gap-3 flex-1 min-w-0">
+            <button onclick="toggleSubStage('${sub.id}', ${sub.xp})" class="mt-0.5 shrink-0 w-6 h-6 rounded-lg border-2 flex items-center justify-center transition ${sDone ? 'bg-amber-500 border-amber-400 text-slate-950 font-bold' : 'border-slate-500 hover:border-amber-400'}" title="Marcar como concluído">${sDone ? '✓' : ''}</button>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider ${meta.colorClass}">${sub.area}. ${sub.label}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300">${book.short}</span>
+                <span class="text-[11px] font-bold text-amber-400">+${sub.xp} XP</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-emerald-300">${pStat.count} treinos • ${formatMinutes(pStat.minutes)}</span>
+              </div>
+              <h5 class="font-semibold text-sm mt-1 ${sDone ? 'text-amber-300 line-through decoration-amber-500/60' : 'text-white'}">${sub.title}</h5>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pl-9 lg:pl-0 shrink-0">
+            <button id="lt-btn-${timerKey}" onclick="toggleLiveTimer('${timerKey}', 'sub', '${sub.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${t.running ? 'bg-red-500/20 border-red-500/40 text-red-300' : 'bg-slate-900 border-slate-700 text-emerald-300 hover:border-emerald-400'}">
+              ${t.running ? `⏹ Parar (${formatSecMMSS(t.sec)})` : '▶ Cronómetro'}
+            </button>
+            <button onclick="openLogPracticeModal('${sub.id}', '${escapeAttr(sub.title)}')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold transition">
+              ⏱ Registar Treino
+            </button>
+            <div class="inline-flex items-center rounded-xl overflow-hidden border border-slate-700 bg-slate-900">
+              <button onclick="openPdfAtPage('${sub.bookId}', ${pg}, '${escapeAttr(sub.title)}')" class="px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/15 transition">Abrir PDF na Pág. ${pg}</button>
+              <button onclick="openEditPageModal('${sub.id}', ${pg}, '${escapeAttr(sub.title)}')" class="px-2 py-1.5 text-xs text-slate-400 hover:text-amber-300 border-l border-slate-700" title="Editar página">✎</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCurrentStage() {
+      const stage = ALL_STAGES.find(s => s.id === state.currentStageId) || ALL_STAGES[0];
+      const phase = PHASES[stage.phaseId - 1];
+      const doneCount = stage.subStages.filter(s => state.subDone.includes(s.id)).length;
+      const pct = Math.round((doneCount / 6) * 100);
+      const stageMins = getStageTimeMinutes(stage.id);
+      const options = ALL_STAGES.map(s => `<option value="${s.id}" ${s.id === stage.id ? 'selected' : ''}>Etapa ${s.id} (${s.code})</option>`).join('');
+
+      document.getElementById('current-stage-header').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${phase.icon} Fase ${phase.id}: ${phase.title}</span>
+              <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-sky-300 border border-slate-700">${stage.code}</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">${stage.title}</h2>
+            <p class="text-xs text-slate-400 mt-1">${doneCount}/6 áreas concluídas • Tempo nesta etapa: <strong class="text-sky-300">${formatMinutes(stageMins)}</strong></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setCurrentStage(${stage.id - 1})" ${stage.id <= 1 ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 disabled:opacity-40 hover:border-amber-400">← Anterior</button>
+            <select onchange="setCurrentStage(this.value)" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-amber-300 outline-none">${options}</select>
+            <button onclick="setCurrentStage(${stage.id + 1})" ${stage.id >= 100 ? 'disabled' : ''} class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 disabled:opacity-40 hover:border-amber-400">Seguinte →</button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 transition-all duration-300" style="width:${pct}%"></div>
+        </div>
+      `;
+
+      document.getElementById('current-stage-exercises').innerHTML = stage.subStages.map(sub => renderExerciseRowHTML(sub)).join('');
+    }
+
+    // =========================================================================
+    // 8. VISTA: TODAS AS ETAPAS (1–100)
+    // =========================================================================
     function renderPhaseSummaries() {
       const grid = document.getElementById('phase-summary-grid');
       if (!grid) return;
@@ -1149,7 +1292,7 @@
               <span class="font-bold text-white truncate">${p.icon} ${p.range}</span>
               <span class="font-bold text-sky-300">${pct}%</span>
             </div>
-            <p class="text-[11px] text-slate-400 truncate mb-2">${p.title.split(': ')[1]}</p>
+            <p class="text-[11px] text-slate-400 truncate mb-2">${p.title}</p>
             <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
               <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 transition-all duration-300" style="width:${pct}%"></div>
             </div>
@@ -1169,24 +1312,19 @@
         if (statusVal === 'done' && !complete) return false;
         if (statusVal === 'pending' && complete) return false;
         if (q) {
-          const hay = (stage.title + ' ' + stage.subStages.map(s => `${s.label} ${s.title} ${getBookById(s.bookId).short}`).join(' ')).toLowerCase();
+          const hay = (stage.code + ' ' + stage.title + ' ' + stage.subStages.map(s => `${s.label} ${s.title} ${getBookById(s.bookId).short}`).join(' ')).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
     }
 
-    function onFilterChange() {
-      currentPage = 1;
-      renderStages();
-    }
-
+    function onFilterChange() { currentPage = 1; renderStages(); }
     function toggleAccordion(stageId) {
       if (openAccordions.has(stageId)) openAccordions.delete(stageId);
       else openAccordions.add(stageId);
       renderStages();
     }
-
     function goToPage(pg) {
       currentPage = pg;
       renderStages();
@@ -1216,62 +1354,40 @@
 
       container.innerHTML = slice.map(stage => {
         const doneCount = stage.subStages.filter(s => state.subDone.includes(s.id)).length;
-        const pct = Math.round((doneCount / 4) * 100);
-        const complete = doneCount === 4;
+        const pct = Math.round((doneCount / 6) * 100);
+        const complete = doneCount === 6;
         const isOpen = openAccordions.has(stage.id);
         const phase = PHASES.find(p => p.id === stage.phaseId);
+        const sMins = getStageTimeMinutes(stage.id);
 
         const subsHtml = isOpen ? `
-          <div class="divide-y divide-slate-700/60 border-t border-slate-700/70 bg-slate-900/40">
-            ${stage.subStages.map(sub => {
-              const sDone = state.subDone.includes(sub.id);
-              const book = getBookById(sub.bookId);
-              const pg = getEffectivePage(sub.id, sub.page);
-              return `
-                <div class="p-3.5 sm:px-5 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-slate-700/20 transition">
-                  <div class="flex items-start gap-3 flex-1 min-w-0">
-                    <button onclick="toggleSubStage('${sub.id}', ${sub.xp})" class="mt-0.5 shrink-0 w-6 h-6 rounded-lg border-2 flex items-center justify-center transition ${sDone ? 'bg-amber-500 border-amber-400 text-slate-950 font-bold' : 'border-slate-500 hover:border-amber-400'}">${sDone ? '✓' : ''}</button>
-                    <div class="min-w-0">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] font-bold uppercase tracking-wider ${sub.pillar === 1 ? 'text-amber-400' : (sub.pillar === 2 ? 'text-sky-400' : (sub.pillar === 3 ? 'text-emerald-400' : 'text-purple-300'))}">${sub.label}</span>
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-slate-300">${book.short}</span>
-                        <span class="text-[11px] font-bold text-amber-400">+${sub.xp} XP</span>
-                      </div>
-                      <h5 class="font-semibold text-sm mt-0.5 ${sDone ? 'text-amber-300 line-through decoration-amber-500/60' : 'text-white'}">${sub.title}</h5>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-2 pl-9 md:pl-0 shrink-0">
-                    <div class="inline-flex items-center rounded-xl overflow-hidden border border-slate-700 bg-slate-900">
-                      <button onclick="openPdfAtPage('${sub.bookId}', ${pg}, '${escapeAttr(sub.title)}')" class="px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/15 transition">Abrir PDF na Pág. ${pg}</button>
-                      <button onclick="openEditPageModal('${sub.id}', ${pg}, '${escapeAttr(sub.title)}')" class="px-2.5 py-1.5 text-xs text-slate-400 hover:text-amber-300 border-l border-slate-700" title="Editar página">✎</button>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
+          <div class="p-3 sm:p-4 space-y-2.5 border-t border-slate-700/70 bg-slate-900/30">
+            ${stage.subStages.map(sub => renderExerciseRowHTML(sub)).join('')}
           </div>
         ` : '';
 
         return `
-          <div class="rounded-2xl bg-slate-800/90 border ${complete ? 'border-emerald-500/50' : 'border-slate-700'} overflow-hidden shadow">
-            <button onclick="toggleAccordion(${stage.id})" class="w-full text-left p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-800 transition">
-              <div class="flex items-center gap-3 min-w-0">
+          <div class="rounded-2xl bg-slate-800/90 border ${complete ? 'border-emerald-500/50' : (stage.id === state.currentStageId ? 'border-amber-500/50' : 'border-slate-700')} overflow-hidden shadow">
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <button onclick="toggleAccordion(${stage.id})" class="flex-1 text-left flex items-center gap-3 min-w-0">
                 <span class="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center text-sm font-black ${complete ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-900 text-amber-300 border border-slate-700'}">${complete ? '✓' : stage.id}</span>
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2">
                     <h3 class="text-sm sm:text-base font-extrabold text-white truncate">${stage.title}</h3>
+                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 border border-slate-700">${stage.code}</span>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-400 border border-slate-700">${phase.icon} Fase ${phase.id}</span>
                   </div>
-                  <p class="text-xs text-slate-400 mt-0.5">${doneCount}/4 pilares concluídos • ${pct}%</p>
+                  <p class="text-xs text-slate-400 mt-0.5">${doneCount}/6 áreas concluídas • ${pct}% • ${formatMinutes(sMins)}</p>
                 </div>
-              </div>
-              <div class="flex items-center gap-3 sm:w-44 shrink-0">
-                <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden">
+              </button>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="state.currentStageId=${stage.id}; saveState(); switchTab('atual');" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 text-[11px] font-bold text-amber-300 transition">Focar</button>
+                <div class="w-20 h-2 bg-slate-900 rounded-full overflow-hidden hidden sm:block">
                   <div class="h-full bg-gradient-to-r from-amber-500 to-sky-400 transition-all duration-300" style="width:${pct}%"></div>
                 </div>
-                <span class="text-xs text-slate-400 font-bold">${isOpen ? '▲' : '▼'}</span>
+                <button onclick="toggleAccordion(${stage.id})" class="px-2 py-1 text-xs text-slate-400 font-bold">${isOpen ? '▲' : '▼'}</button>
               </div>
-            </button>
+            </div>
             ${subsHtml}
           </div>
         `;
@@ -1295,24 +1411,20 @@
       } else {
         state.subDone.push(id);
         state.xp += xp;
-        showToast('Sub-etapa concluída!', `+${xp} XP ganhos`, '🎵');
+        showToast('Área concluída!', `+${xp} XP ganhos`, '🎵');
       }
       saveState();
       checkAndUnlockBadges();
-      updateHeaderStats();
-      renderStages();
+      renderAll();
     }
 
-    function openEditPageModal(key, currentPage, label) {
+    function openEditPageModal(key, currentPg, label) {
       editingPageTarget = key;
       document.getElementById('edit-page-label').textContent = label;
-      document.getElementById('edit-page-input').value = currentPage;
+      document.getElementById('edit-page-input').value = currentPg;
       document.getElementById('edit-page-modal').classList.remove('hidden');
     }
-    function closeEditPageModal() {
-      document.getElementById('edit-page-modal').classList.add('hidden');
-      editingPageTarget = null;
-    }
+    function closeEditPageModal() { document.getElementById('edit-page-modal').classList.add('hidden'); editingPageTarget = null; }
     function saveEditedPage() {
       const val = Number(document.getElementById('edit-page-input').value);
       if (editingPageTarget && val >= 1) {
@@ -1324,33 +1436,167 @@
       closeEditPageModal();
     }
 
+    // =========================================================================
+    // 9. BIBLIOTECA PDF (21 LIVROS), INDEXEDDB SEGURA E LEITOR PDF.JS
+    // =========================================================================
+    const PDF_DB_NAME = 'SoproDiarioPDFs';
+    const PDF_DB_VERSION = 1;
+    const PDF_STORE_NAME = 'pdfs';
+    let pdfDbInstance = null;
+
+    function openPdfDatabase() {
+      return new Promise((resolve, reject) => {
+        try {
+          if (typeof indexedDB === 'undefined' || !indexedDB) {
+            reject(new Error('IndexedDB indisponível.'));
+            return;
+          }
+          if (pdfDbInstance) { resolve(pdfDbInstance); return; }
+          const req = indexedDB.open(PDF_DB_NAME, PDF_DB_VERSION);
+          req.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(PDF_STORE_NAME)) {
+              db.createObjectStore(PDF_STORE_NAME, { keyPath: 'bookId' });
+            }
+          };
+          req.onsuccess = (event) => {
+            pdfDbInstance = event.target.result;
+            resolve(pdfDbInstance);
+          };
+          req.onerror = () => reject(req.error || new Error('Erro ao abrir IndexedDB.'));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function savePdfToIndexedDB(bookId, fileName, arrayBuffer) {
+      const db = await openPdfDatabase();
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(PDF_STORE_NAME, 'readwrite');
+          const store = tx.objectStore(PDF_STORE_NAME);
+          const rec = {
+            bookId,
+            fileName,
+            data: arrayBuffer,
+            size: arrayBuffer ? arrayBuffer.byteLength : 0,
+            savedAt: new Date().toISOString()
+          };
+          const req = store.put(rec);
+          req.onsuccess = () => resolve(rec);
+          req.onerror = () => reject(req.error || new Error('Erro ao gravar PDF.'));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function deletePdfFromIndexedDB(bookId) {
+      const db = await openPdfDatabase();
+      return new Promise((resolve, reject) => {
+        try {
+          const tx = db.transaction(PDF_STORE_NAME, 'readwrite');
+          const store = tx.objectStore(PDF_STORE_NAME);
+          const req = store.delete(bookId);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error || new Error('Erro ao remover PDF.'));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function loadAllPdfsFromIndexedDB() {
+      try {
+        const db = await openPdfDatabase();
+        const records = await new Promise((resolve, reject) => {
+          try {
+            const tx = db.transaction(PDF_STORE_NAME, 'readonly');
+            const store = tx.objectStore(PDF_STORE_NAME);
+            const req = store.getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error || new Error('Erro ao ler PDFs.'));
+          } catch (err) {
+            reject(err);
+          }
+        });
+        let changed = false;
+        records.forEach(rec => {
+          if (!rec || !rec.bookId || !rec.data) return;
+          const bytes = new Uint8Array(rec.data);
+          if (pdfStore[rec.bookId] && pdfStore[rec.bookId].url) {
+            URL.revokeObjectURL(pdfStore[rec.bookId].url);
+          }
+          const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+          pdfStore[rec.bookId] = {
+            data: bytes,
+            url: blobUrl,
+            fileName: rec.fileName || getBookById(rec.bookId).name,
+            size: Number(rec.size) || bytes.byteLength,
+            savedInDb: true
+          };
+          state.lastAttachedNames[rec.bookId] = pdfStore[rec.bookId].fileName;
+          changed = true;
+        });
+        if (changed) saveState();
+        renderLibrary();
+      } catch (err) {
+        updatePdfStorageBadge();
+      }
+    }
+
+    function formatBytesMB(bytes) {
+      const b = Math.max(0, Number(bytes) || 0);
+      if (b === 0) return '0 MB';
+      const mb = b / (1024 * 1024);
+      return mb < 1 ? `${(b / 1024).toFixed(0)} KB` : `${mb.toFixed(1)} MB`;
+    }
+
+    function updatePdfStorageBadge() {
+      const badge = document.getElementById('pdf-storage-badge');
+      if (!badge) return;
+      const savedEntries = Object.values(pdfStore).filter(e => e && e.savedInDb);
+      const totalBytes = savedEntries.reduce((acc, e) => acc + (Number(e.size) || (e.data ? e.data.byteLength : 0)), 0);
+      badge.textContent = `${savedEntries.length} / ${BOOKS.length} livros guardados • ${formatBytesMB(totalBytes)}`;
+      badge.className = savedEntries.length > 0
+        ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-semibold text-emerald-300 whitespace-nowrap'
+        : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-amber-300 whitespace-nowrap';
+    }
+
     function renderLibrary() {
       const grid = document.getElementById('pdf-library-grid');
       if (!grid) return;
       updatePdfEngineBadge();
+      updatePdfStorageBadge();
 
       grid.innerHTML = BOOKS.map(book => {
         const attached = pdfStore[book.id];
         const wasAttachedBefore = !attached && state.lastAttachedNames && state.lastAttachedNames[book.id];
+        const isSaved = Boolean(attached && attached.savedInDb);
         return `
           <div class="rounded-2xl bg-slate-800 border ${attached ? 'border-emerald-500/40' : (wasAttachedBefore ? 'border-amber-500/40' : 'border-slate-700')} p-4 flex flex-col justify-between gap-4">
             <div>
               <div class="flex items-start justify-between gap-2">
                 <span class="text-2xl">${attached ? '📗' : (wasAttachedBefore ? '📙' : '📘')}</span>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${attached ? 'bg-emerald-500/20 text-emerald-300' : (wasAttachedBefore ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-900 text-slate-400')}">
-                  ${attached ? 'Anexado' : (wasAttachedBefore ? 'Reanexar após refresh' : (book.pages ? book.pages + ' págs.' : 'Não anexado'))}
+                  ${attached ? (isSaved ? 'Anexado (guardado)' : 'Anexado (sessão)') : (wasAttachedBefore ? 'Reanexar' : 'Não anexado')}
                 </span>
               </div>
               <h3 class="font-bold text-white mt-2 text-sm">${book.short}</h3>
-              <p class="text-[11px] text-slate-400 font-mono mt-1 break-all">${attached ? attached.fileName : book.name}</p>
-              ${book.note ? `<p class="text-[11px] text-amber-300/90 mt-1.5">${book.note}</p>` : ''}
+              <p class="text-[11px] text-sky-300 font-semibold">${book.author} • ${book.area}</p>
+              <p class="text-[10px] text-slate-400 mt-0.5">Níveis: ${book.levels}</p>
+              <p class="text-[11px] text-slate-400 font-mono mt-1.5 break-all">${attached ? attached.fileName : book.name}</p>
+              ${attached ? `<p class="text-[10px] text-emerald-300/80 mt-0.5 font-mono">${formatBytesMB(attached.size || (attached.data ? attached.data.byteLength : 0))}</p>` : ''}
+              ${book.note ? `<p class="text-[11px] text-amber-300/90 mt-1">${book.note}</p>` : ''}
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <label class="flex-1 cursor-pointer text-center px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-300 transition">
                 ${attached ? 'Substituir PDF' : (wasAttachedBefore ? 'Reanexar PDF' : 'Anexar PDF')}
                 <input type="file" accept=".pdf,application/pdf" class="hidden" onchange="handleAttachPdf('${book.id}', this.files[0])" />
               </label>
               ${attached ? `<button onclick="openPdfAtPage('${book.id}', 1, '${escapeAttr(book.short)}')" class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-bold">Abrir</button>` : ''}
+              ${attached ? `<button onclick="removeAttachedPdf('${book.id}')" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-red-500/20 border border-slate-700 hover:border-red-500/40 text-slate-400 hover:text-red-300 text-xs font-semibold transition" title="Remover PDF guardado">Remover</button>` : ''}
             </div>
           </div>
         `;
@@ -1364,11 +1610,21 @@
         const bytes = new Uint8Array(buffer);
         if (pdfStore[bookId] && pdfStore[bookId].url) URL.revokeObjectURL(pdfStore[bookId].url);
         const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-        pdfStore[bookId] = { data: bytes, url: blobUrl, fileName: file.name };
+
+        let savedInDb = false;
+        try {
+          await savePdfToIndexedDB(bookId, file.name, buffer);
+          savedInDb = true;
+        } catch (dbErr) {
+          showToast('Guardado apenas nesta sessão', 'Não foi possível gravar na IndexedDB.', '⚠️');
+        }
+
+        pdfStore[bookId] = { data: bytes, url: blobUrl, fileName: file.name, size: buffer.byteLength, savedInDb };
         state.lastAttachedNames[bookId] = file.name;
         saveState();
-        showToast('PDF anexado!', getBookById(bookId).short, '📄');
+        showToast(savedInDb ? 'PDF guardado permanentemente' : 'PDF anexado!', getBookById(bookId).short, savedInDb ? '💾' : '📄');
         renderLibrary();
+
         if (pendingPdfOpen && pendingPdfOpen.bookId === bookId) {
           const info = pendingPdfOpen;
           pendingPdfOpen = null;
@@ -1378,6 +1634,19 @@
       } catch (err) {
         showToast('Erro ao anexar PDF', 'Não foi possível ler o ficheiro.', '⚠️');
       }
+    }
+
+    async function removeAttachedPdf(bookId) {
+      const book = getBookById(bookId);
+      if (pdfStore[bookId] && pdfStore[bookId].url) URL.revokeObjectURL(pdfStore[bookId].url);
+      delete pdfStore[bookId];
+      if (state.lastAttachedNames && state.lastAttachedNames[bookId]) {
+        delete state.lastAttachedNames[bookId];
+        saveState();
+      }
+      try { await deletePdfFromIndexedDB(bookId); } catch (err) {}
+      renderLibrary();
+      showToast('PDF removido', `${book.short} apagado do navegador.`, '🗑');
     }
 
     function showIframeFallback(attached, page) {
@@ -1391,8 +1660,23 @@
     }
 
     async function openPdfAtPage(bookId, page, title) {
-      const attached = pdfStore[bookId];
+      let attached = pdfStore[bookId];
       const book = getBookById(bookId);
+
+      // Tenta carregar diretamente do repositório GitHub Pages (./pdfs/...)
+      if (!attached && book.url) {
+        try {
+          const resp = await fetch(encodeURI(book.url));
+          if (resp.ok) {
+            const buffer = await resp.arrayBuffer();
+            const bytes = new Uint8Array(buffer);
+            const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+            attached = { data: bytes, url: blobUrl, fileName: book.name, size: buffer.byteLength, savedInDb: false };
+            pdfStore[bookId] = attached;
+          }
+        } catch (_) {}
+      }
+
       if (!attached) {
         pendingPdfOpen = { bookId, page, title };
         document.getElementById('missing-pdf-page').textContent = String(page);
@@ -1420,11 +1704,9 @@
       document.getElementById('pdf-canvas').classList.remove('hidden');
       document.getElementById('pdf-loading').classList.remove('hidden');
       document.getElementById('pdf-modal').classList.remove('hidden');
+      syncPdfToolsBar();
 
-      if (!isPdfJsReady()) {
-        showIframeFallback(attached, targetPageNum);
-        return;
-      }
+      if (!isPdfJsReady()) { showIframeFallback(attached, targetPageNum); return; }
 
       try {
         currentPdfDoc = await window.pdfjsLib.getDocument({ data: attached.data.slice() }).promise;
@@ -1493,28 +1775,57 @@
     }
     function closeMissingPdfModal() { document.getElementById('pdf-missing-modal').classList.add('hidden'); }
 
+    // =========================================================================
+    // 10. PRÉMIOS (100 — 1 POR ETAPA)
+    // =========================================================================
+    function setBadgeFilter(f) {
+      badgeFilter = f;
+      ['all', 'unlocked', 'locked'].forEach(k => {
+        const el = document.getElementById(`bf-${k}`);
+        if (!el) return;
+        el.className = k === f
+          ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 border border-slate-700 text-slate-300';
+      });
+      renderBadges();
+    }
+
     function renderBadges() {
       const grid = document.getElementById('badges-grid');
       if (!grid) return;
-      document.getElementById('badges-count').textContent = `${state.unlockedBadges.length} / ${BADGES.length}`;
-      grid.innerHTML = BADGES.map(b => {
+      const unlockedTotal = state.unlockedBadges.length;
+      document.getElementById('badges-count').textContent = `${unlockedTotal} / 100`;
+      document.getElementById('badges-progress-bar').style.width = `${unlockedTotal}%`;
+
+      const q = (document.getElementById('badge-search-input')?.value || '').trim().toLowerCase();
+      const filtered = BADGES.filter(b => {
+        const isUnlocked = state.unlockedBadges.includes(b.id);
+        if (badgeFilter === 'unlocked' && !isUnlocked) return false;
+        if (badgeFilter === 'locked' && isUnlocked) return false;
+        if (q && !(b.title + ' ' + b.code + ' ' + b.desc).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(b => {
         const unlocked = state.unlockedBadges.includes(b.id);
         return `
-          <div class="rounded-2xl p-5 border transition ${unlocked ? 'bg-gradient-to-br from-slate-800 to-amber-950/30 border-amber-500/50 shadow-lg shadow-amber-500/10' : 'bg-slate-800/50 border-slate-700/70 opacity-65'}">
-            <div class="flex items-center gap-3 mb-2">
-              <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl ${unlocked ? 'bg-amber-500/20 border border-amber-500/40' : 'bg-slate-900 border border-slate-700 grayscale'}">${b.icon}</div>
-              <div>
-                <h3 class="font-bold text-white text-sm">${b.title}</h3>
-                <span class="text-[11px] font-semibold ${unlocked ? 'text-amber-300' : 'text-slate-500'}">${unlocked ? 'Desbloqueado' : 'Bloqueado'}</span>
+          <div class="rounded-2xl p-4 border transition ${unlocked ? 'bg-gradient-to-br from-slate-800 to-amber-950/30 border-amber-500/50 shadow-lg shadow-amber-500/10' : 'bg-slate-800/50 border-slate-700/70 opacity-65'}">
+            <div class="flex items-center gap-3 mb-1.5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl ${unlocked ? 'bg-amber-500/20 border border-amber-500/40' : 'bg-slate-900 border border-slate-700 grayscale'}">${b.icon}</div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-white text-xs truncate">${b.title}</h3>
+                <span class="text-[10px] font-mono ${unlocked ? 'text-amber-300' : 'text-slate-500'}">${b.code} • ${unlocked ? 'Desbloqueado' : 'Bloqueado'}</span>
               </div>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">${b.desc}</p>
+            <p class="text-[11px] text-slate-300 leading-relaxed">${b.desc}</p>
           </div>
         `;
       }).join('');
     }
 
-    // Metrónomo & Afinador
+    // =========================================================================
+    // 11. METRÓNOMO & AFINADOR (PARTILHADOS COM O LEITOR PDF)
+    // =========================================================================
     let audioCtx = null, metroRunning = false, metroBpm = 80, metroBeats = 4, metroAccent = true, metroCurrentBeat = 0, metroTimerId = null, tapTimes = [];
     const NOTE_NAMES = ['Dó', 'Dó#', 'Ré', 'Mib', 'Mi', 'Fá', 'Fá#', 'Sol', 'Sol#', 'Lá', 'Sib', 'Si'];
     let tunerRunning = false, tunerStream = null, tunerAnalyser = null, tunerRaf = null, tunerTranspose = 'Bb';
@@ -1533,13 +1844,39 @@
       osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.07);
     }
 
+    function syncPdfToolsBar() {
+      document.querySelectorAll('.metro-bpm-val').forEach(el => el.textContent = metroBpm);
+      const pmBeats = document.getElementById('pdf-metro-beats');
+      if (pmBeats) pmBeats.value = String(metroBeats);
+      const pmBtn = document.getElementById('pdf-metro-toggle');
+      if (pmBtn) {
+        pmBtn.textContent = metroRunning ? 'Parar' : 'Iniciar';
+        pmBtn.className = metroRunning
+          ? 'px-3 py-1 rounded-lg bg-red-500/25 border border-red-500/50 text-red-300 text-xs font-bold transition'
+          : 'px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition';
+      }
+      const ptBtn = document.getElementById('pdf-tuner-toggle');
+      if (ptBtn) {
+        ptBtn.textContent = tunerRunning ? 'Desligar Mic' : 'Ativar Mic';
+        ptBtn.className = tunerRunning
+          ? 'px-3 py-1 rounded-lg bg-red-500/25 border border-red-500/50 text-red-300 text-xs font-bold transition'
+          : 'px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition';
+      }
+      const bbBtn = document.getElementById('pdf-tuner-bb');
+      const cBtn = document.getElementById('pdf-tuner-c');
+      if (bbBtn && cBtn) {
+        bbBtn.className = tunerTranspose === 'Bb' ? 'px-2 py-1 text-[11px] font-bold bg-sky-500 text-slate-950' : 'px-2 py-1 text-[11px] font-bold text-slate-300';
+        cBtn.className = tunerTranspose === 'C' ? 'px-2 py-1 text-[11px] font-bold bg-sky-500 text-slate-950' : 'px-2 py-1 text-[11px] font-bold text-slate-300';
+      }
+    }
+
     function getMetronomeHTML() {
       const dots = Array.from({ length: metroBeats }, (_, i) => `<div class="beat-dot w-4 h-4 rounded-full bg-slate-700" data-beat="${i}"></div>`).join('');
       return `
         <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 space-y-5">
           <div class="flex items-center justify-between"><h3 class="text-lg font-extrabold text-amber-300">🎯 Metrónomo</h3><span class="text-xs text-slate-400">40–220 BPM</span></div>
           <div class="text-center space-y-2">
-            <div class="text-5xl font-black text-white" id="metro-bpm-display">${metroBpm}</div>
+            <div class="text-5xl font-black text-white metro-bpm-val">${metroBpm}</div>
             <div class="text-xs uppercase tracking-widest text-slate-400">BPM</div>
             <div class="flex items-center justify-center gap-2 pt-1">
               <button onclick="changeBpm(-5)" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold">-5</button>
@@ -1555,7 +1892,9 @@
               <option value="2" ${metroBeats === 2 ? 'selected' : ''}>2/4</option>
               <option value="3" ${metroBeats === 3 ? 'selected' : ''}>3/4</option>
               <option value="4" ${metroBeats === 4 ? 'selected' : ''}>4/4</option>
+              <option value="5" ${metroBeats === 5 ? 'selected' : ''}>5/4</option>
               <option value="6" ${metroBeats === 6 ? 'selected' : ''}>6/8</option>
+              <option value="7" ${metroBeats === 7 ? 'selected' : ''}>7/8</option>
             </select>
             <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer"><input type="checkbox" ${metroAccent ? 'checked' : ''} onchange="metroAccent=this.checked" class="accent-amber-500" /> Acento 1.º tempo</label>
             <button onclick="handleTapTempo()" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sky-300 text-xs font-bold">Tap Tempo</button>
@@ -1565,9 +1904,9 @@
       `;
     }
 
-    function setBpm(v) { metroBpm = Math.min(220, Math.max(40, Number(v))); document.querySelectorAll('#metro-bpm-display').forEach(el => el.textContent = metroBpm); if (metroRunning) restartMetronomeLoop(); }
+    function setBpm(v) { metroBpm = Math.min(220, Math.max(40, Number(v))); syncPdfToolsBar(); if (metroRunning) restartMetronomeLoop(); }
     function changeBpm(d) { setBpm(metroBpm + d); }
-    function setMetroBeats(v) { metroBeats = Number(v); metroCurrentBeat = 0; refreshActiveToolsUI(); }
+    function setMetroBeats(v) { metroBeats = Number(v); metroCurrentBeat = 0; syncPdfToolsBar(); refreshActiveToolsUI(); }
     function handleTapTempo() {
       const now = performance.now();
       tapTimes = tapTimes.filter(t => now - t < 2500); tapTimes.push(now);
@@ -1578,11 +1917,21 @@
     }
     function tickMetronome() {
       const isAcc = metroAccent && metroCurrentBeat === 0; playClick(isAcc);
-      document.querySelectorAll('.beat-dot').forEach(d => { d.classList.remove('active', 'active-accent'); if (Number(d.dataset.beat) === metroCurrentBeat) d.classList.add(isAcc ? 'active-accent' : 'active'); });
+      document.querySelectorAll('.beat-dot').forEach(d => {
+        d.classList.remove('active', 'active-accent');
+        if (d.id === 'pdf-metro-dot' || Number(d.dataset.beat) === metroCurrentBeat) {
+          d.classList.add(isAcc ? 'active-accent' : 'active');
+        }
+      });
       metroCurrentBeat = (metroCurrentBeat + 1) % metroBeats;
     }
     function restartMetronomeLoop() { clearInterval(metroTimerId); metroTimerId = setInterval(tickMetronome, (60 / metroBpm) * 1000); }
-    function toggleMetronome() { if (metroRunning) { clearInterval(metroTimerId); metroRunning = false; } else { metroCurrentBeat = 0; metroRunning = true; tickMetronome(); restartMetronomeLoop(); } refreshActiveToolsUI(); }
+    function toggleMetronome() {
+      if (metroRunning) { clearInterval(metroTimerId); metroRunning = false; }
+      else { metroCurrentBeat = 0; metroRunning = true; tickMetronome(); restartMetronomeLoop(); }
+      syncPdfToolsBar();
+      refreshActiveToolsUI();
+    }
 
     function getTunerHTML() {
       return `
@@ -1607,15 +1956,26 @@
         </div>
       `;
     }
-    function setTunerTranspose(m) { tunerTranspose = m; refreshActiveToolsUI(); }
+    function setTunerTranspose(m) { tunerTranspose = m; syncPdfToolsBar(); refreshActiveToolsUI(); }
     async function toggleTuner() {
-      if (tunerRunning) { tunerRunning = false; if (tunerRaf) cancelAnimationFrame(tunerRaf); if (tunerStream) tunerStream.getTracks().forEach(t => t.stop()); tunerStream = null; refreshActiveToolsUI(); return; }
+      if (tunerRunning) {
+        tunerRunning = false;
+        if (tunerRaf) cancelAnimationFrame(tunerRaf);
+        if (tunerStream) tunerStream.getTracks().forEach(t => t.stop());
+        tunerStream = null;
+        syncPdfToolsBar();
+        refreshActiveToolsUI();
+        return;
+      }
       try {
         ensureAudioCtx();
         tunerStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const src = audioCtx.createMediaStreamSource(tunerStream);
         tunerAnalyser = audioCtx.createAnalyser(); tunerAnalyser.fftSize = 2048; src.connect(tunerAnalyser);
-        tunerRunning = true; refreshActiveToolsUI(); updateTunerLoop();
+        tunerRunning = true;
+        syncPdfToolsBar();
+        refreshActiveToolsUI();
+        updateTunerLoop();
       } catch (err) { showToast('Erro no microfone', 'Permita o acesso ao microfone.', '⚠️'); }
     }
     function autoCorrelate(buf, sr) {
@@ -1638,18 +1998,31 @@
       const buf = new Float32Array(tunerAnalyser.fftSize);
       tunerAnalyser.getFloatTimeDomainData(buf);
       const freq = autoCorrelate(buf, audioCtx.sampleRate);
-      const noteEl = document.getElementById('tuner-note');
-      if (freq > 60 && freq < 1600 && noteEl) {
+      if (freq > 60 && freq < 1600) {
         const midiF = 12 * (Math.log(freq / 440) / Math.log(2)) + 69;
         const midiR = Math.round(midiF);
         const cents = Math.round((midiF - midiR) * 100);
         const shift = tunerTranspose === 'Bb' ? 2 : 0;
-        noteEl.textContent = `${NOTE_NAMES[(midiR + shift) % 12]}${Math.floor((midiR + shift) / 12) - 1}`;
-        document.getElementById('tuner-freq').textContent = `${freq.toFixed(1)} Hz`;
-        document.getElementById('tuner-cents').textContent = `${cents > 0 ? '+' : ''}${cents} cents`;
-        const needle = document.getElementById('tuner-needle');
-        needle.style.left = `calc(${Math.max(0, Math.min(100, 50 + cents))}% - 5px)`;
-        needle.style.backgroundColor = Math.abs(cents) <= 5 ? '#10b981' : (Math.abs(cents) <= 15 ? '#fbbf24' : '#38bdf8');
+        const noteStr = `${NOTE_NAMES[(midiR + shift) % 12]}${Math.floor((midiR + shift) / 12) - 1}`;
+        const color = Math.abs(cents) <= 5 ? '#10b981' : (Math.abs(cents) <= 15 ? '#fbbf24' : '#38bdf8');
+
+        const noteEl = document.getElementById('tuner-note');
+        if (noteEl) {
+          noteEl.textContent = noteStr;
+          document.getElementById('tuner-freq').textContent = `${freq.toFixed(1)} Hz`;
+          document.getElementById('tuner-cents').textContent = `${cents > 0 ? '+' : ''}${cents} cents`;
+          const needle = document.getElementById('tuner-needle');
+          needle.style.left = `calc(${Math.max(0, Math.min(100, 50 + cents))}% - 5px)`;
+          needle.style.backgroundColor = color;
+        }
+        const pdfNote = document.getElementById('pdf-tuner-note');
+        const pdfCents = document.getElementById('pdf-tuner-cents');
+        if (pdfNote && pdfCents) {
+          pdfNote.textContent = noteStr;
+          pdfNote.style.color = color;
+          pdfCents.textContent = `${cents > 0 ? '+' : ''}${cents} c`;
+          pdfCents.style.color = color;
+        }
       }
       tunerRaf = requestAnimationFrame(updateTunerLoop);
     }
@@ -1672,33 +2045,40 @@
       if (modal && !modal.classList.contains('hidden')) setQuickToolTab(quickToolTab);
     }
 
+    // =========================================================================
+    // 12. RELATÓRIO IMPRIMÍVEL
+    // =========================================================================
     function exportReportPDF() {
       const doneStages = countCompletedStages();
-      const totalSubs = ALL_STAGES.length * 4 + DEFAULT_WARMUP.length;
-      const pct = Math.round(((state.subDone.length + state.warmupDone.length) / totalSubs) * 100);
+      const totalSubs = ALL_STAGES.length * 6;
+      const pct = Math.round((state.subDone.length / totalSubs) * 100);
       const lvl = getLevelInfo(state.xp);
       const today = new Date().toLocaleDateString('pt-PT', { day: '2-digit', month: 'long', year: 'numeric' });
+      const extraRows = state.extraPieces.map(ep => `<tr><td style="padding:4px;border:1px solid #cbd5e1;">${ep.name}</td><td style="padding:4px;border:1px solid #cbd5e1;">${ep.composer || '-'}</td><td style="padding:4px;border:1px solid #cbd5e1;">${ep.count || 0} treinos (${formatMinutes(ep.minutes || 0)})</td><td style="padding:4px;border:1px solid #cbd5e1;">${ep.done ? 'Concluída' : 'Em estudo'}</td></tr>`).join('');
 
       const rows = ALL_STAGES.map(st => {
         const d = st.subStages.filter(s => state.subDone.includes(s.id)).length;
-        return `<tr><td style="padding:4px 6px;border:1px solid #cbd5e1;">${st.id}</td><td style="padding:4px 6px;border:1px solid #cbd5e1;">Fase ${st.phaseId}</td><td style="padding:4px 6px;border:1px solid #cbd5e1;">${st.title}</td><td style="padding:4px 6px;border:1px solid #cbd5e1;font-weight:700;color:${d===4?'#047857':'#64748b'};">${d}/4</td></tr>`;
+        return `<tr><td style="padding:4px 6px;border:1px solid #cbd5e1;">${st.code}</td><td style="padding:4px 6px;border:1px solid #cbd5e1;">Fase ${st.phaseId}</td><td style="padding:4px 6px;border:1px solid #cbd5e1;">${st.title}</td><td style="padding:4px 6px;border:1px solid #cbd5e1;">${formatMinutes(getStageTimeMinutes(st.id))}</td><td style="padding:4px 6px;border:1px solid #cbd5e1;font-weight:700;color:${d===6?'#047857':'#64748b'};">${d}/6</td></tr>`;
       }).join('');
 
       document.getElementById('print-report').innerHTML = `
         <div style="font-family:Inter,Arial,sans-serif;max-width:820px;margin:0 auto;">
           <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f172a;padding-bottom:10px;margin-bottom:14px;">
             <div>
-              <h1 style="font-size:22px;font-weight:800;margin:0;">Sopro Diário — Relatório das 100 Etapas</h1>
-              <p style="margin:2px 0 0;font-size:12px;color:#475569;">4 Pilares</p>
+              <h1 style="font-size:22px;font-weight:800;margin:0;">Sopro Diário — Relatório de Estudo</h1>
+              <p style="margin:2px 0 0;font-size:12px;color:#475569;">5 Fases • 6 Áreas • 21 Livros PDF • 100 Prémios</p>
             </div>
             <div style="text-align:right;font-size:12px;">
               <div><strong>Data:</strong> ${today}</div>
               <div><strong>Nível ${lvl.level}:</strong> ${lvl.name} (${state.xp} XP)</div>
-              <div><strong>Etapas:</strong> ${doneStages}/100 (${pct}%)</div>
+              <div><strong>Tempo Global:</strong> ${formatMinutes(getGlobalTimeMinutes())}</div>
+              <div><strong>Etapas:</strong> ${doneStages}/100 (${pct}%) • Prémios: ${state.unlockedBadges.length}/100</div>
             </div>
           </div>
+          ${extraRows ? `<h2 style="font-size:14px;margin:10px 0 6px;">Peças Extra</h2><table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:14px;"><thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:4px;border:1px solid #cbd5e1;">Peça</th><th style="padding:4px;border:1px solid #cbd5e1;">Compositor</th><th style="padding:4px;border:1px solid #cbd5e1;">Registo</th><th style="padding:4px;border:1px solid #cbd5e1;">Estado</th></tr></thead><tbody>${extraRows}</tbody></table>` : ''}
+          <h2 style="font-size:14px;margin:10px 0 6px;">Plano das 100 Etapas</h2>
           <table style="width:100%;border-collapse:collapse;font-size:11px;">
-            <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:5px;border:1px solid #cbd5e1;">#</th><th style="padding:5px;border:1px solid #cbd5e1;">Fase</th><th style="padding:5px;border:1px solid #cbd5e1;">Etapa</th><th style="padding:5px;border:1px solid #cbd5e1;">Pilares</th></tr></thead>
+            <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:5px;border:1px solid #cbd5e1;">Código</th><th style="padding:5px;border:1px solid #cbd5e1;">Fase</th><th style="padding:5px;border:1px solid #cbd5e1;">Etapa</th><th style="padding:5px;border:1px solid #cbd5e1;">Tempo</th><th style="padding:5px;border:1px solid #cbd5e1;">Áreas</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
         </div>
@@ -1708,17 +2088,24 @@
 
     function renderAll() {
       updateHeaderStats();
-      renderWarmup();
+      renderDashboard();
+      renderCurrentStage();
       renderStages();
       renderLibrary();
       renderBadges();
     }
 
+    // Arranque síncrono e seguro (IndexedDB carrega depois, em background)
     document.addEventListener('DOMContentLoaded', () => {
       state = loadState();
       isPdfJsReady();
       renderAll();
-      switchTab('aquecimento');
+      switchTab('inicio');
+
+      // Carrega PDFs guardados em background sem bloquear a interface
+      setTimeout(() => {
+        loadAllPdfsFromIndexedDB();
+      }, 0);
 
       document.addEventListener('keydown', (e) => {
         const pdfModal = document.getElementById('pdf-modal');
@@ -1729,7 +2116,7 @@
         if (e.key === 'ArrowRight') pdfNextPage();
       });
     });
-  
+
     // =========================================================================
     // PWA: REGISTO DO SERVICE WORKER E BOTÃO DE INSTALAÇÃO
     // =========================================================================
