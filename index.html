@@ -1113,14 +1113,19 @@
 
     function openAuthModal(mode = 'login', required = false) {
       const modal = document.getElementById('auth-modal');
+      if (!modal) return;
       const closeBtn = document.getElementById('auth-close-btn');
       if (closeBtn) closeBtn.classList.toggle('hidden', required);
-      setAuthModalTab(mode);
       modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+      try { setAuthModalTab(mode); } catch (_) {}
     }
 
     function closeAuthModal() {
-      document.getElementById('auth-modal').classList.add('hidden');
+      const modal = document.getElementById('auth-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
     }
 
     function setAuthModalTab(mode) {
@@ -2722,22 +2727,28 @@
     }
 
     // Arranque síncrono e seguro (IndexedDB carrega depois, em background)
-    document.addEventListener('DOMContentLoaded', () => {
+    function initApp() {
       const reg = loadUsersRegistry();
       const activeUser = localStorage.getItem(SESSION_USER_KEY);
-      if (activeUser && reg[activeUser]) {
+      const hasValidSession = Boolean(activeUser && reg[activeUser]);
+      if (hasValidSession) {
         STORAGE_KEY = STORAGE_KEY_PREFIX + activeUser;
       } else {
-        localStorage.removeItem(SESSION_USER_KEY);
+        try { localStorage.removeItem(SESSION_USER_KEY); } catch (_) {}
         STORAGE_KEY = STORAGE_KEY_PREFIX + 'guest';
       }
       state = loadState();
-      updateHeaderUserBadge();
-      isPdfJsReady();
-      renderAll();
-      switchTab('inicio');
-      if (!activeUser || !reg[activeUser]) {
-        openAuthModal(Object.keys(reg).length > 0 ? 'login' : 'register', true);
+      try { updateHeaderUserBadge(); } catch (_) {}
+      try { isPdfJsReady(); } catch (_) {}
+      try { renderAll(); } catch (_) {}
+      try { switchTab('inicio'); } catch (_) {}
+      if (!hasValidSession) {
+        const modal = document.getElementById('auth-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.style.display = 'flex';
+        }
+        try { openAuthModal(Object.keys(reg).length > 0 ? 'login' : 'register', true); } catch (_) {}
       }
 
       // Carrega PDFs guardados em background sem bloquear a interface
@@ -2753,7 +2764,13 @@
         if (e.key === 'ArrowLeft') pdfPrevPage();
         if (e.key === 'ArrowRight') pdfNextPage();
       });
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
 
     // =========================================================================
     // PWA: REGISTO DO SERVICE WORKER E BOTÃO DE INSTALAÇÃO
