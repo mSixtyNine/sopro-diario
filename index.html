@@ -602,7 +602,10 @@
               <button type="button" onclick="setAuthModalTab('register')" class="text-xs font-semibold text-sky-300 hover:underline">Ainda não tem conta? Criar novo utilizador</button>
               <button type="button" onclick="setAuthModalTab('recover')" class="text-xs font-semibold text-amber-300 hover:underline">Esqueceu a palavra-passe?</button>
             </div>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">Entrar</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="enterAsGuest()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs transition">Entrar sem registo</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition">Entrar</button>
+            </div>
           </div>
         </form>
 
@@ -718,7 +721,10 @@
           <p id="auth-profile-error" class="text-xs text-red-400 font-semibold hidden"></p>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
             <button type="button" onclick="randomizeAvatarInputs()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300">🎲 Aleatório</button>
-            <button type="submit" id="profile-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">Criar Conta</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="enterAsGuest()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs transition">Entrar sem registo</button>
+              <button type="submit" id="profile-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition">Criar Conta</button>
+            </div>
           </div>
         </form>
       </div>
@@ -1318,6 +1324,16 @@
       state = loadState();
       updateHeaderUserBadge();
       renderAll();
+    }
+
+    function enterAsGuest() {
+      try { localStorage.removeItem(SESSION_USER_KEY); } catch (_) {}
+      STORAGE_KEY = STORAGE_KEY_PREFIX + 'guest';
+      state = loadState();
+      updateHeaderUserBadge();
+      renderAll();
+      closeAuthModal();
+      showToast('Modo convidado', 'A usar a app sem registo (progresso guardado localmente).', '🎺');
     }
 
     async function handleRecoverSubmit(e) {
