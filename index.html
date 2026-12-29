@@ -733,27 +733,27 @@
     // 1. BIBLIOTECA COMPLETA DOS 21 LIVROS PDF (SEM BOLVIN / ARBAN MANUAL)
     // =========================================================================
     const BOOKS = [
-      { id: 'Vizzutti_Bk1', url: './pdfs/vizzutti_bk1.pdf', name: 'Vizzutti - Trumpet Method_Bk1 - Technical Studies.pdf', short: 'Vizzutti Bk 1', author: 'Allen Vizzutti', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Notas Longas p. 7 • Lip Flex p. 15 • Técnica p. 32' },
-      { id: 'Vizzutti_Bk2', url: './pdfs/vizzutti_bk2.pdf', name: 'Vizzutti - Trumpet Method_Bk2 - Harmonic Studies.pdf', short: 'Vizzutti Bk 2', author: 'Allen Vizzutti', area: 'Escalas & Técnica', levels: 'Interm. / Avançado', note: 'Intervalos p. 7 • Acordes p. 19 • Escalas p. 51' },
-      { id: 'Vizzutti_Bk3', url: './pdfs/vizzutti_bk3.pdf', name: 'Vizzutti - Trumpet Method_Bk3 - Melodic Studies.pdf', short: 'Vizzutti Bk 3', author: 'Allen Vizzutti', area: 'Estudo / Melodia', levels: 'Interm. / Virtuoso', note: 'Interm. p. 7 • Vocalise p. 12 • Duetos p. 34' },
-      { id: 'Plog_Method', url: './pdfs/plog_method.pdf', name: 'Plog - Method for trumpet Books 1234567.pdf', short: 'Plog Method (1–7)', author: 'Anthony Plog', area: 'Aquecimento & Técnica', levels: 'Todos os Níveis', note: 'Livros 1 a 7 integrados (ajustável com ✎)' },
-      { id: 'Nathan_OST', url: './pdfs/nathan_ost.pdf', name: 'Nathan OST - Complete Studies.pdf', short: 'Nathan Ost Complete', author: 'Nathan Ost', area: 'Estudo / Repertório', levels: 'Inic. / Avançado', note: 'Early p. 5 • Char. p. 15 • Lyrical p. 38 • Min. p. 54' },
-      { id: 'Stamp', url: './pdfs/stamp.pdf', name: 'James Stamp - Warm-ups and studies for Trumpet.pdf', short: 'James Stamp', author: 'James Stamp', area: 'Aquecimento & Som', levels: 'Todos os Níveis', note: 'Bending, bocal e exercícios de aquecimento' },
-      { id: 'Rippas', url: './pdfs/rippas.pdf', name: 'Claude Rippas - Playing from the middle.pdf', short: 'Claude Rippas', author: 'Claude Rippas', area: 'Aquecimento & Centro', levels: 'Todos os Níveis', note: 'Foco no registo médio e estabilidade' },
-      { id: 'Arban', url: './pdfs/arban.pdf', name: 'Arban - Complete Conservatory Method for Trumpet.pdf', short: 'Arban Complete', author: 'Jean-Baptiste Arban', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Método completo de conservatório' },
-      { id: 'Clarke', url: './pdfs/clarke.pdf', name: 'Clarke - Technical Studies for the Cornet.pdf', short: 'Clarke Technical', author: 'Herbert L. Clarke', area: 'Escalas & Técnica', levels: 'Interm. / Virtuoso', note: 'Estudos 1–10 de fluidez e agilidade' },
-      { id: 'Cichowicz', url: './pdfs/cichowicz.pdf', name: 'Cichowicz - Flow Studies.pdf', short: 'Cichowicz Flow Studies', author: 'Vincent Cichowicz', area: 'Som & Notas Longas', levels: 'Todos os Níveis', note: 'VC I: p. 11–20 • VC II: p. 21–29' },
-      { id: 'Bai_Lin', url: './pdfs/bai_lin.pdf', name: 'Bai-Lin - Lip Flexibilities.pdf', short: 'Bai Lin Flexibilities', author: 'Bai Lin', area: 'Flexibilidade (Lip Slurs)', levels: 'Todos os Níveis', note: 'Ex. 1–40: p. 7–40' },
-      { id: 'Schlossberg', url: './pdfs/schlossberg.pdf', name: 'Schlossberg - Daily Drill and Technical Studies for Trumpet.pdf', short: 'Schlossberg Drills', author: 'Max Schlossberg', area: 'Som & Flexibilidade', levels: 'Todos os Níveis', note: 'Drills I–VIII: p. 7–64' },
-      { id: 'Irons', url: './pdfs/irons.pdf', name: 'Earl Irons - 27 Groups of Exercises.pdf', short: 'Earl Irons (27 Groups)', author: 'Earl D. Irons', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Avançado', note: '27 grupos progressivos de flexibilidade' },
-      { id: 'Brandt', url: './pdfs/brandt.pdf', name: 'Brandt - Etudes for Trumpet.pdf', short: 'Vassily Brandt Etudes', author: 'Vassily Brandt', area: 'Estudo / Repertório', levels: 'Avançado / Virtuoso', note: '34 Estudos de Orquestra e Últimos Estudos' },
-      { id: 'Charlier', url: './pdfs/charlier.pdf', name: 'Theo Charlier - 36 Etudes Trascendantes.pdf', short: 'Charlier (36 Etudes)', author: 'Theo Charlier', area: 'Estudo / Repertório', levels: 'Virtuoso / Profissional', note: '36 Estudos Transcendentes' },
-      { id: 'Collin', url: './pdfs/collin.pdf', name: 'Colin - Advanced Lip Flexibilities.pdf', short: 'Charles Collin', author: 'Charles Colin', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Virtuoso', note: 'Flexibilidades avançadas Vol. 1–3' },
-      { id: 'Getchell_Bk1', url: './pdfs/getchell_bk1.pdf', name: 'Getchell - Practical Studies - Book 1.pdf', short: 'Getchell Book 1', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: 'Estudos 1–64: p. 3–27' },
-      { id: 'Getchell_Bk2', url: './pdfs/getchell_bk2.pdf', name: 'Getchell - Practical Studies - Book 2.pdf', short: 'Getchell Book 2', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Intermediário', note: 'Estudos 65–120' },
-      { id: 'Hering', url: './pdfs/hering.pdf', name: 'Sigmund Hering - Forty Progressive Etudes for Trumpet.pdf', short: 'Sigmund Hering (40)', author: 'Sigmund Hering', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: '40 Estudos Progressivos' },
-      { id: 'Concone', url: './pdfs/concone.pdf', name: 'Concone - Lyrical Studies for trumpet.pdf', short: 'Concone Lyrical', author: 'Giuseppe Concone', area: 'Estudo / Melodia', levels: 'Inic. / Avançado', note: 'Estudos 1–32: p. 2–35' },
-      { id: 'Sachse', url: './pdfs/sachse.pdf', name: 'Sachse - 100 Transposition Studies.pdf', short: 'Sachse (100 Transp.)', author: 'Ernst Sachse', area: 'Escalas & Técnica', levels: 'Avançado / Virtuoso', note: '100 Estudos de Transposição' }
+      { id: 'Vizzutti_Bk1', url: './pdf/vizzutti_bk1.pdf', name: 'Vizzutti - Trumpet Method_Bk1 - Technical Studies.pdf', short: 'Vizzutti Bk 1', author: 'Allen Vizzutti', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Notas Longas p. 7 • Lip Flex p. 15 • Técnica p. 32' },
+      { id: 'Vizzutti_Bk2', url: './pdf/vizzutti_bk2.pdf', name: 'Vizzutti - Trumpet Method_Bk2 - Harmonic Studies.pdf', short: 'Vizzutti Bk 2', author: 'Allen Vizzutti', area: 'Escalas & Técnica', levels: 'Interm. / Avançado', note: 'Intervalos p. 7 • Acordes p. 19 • Escalas p. 51' },
+      { id: 'Vizzutti_Bk3', url: './pdf/vizzutti_bk3.pdf', name: 'Vizzutti - Trumpet Method_Bk3 - Melodic Studies.pdf', short: 'Vizzutti Bk 3', author: 'Allen Vizzutti', area: 'Estudo / Melodia', levels: 'Interm. / Virtuoso', note: 'Interm. p. 7 • Vocalise p. 12 • Duetos p. 34' },
+      { id: 'Plog_Method', url: './pdf/plog_method.pdf', name: 'Plog - Method for trumpet Books 1234567.pdf', short: 'Plog Method (1–7)', author: 'Anthony Plog', area: 'Aquecimento & Técnica', levels: 'Todos os Níveis', note: 'Livros 1 a 7 integrados (ajustável com ✎)' },
+      { id: 'Nathan_OST', url: './pdf/nathan_ost.pdf', name: 'Nathan OST - Complete Studies.pdf', short: 'Nathan Ost Complete', author: 'Nathan Ost', area: 'Estudo / Repertório', levels: 'Inic. / Avançado', note: 'Early p. 5 • Char. p. 15 • Lyrical p. 38 • Min. p. 54' },
+      { id: 'Stamp', url: './pdf/stamp.pdf', name: 'James Stamp - Warm-ups and studies for Trumpet.pdf', short: 'James Stamp', author: 'James Stamp', area: 'Aquecimento & Som', levels: 'Todos os Níveis', note: 'Bending, bocal e exercícios de aquecimento' },
+      { id: 'Rippas', url: './pdf/rippas.pdf', name: 'Claude Rippas - Playing from the middle.pdf', short: 'Claude Rippas', author: 'Claude Rippas', area: 'Aquecimento & Centro', levels: 'Todos os Níveis', note: 'Foco no registo médio e estabilidade' },
+      { id: 'Arban', url: './pdf/arban.pdf', name: 'Arban - Complete Conservatory Method for Trumpet.pdf', short: 'Arban Complete', author: 'Jean-Baptiste Arban', area: 'Articulação & Técnica', levels: 'Todos os Níveis', note: 'Método completo de conservatório' },
+      { id: 'Clarke', url: './pdf/clarke.pdf', name: 'Clarke - Technical Studies for the Cornet.pdf', short: 'Clarke Technical', author: 'Herbert L. Clarke', area: 'Escalas & Técnica', levels: 'Interm. / Virtuoso', note: 'Estudos 1–10 de fluidez e agilidade' },
+      { id: 'Cichowicz', url: './pdf/cichowicz.pdf', name: 'Cichowicz - Flow Studies.pdf', short: 'Cichowicz Flow Studies', author: 'Vincent Cichowicz', area: 'Som & Notas Longas', levels: 'Todos os Níveis', note: 'VC I: p. 11–20 • VC II: p. 21–29' },
+      { id: 'Bai_Lin', url: './pdf/bai_lin.pdf', name: 'Bai-Lin - Lip Flexibilities.pdf', short: 'Bai Lin Flexibilities', author: 'Bai Lin', area: 'Flexibilidade (Lip Slurs)', levels: 'Todos os Níveis', note: 'Ex. 1–40: p. 7–40' },
+      { id: 'Schlossberg', url: './pdf/schlossberg.pdf', name: 'Schlossberg - Daily Drill and Technical Studies for Trumpet.pdf', short: 'Schlossberg Drills', author: 'Max Schlossberg', area: 'Som & Flexibilidade', levels: 'Todos os Níveis', note: 'Drills I–VIII: p. 7–64' },
+      { id: 'Irons', url: './pdf/irons.pdf', name: 'Earl Irons - 27 Groups of Exercises.pdf', short: 'Earl Irons (27 Groups)', author: 'Earl D. Irons', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Avançado', note: '27 grupos progressivos de flexibilidade' },
+      { id: 'Brandt', url: './pdf/brandt.pdf', name: 'Brandt - Etudes for Trumpet.pdf', short: 'Vassily Brandt Etudes', author: 'Vassily Brandt', area: 'Estudo / Repertório', levels: 'Avançado / Virtuoso', note: '34 Estudos de Orquestra e Últimos Estudos' },
+      { id: 'Charlier', url: './pdf/charlier.pdf', name: 'Theo Charlier - 36 Etudes Trascendantes.pdf', short: 'Charlier (36 Etudes)', author: 'Theo Charlier', area: 'Estudo / Repertório', levels: 'Virtuoso / Profissional', note: '36 Estudos Transcendentes' },
+      { id: 'Collin', url: './pdf/collin.pdf', name: 'Colin - Advanced Lip Flexibilities.pdf', short: 'Charles Collin', author: 'Charles Colin', area: 'Flexibilidade (Lip Slurs)', levels: 'Interm. / Virtuoso', note: 'Flexibilidades avançadas Vol. 1–3' },
+      { id: 'Getchell_Bk1', url: './pdf/getchell_bk1.pdf', name: 'Getchell - Practical Studies - Book 1.pdf', short: 'Getchell Book 1', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: 'Estudos 1–64: p. 3–27' },
+      { id: 'Getchell_Bk2', url: './pdf/getchell_bk2.pdf', name: 'Getchell - Practical Studies - Book 2.pdf', short: 'Getchell Book 2', author: 'Robert W. Getchell', area: 'Estudo / Melodia', levels: 'Intermediário', note: 'Estudos 65–120' },
+      { id: 'Hering', url: './pdf/hering.pdf', name: 'Sigmund Hering - Forty Progressive Etudes for Trumpet.pdf', short: 'Sigmund Hering (40)', author: 'Sigmund Hering', area: 'Estudo / Melodia', levels: 'Inic. / Intermediário', note: '40 Estudos Progressivos' },
+      { id: 'Concone', url: './pdf/concone.pdf', name: 'Concone - Lyrical Studies for trumpet.pdf', short: 'Concone Lyrical', author: 'Giuseppe Concone', area: 'Estudo / Melodia', levels: 'Inic. / Avançado', note: 'Estudos 1–32: p. 2–35' },
+      { id: 'Sachse', url: './pdf/sachse.pdf', name: 'Sachse - 100 Transposition Studies.pdf', short: 'Sachse (100 Transp.)', author: 'Ernst Sachse', area: 'Escalas & Técnica', levels: 'Avançado / Virtuoso', note: '100 Estudos de Transposição' }
     ];
 
     // =========================================================================
@@ -937,7 +937,7 @@
     const USERS_REGISTRY_KEY = 'sopro_diario_users_v1';
     const SESSION_USER_KEY = 'sopro_diario_session_user_v1';
     let STORAGE_KEY = STORAGE_KEY_PREFIX + 'guest';
-    const pdfStore = {};
+    const pdftore = {};
 
     const SKIN_COLORS = ['#fde6d8', '#f3c6a5', '#dfa278', '#b87a52', '#7c4d32', '#4a2e1f'];
     const HAIR_COLORS = ['#1e1b18', '#4a2c18', '#7c4a21', '#b45309', '#d97706', '#94a3b8', '#e2e8f0', '#991b1b'];
@@ -1393,7 +1393,7 @@
 
     let currentPdfDoc = null;
     let currentPdfPage = 1;
-    let currentPdfScale = 1.25;
+    let currentpdfcale = 1.25;
     let currentRenderTask = null;
     let currentPdfFitWidth = false;
 
@@ -2045,9 +2045,9 @@
     // =========================================================================
     // 9. BIBLIOTECA PDF (21 LIVROS), INDEXEDDB SEGURA E LEITOR PDF.JS
     // =========================================================================
-    const PDF_DB_NAME = 'SoproDiarioPDFs';
+    const PDF_DB_NAME = 'SoproDiariopdf';
     const PDF_DB_VERSION = 1;
-    const PDF_STORE_NAME = 'pdfs';
+    const PDF_STORE_NAME = 'pdf';
     let pdfDbInstance = null;
 
     function openPdfDatabase() {
@@ -2113,7 +2113,7 @@
       });
     }
 
-    async function loadAllPdfsFromIndexedDB() {
+    async function loadAllpdfFromIndexedDB() {
       try {
         const db = await openPdfDatabase();
         const records = await new Promise((resolve, reject) => {
@@ -2122,7 +2122,7 @@
             const store = tx.objectStore(PDF_STORE_NAME);
             const req = store.getAll();
             req.onsuccess = () => resolve(req.result || []);
-            req.onerror = () => reject(req.error || new Error('Erro ao ler PDFs.'));
+            req.onerror = () => reject(req.error || new Error('Erro ao ler pdf.'));
           } catch (err) {
             reject(err);
           }
@@ -2131,24 +2131,24 @@
         records.forEach(rec => {
           if (!rec || !rec.bookId || !rec.data) return;
           const bytes = new Uint8Array(rec.data);
-          if (pdfStore[rec.bookId] && pdfStore[rec.bookId].url) {
-            URL.revokeObjectURL(pdfStore[rec.bookId].url);
+          if (pdftore[rec.bookId] && pdftore[rec.bookId].url) {
+            URL.revokeObjectURL(pdftore[rec.bookId].url);
           }
           const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-          pdfStore[rec.bookId] = {
+          pdftore[rec.bookId] = {
             data: bytes,
             url: blobUrl,
             fileName: rec.fileName || getBookById(rec.bookId).name,
             size: Number(rec.size) || bytes.byteLength,
             savedInDb: true
           };
-          state.lastAttachedNames[rec.bookId] = pdfStore[rec.bookId].fileName;
+          state.lastAttachedNames[rec.bookId] = pdftore[rec.bookId].fileName;
           changed = true;
         });
         if (changed) saveState();
         renderLibrary();
       } catch (err) {
-        updatePdfStorageBadge();
+        updatepdftorageBadge();
       }
     }
 
@@ -2159,10 +2159,10 @@
       return mb < 1 ? `${(b / 1024).toFixed(0)} KB` : `${mb.toFixed(1)} MB`;
     }
 
-    function updatePdfStorageBadge() {
+    function updatepdftorageBadge() {
       const badge = document.getElementById('pdf-storage-badge');
       if (!badge) return;
-      const savedEntries = Object.values(pdfStore).filter(e => e && e.savedInDb);
+      const savedEntries = Object.values(pdftore).filter(e => e && e.savedInDb);
       const totalBytes = savedEntries.reduce((acc, e) => acc + (Number(e.size) || (e.data ? e.data.byteLength : 0)), 0);
       badge.textContent = `${savedEntries.length} / ${BOOKS.length} livros guardados • ${formatBytesMB(totalBytes)}`;
       badge.className = savedEntries.length > 0
@@ -2189,10 +2189,10 @@
       const grid = document.getElementById('pdf-library-grid');
       if (!grid) return;
       updatePdfEngineBadge();
-      updatePdfStorageBadge();
+      updatepdftorageBadge();
 
       grid.innerHTML = BOOKS.map(book => {
-        const attached = pdfStore[book.id];
+        const attached = pdftore[book.id];
         const hasRemote = Boolean(book.url);
         const targetPage = getBookDefaultPage(book.id);
         const isSaved = Boolean(attached && attached.savedInDb);
@@ -2239,7 +2239,7 @@
       try {
         const buffer = await file.arrayBuffer();
         const bytes = new Uint8Array(buffer);
-        if (pdfStore[bookId] && pdfStore[bookId].url) URL.revokeObjectURL(pdfStore[bookId].url);
+        if (pdftore[bookId] && pdftore[bookId].url) URL.revokeObjectURL(pdftore[bookId].url);
         const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
 
         let savedInDb = false;
@@ -2250,7 +2250,7 @@
           showToast('Guardado apenas nesta sessão', 'Não foi possível gravar na IndexedDB.', '⚠️');
         }
 
-        pdfStore[bookId] = { data: bytes, url: blobUrl, fileName: file.name, size: buffer.byteLength, savedInDb };
+        pdftore[bookId] = { data: bytes, url: blobUrl, fileName: file.name, size: buffer.byteLength, savedInDb };
         state.lastAttachedNames[bookId] = file.name;
         saveState();
         showToast(savedInDb ? 'PDF guardado permanentemente' : 'PDF anexado!', getBookById(bookId).short, savedInDb ? '💾' : '📄');
@@ -2269,8 +2269,8 @@
 
     async function removeAttachedPdf(bookId) {
       const book = getBookById(bookId);
-      if (pdfStore[bookId] && pdfStore[bookId].url) URL.revokeObjectURL(pdfStore[bookId].url);
-      delete pdfStore[bookId];
+      if (pdftore[bookId] && pdftore[bookId].url) URL.revokeObjectURL(pdftore[bookId].url);
+      delete pdftore[bookId];
       if (state.lastAttachedNames && state.lastAttachedNames[bookId]) {
         delete state.lastAttachedNames[bookId];
         saveState();
@@ -2291,10 +2291,10 @@
     }
 
     async function openPdfAtPage(bookId, page, title) {
-      let attached = pdfStore[bookId];
+      let attached = pdftore[bookId];
       const book = getBookById(bookId);
 
-      // Tenta carregar diretamente do repositório GitHub Pages (./pdfs/...)
+      // Tenta carregar diretamente do repositório GitHub Pages (./pdf/...)
       if (!attached && book.url) {
         try {
           const resp = await fetch(encodeURI(book.url));
@@ -2303,7 +2303,7 @@
             const bytes = new Uint8Array(buffer);
             const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
             attached = { data: bytes, url: blobUrl, fileName: book.name, size: buffer.byteLength, savedInDb: false };
-            pdfStore[bookId] = attached;
+            pdftore[bookId] = attached;
           }
         } catch (_) {}
       }
@@ -2367,11 +2367,11 @@
         const container = document.getElementById('pdf-canvas-container');
         if (currentPdfFitWidth && container.clientWidth > 40) {
           const base = pdfPage.getViewport({ scale: 1 });
-          currentPdfScale = Math.max(0.5, Math.min(2.5, (container.clientWidth - 40) / base.width));
+          currentpdfcale = Math.max(0.5, Math.min(2.5, (container.clientWidth - 40) / base.width));
           currentPdfFitWidth = false;
         }
-        const viewport = pdfPage.getViewport({ scale: currentPdfScale });
-        document.getElementById('pdf-zoom-label').textContent = `${Math.round(currentPdfScale * 100)}%`;
+        const viewport = pdfPage.getViewport({ scale: currentpdfcale });
+        document.getElementById('pdf-zoom-label').textContent = `${Math.round(currentpdfcale * 100)}%`;
 
         const canvas = document.getElementById('pdf-canvas');
         const ctx = canvas.getContext('2d');
@@ -2395,7 +2395,7 @@
     function pdfPrevPage() { if (currentPdfDoc && currentPdfPage > 1) renderPdfPage(currentPdfPage - 1); }
     function pdfNextPage() { if (currentPdfDoc && currentPdfPage < currentPdfDoc.numPages) renderPdfPage(currentPdfPage + 1); }
     function pdfJumpToPage(val) { if (currentPdfDoc) renderPdfPage(val); }
-    function pdfChangeZoom(delta) { currentPdfFitWidth = false; currentPdfScale = Math.max(0.4, Math.min(3.5, Number((currentPdfScale + delta).toFixed(2)))); renderPdfPage(currentPdfPage); }
+    function pdfChangeZoom(delta) { currentPdfFitWidth = false; currentpdfcale = Math.max(0.4, Math.min(3.5, Number((currentpdfcale + delta).toFixed(2)))); renderPdfPage(currentPdfPage); }
     function pdfFitWidth() { currentPdfFitWidth = true; renderPdfPage(currentPdfPage); }
     function closePdfModal() {
       if (currentRenderTask) { try { currentRenderTask.cancel(); } catch (_) {} currentRenderTask = null; }
@@ -2751,9 +2751,9 @@
         try { openAuthModal(Object.keys(reg).length > 0 ? 'login' : 'register', true); } catch (_) {}
       }
 
-      // Carrega PDFs guardados em background sem bloquear a interface
+      // Carrega pdf guardados em background sem bloquear a interface
       setTimeout(() => {
-        loadAllPdfsFromIndexedDB();
+        loadAllpdfFromIndexedDB();
       }, 0);
 
       document.addEventListener('keydown', (e) => {
