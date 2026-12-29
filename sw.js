@@ -3,8 +3,8 @@ const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png'
+  './icon-192_v2.png',
+  './icon-512_v2.png'
 ];
 
 self.addEventListener('install', (event) => {
