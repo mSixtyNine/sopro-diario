@@ -1,3 +1,280 @@
+
+Gemini
+Novo chat
+Biblioteca
+Imagens
+Agendado
+Personalizar
+
+Mais
+Novo notebook
+PWA GitHub PDFs
+Atualização de Web App
+Lista Mestre Trompete
+Organização de Treino de Trompete
+Treino de Trompete
+Sopro Diário App
+Sopro Diário AMSA
+Web App de Trompete
+Criar APK Localmente
+Dinheiro À Ordem
+Criar APK local
+Dinheiro em Casa
+Cria um jogo que corra em navegador, com grafismos tipo studio gibli, SIDE scroller, de Nome A Avent
+Excesso de Velocidade
+Fuga do Artur
+Como Jogar Knitting
+Taxas IMI Municipais
+Citação Natalina de Saúde
+Poema Português Saúde
+Marcha Original Barney
+Administração IV Dexametasona
+Estapedectomia
+Postal Natal Ortopedia
+Voucher Karting Natal
+Definición De Anacoreta
+Fusão e Edição Fotográfica
+Penny vs Ultra Pro
+Campanha de Set a Watch
+Nova Fase Interativa
+PA 8.º Grau Música
+Micro-ondas sem prato
+
+Atividade
+Casal de Cambra, Portugal
+Com base nos seus locais (casa)
+Conversa com o Gemini
+Tenho estes ficheiros para um pwa no github. No subtítulo diz"4 Pilares • 100 Etapas • 12 Livros Harmonizados" Gostava de remover os 12 livros do subtítulo. Em rodapé diz "Sopro Diário • Programa Completo de 4 Pilares, 100 Etapas e 12 Livros (Páginas PDF Verificadas)" Deve ser removido e 12 Livros (Páginas PDF Verificadas). Como posso adicionar os pdf directamente no github para acesso e leitura apartir do pwa?
+
+Já analisei os seus ficheiros (index.html, manifest.webmanifest, sw.js e ícones). Segue o que precisa de alterar no código e como colocar os PDFs diretamente no GitHub para leitura automática a partir do PWA (GitHub Pages).   
+icon-192.png
++ 4
+
+1. Alterações pedidas no index.html
+Subtítulo no cabeçalho: alterar de "4 Pilares • 100 Etapas • 12 Livros Harmonizados" para "4 Pilares • 100 Etapas".
+
+Rodapé: alterar de "Sopro Diário • Programa Completo de 4 Pilares, 100 Etapas e 12 Livros (Páginas PDF Verificadas)" para "Sopro Diário • Programa Completo de 4 Pilares e 100 Etapas".
+
+Relatório de impressão (exportReportPDF): também convém remover a menção aos 12 livros no cabeçalho do PDF exportado.
+
+
+index.html
+2. Como adicionar os PDFs diretamente no GitHub para leitura no PWA
+Hoje o seu index.html guarda os PDFs apenas em memória (pdfStore) quando o utilizador os anexa manualmente, o que se perde ao recarregar a página. Para os servir diretamente no GitHub Pages:   
+index.html
+
+Crie uma pasta pdfs/ na raiz do repositório (mesmo nível do index.html).   
+index.html
+
+Envie os PDFs para pdfs/ usando nomes simples e sem espaços/parênteses (evita problemas de URL e codificação), por exemplo:
+
+pdfs/cichowicz.pdf
+
+pdfs/bailin.pdf
+
+pdfs/schlossberg.pdf
+
+pdfs/vizzutti1.pdf
+
+pdfs/vizzutti2.pdf
+
+pdfs/vizzutti3.pdf
+
+pdfs/arban.pdf
+
+pdfs/bolvin.pdf
+
+pdfs/getchell1.pdf
+
+pdfs/getchell2.pdf
+
+pdfs/concone.pdf
+
+pdfs/ost.pdf
+
+Atenção aos limites do GitHub:
+
+Ficheiros até 100 MB podem ir direto no Git (idealmente abaixo de 25–50 MB para carregar rápido no telemóvel). Se algum livro for maior, use Git LFS ou comprima o PDF antes de subir.
+
+Direitos de autor: certifique-se de que tem autorização para publicar esses PDFs num repositório público (se não tiver, use um repositório privado com autenticação adequada ou mantenha o anexo local).
+
+Atualize o BOOKS e o openPdfAtPage no index.html:
+
+Adicione url: './pdfs/...' a cada livro em BOOKS.   
+index.html
+
+Em openPdfAtPage, se pdfStore[bookId] não existir, tente fazer fetch(book.url) (com encodeURI se mantiver nomes com espaços) para carregar o Uint8Array e abrir no pdfjsLib exatamente na página pretendida.   
+index.html
+
+Importante no sw.js: não coloque todos os PDFs em ASSETS_TO_CACHE para pré-cache no install (se somarem centenas de MB, a instalação do PWA falha ou rebenta a quota do cache). Deixe o fetch cachear sob demanda apenas quando o utilizador abrir um livro — ou exclua /pdfs/ do cache offline se quiser poupar espaço.   
+sw.js
+
+3. Trechos prontos para aplicar
+No index.html — Subtítulo
+HTML
+<p class="text-[11px] sm:text-xs text-slate-400 font-medium">
+  4 Pilares • 100 Etapas
+</p>
+No index.html — Rodapé
+HTML
+<footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+  Sopro Diário • Programa Completo de 4 Pilares e 100 Etapas
+</footer>
+No index.html — Carregar PDF do repositório em openPdfAtPage
+JavaScript
+let attached = pdfStore[bookId];
+const book = getBookById(bookId);
+
+if (!attached && book.url) {
+  try {
+    const resp = await fetch(encodeURI(book.url));
+    if (resp.ok) {
+      const bytes = new Uint8Array(await resp.arrayBuffer());
+      const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      attached = { data: bytes, url: blobUrl, fileName: book.name };
+      pdfStore[bookId] = attached;
+    }
+  } catch (_) {}
+}
+Verificação
+Abra o site publicado no GitHub Pages e faça Ctrl+Shift+R (limpar cache) para confirmar que o subtítulo e o rodapé já não mostram os 12 livros.
+
+Clique num exercício com PDF: na aba Rede (Network) do navegador deve surgir 200 OK para ./pdfs/... e o leitor PDF.js deve abrir diretamente na página configurada.
+
+Usando esta nova versão, gera o index.html atualizado
+
+O seu ficheiro index.html atualizado está pronto:
+
+Ícone de HTML
+index
+ HTML 
+O que foi atualizado a partir da nova versão (21 livros + IndexedDB)
+PWA integrado: adicionadas as meta tags manifest.webmanifest, theme-color, ícones Apple/Android, os botões de instalação (btn-install-pwa e btn-install-pwa-mobile) e o registo automático do sw.js.
+
+Carregamento direto dos PDFs no GitHub: cada um dos 21 livros em BOOKS recebeu a propriedade url apontando para ./pdfs/<id>.pdf (ex.: ./pdfs/vizzutti_bk1.pdf, ./pdfs/cichowicz.pdf, ./pdfs/arban.pdf, ./pdfs/sachse.pdf).
+
+Fallback inteligente em openPdfAtPage: quando o utilizador abre um exercício, a app verifica primeiro se o PDF está na memória/IndexedDB; se não estiver, tenta carregá-lo automaticamente de ./pdfs/... via fetch(). Se não existir no repositório, abre a janela habitual para anexar o ficheiro localmente e guardá-lo na IndexedDB.
+
+Subtítulo e rodapé: na nova versão que enviou, o cabeçalho e o rodapé já estavam limpos (apenas "Sopro Diário"), sem a menção aos 12 livros, pelo que foram mantidos assim.   
+sopro_di_rio_vers_o_corrigida_21_livros_indexeddb (1).html
+
+Uma vez que estão no github necessito do motor pdf.js?
+
+Não é estritamente obrigatório, mas continua a ser muito recomendado (sobretudo no telemóvel).
+
+O facto de os PDFs estarem no GitHub Pages resolve o download/acesso aos ficheiros, não substitui necessariamente o motor de visualização.
+
+Por que é que o PDF.js continua a dar jeito
+No telemóvel (iOS/Android): o <iframe> nativo muitas vezes ignora #page=X, abre o leitor externo do sistema ou mostra só a 1.ª página. O PDF.js renderiza a página exata dentro do modal e mantém a barra de metrónomo/afinador visível.
+
+Controlo de zoom e navegação: permite saltar de página, ajustar à largura e manter o estado dentro da app.
+
+Compatibilidade com o fallback: o código atual já tem fallback para <iframe> caso o PDF.js falhe, pelo que manter o PDF.js dá o melhor dos dois mundos.
+
+Quando é que podes dispensar o PDF.js
+Se usares a app quase só em desktop (Chrome/Edge/Firefox) e não te incomodar abrir em nova aba ou usar o visualizador nativo.
+
+Se quiseres menos dependências externas (e menos risco de falha se o CDN bloquear/demorar — o fallback nativo assume).
+
+Resumo prático
+Mantém o PDF.js se queres experiência consistente no telemóvel e navegação fiável por página.
+
+Remove o PDF.js apenas se quiseres simplificar o index.html e aceitar que o #page=X no mobile pode comportar-se de forma irregular.
+
+Continua a pedir para anexar os pdfs mas eles já estão no github. como faço para obter ligação directa?
+
+O código já tenta ir buscar os PDFs diretamente ao GitHub com fetch(encodeURI(book.url)). Quando falha (por exemplo, erro 404 porque o caminho ou o nome não coincidem), o try/catch ignora o erro em silêncio e abre a janela para anexar o ficheiro localmente.   
+index.html
+
+1. Como obter e testar o link direto no GitHub Pages
+Não uses o link normal do GitHub ([github.com/.../blob/main/](https://github.com/.../blob/main/)...), porque esse abre uma página HTML e não o PDF. O link direto é o do GitHub Pages:
+
+Plaintext
+https://TEU-UTILIZADOR.github.io/TEU-REPOSITORIO/pdfs/NOME-DO-FICHEIRO.pdf
+(Alternativa via Raw, caso não uses GitHub Pages: [https://raw.githubusercontent.com/TEU-UTILIZADOR/TEU-REPOSITORIO/main/pdfs/NOME-DO-FICHEIRO.pdf](https://raw.githubusercontent.com/TEU-UTILIZADOR/TEU-REPOSITORIO/main/pdfs/NOME-DO-FICHEIRO.pdf))
+
+Teste rápido: cola esse endereço diretamente na barra do navegador. Se abrir o PDF, a ligação direta está certa; se der 404, o caminho ou o nome do ficheiro não batem certo.
+
+2. O que o index.html está a procurar exatamente
+O servidor do GitHub Pages distingue maiúsculas, minúsculas e espaços. No código atual, os 21 livros têm de estar dentro de uma pasta chamada exatamente pdfs (ao lado do index.html) com estes nomes exatos:   
+index.html
+
+vizzutti_bk1.pdf
+
+vizzutti_bk2.pdf
+
+vizzutti_bk3.pdf
+
+plog_method.pdf
+
+nathan_ost.pdf
+
+stamp.pdf
+
+rippas.pdf
+
+arban.pdf
+
+clarke.pdf
+
+cichowicz.pdf
+
+bai_lin.pdf
+
+schlossberg.pdf
+
+irons.pdf
+
+brandt.pdf
+
+charlier.pdf
+
+collin.pdf
+
+getchell_bk1.pdf
+
+getchell_bk2.pdf
+
+hering.pdf
+
+concone.pdf
+
+sachse.pdf   
+index.html
+
+3. Como resolver (2 opções)
+Opção A (mais limpa): Renomear os ficheiros no GitHub para os nomes curtos da lista acima e garantir que estão todos dentro da pasta pdfs/.
+
+Opção B: Se os PDFs já têm outros nomes (por exemplo, Arban - Complete Conservatory Method for Trumpet.pdf), ou se estão noutra pasta, altera o campo url: de cada livro no array BOOKS do index.html para corresponder exatamente ao caminho e nome real no GitHub.   
+index.html
+
+(Se quiseres, cola aqui o link do teu repositório GitHub ou o nome exato da pasta/ficheiros e eu digo-te o url exato ou devolvo o index.html já corrigido.)
+
+Altera o html para onde estão os botões anexar ficheiro dos livros já identificados, passar a ser abrir pág. ... referente à página do exercício para que possa abrir directamente os pdfs já no github na página específica
+
+Your HTML file is ready
+
+Ícone de HTML
+index-v2
+ HTML 
+O ficheiro foi atualizado (index-v2.html — basta renomeá-lo para index.html ao subir para o GitHub):
+
+Botão principal na Biblioteca PDF: em vez de Anexar PDF, cada um dos 21 livros já ligados ao GitHub mostra agora Abrir pág. X, abrindo diretamente o PDF na página do exercício correspondente.
+
+Cálculo automático da página (getBookDefaultPage): procura primeiro se o livro tem um exercício na Etapa Atual (respeitando eventuais páginas editadas manualmente com ✎); caso contrário, usa a página do primeiro exercício do plano que utilize esse livro.
+
+Etiqueta de estado: passa a indicar Ligado ao GitHub (ou Carregado (GitHub/sessão) / Anexado (guardado)), mantendo um pequeno ícone 📎 ao lado apenas como fallback caso precises de substituir/anexar um ficheiro local manualmente.
+
+
+
+
+
+
+
+O Gemini é IA e pode cometer erros, inclusive sobre pessoas. A sua privacidade e o GeminiAbre uma nova janela
+
+Processado e analisado em código
+
 <!DOCTYPE html>
 <html lang="pt-PT" class="dark">
 <head>
@@ -1564,6 +1841,21 @@
         : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-amber-300 whitespace-nowrap';
     }
 
+    function getBookDefaultPage(bookId) {
+      // Procura primeiro na Etapa Atual se existir um exercício deste livro
+      const currStage = ALL_STAGES.find(s => s.id === state.currentStageId);
+      if (currStage) {
+        const sub = currStage.subStages.find(s => s.bookId === bookId);
+        if (sub) return getEffectivePage(sub.id, sub.page);
+      }
+      // Caso contrário, procura no primeiro exercício do plano que use este livro
+      for (const st of ALL_STAGES) {
+        const sub = st.subStages.find(s => s.bookId === bookId);
+        if (sub) return getEffectivePage(sub.id, sub.page);
+      }
+      return 1;
+    }
+
     function renderLibrary() {
       const grid = document.getElementById('pdf-library-grid');
       if (!grid) return;
@@ -1572,15 +1864,23 @@
 
       grid.innerHTML = BOOKS.map(book => {
         const attached = pdfStore[book.id];
-        const wasAttachedBefore = !attached && state.lastAttachedNames && state.lastAttachedNames[book.id];
+        const hasRemote = Boolean(book.url);
+        const targetPage = getBookDefaultPage(book.id);
         const isSaved = Boolean(attached && attached.savedInDb);
+        const statusText = attached
+          ? (isSaved ? 'Anexado (guardado)' : 'Carregado (GitHub/sessão)')
+          : (hasRemote ? 'Ligado ao GitHub' : 'Não anexado');
+        const statusClass = attached
+          ? 'bg-emerald-500/20 text-emerald-300'
+          : (hasRemote ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-900 text-slate-400');
+
         return `
-          <div class="rounded-2xl bg-slate-800 border ${attached ? 'border-emerald-500/40' : (wasAttachedBefore ? 'border-amber-500/40' : 'border-slate-700')} p-4 flex flex-col justify-between gap-4">
+          <div class="rounded-2xl bg-slate-800 border ${attached ? 'border-emerald-500/40' : (hasRemote ? 'border-sky-500/30' : 'border-slate-700')} p-4 flex flex-col justify-between gap-4">
             <div>
               <div class="flex items-start justify-between gap-2">
-                <span class="text-2xl">${attached ? '📗' : (wasAttachedBefore ? '📙' : '📘')}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${attached ? 'bg-emerald-500/20 text-emerald-300' : (wasAttachedBefore ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-900 text-slate-400')}">
-                  ${attached ? (isSaved ? 'Anexado (guardado)' : 'Anexado (sessão)') : (wasAttachedBefore ? 'Reanexar' : 'Não anexado')}
+                <span class="text-2xl">${attached ? '📗' : (hasRemote ? '📘' : '📙')}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${statusClass}">
+                  ${statusText}
                 </span>
               </div>
               <h3 class="font-bold text-white mt-2 text-sm">${book.short}</h3>
@@ -1591,12 +1891,14 @@
               ${book.note ? `<p class="text-[11px] text-amber-300/90 mt-1">${book.note}</p>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <label class="flex-1 cursor-pointer text-center px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-300 transition">
-                ${attached ? 'Substituir PDF' : (wasAttachedBefore ? 'Reanexar PDF' : 'Anexar PDF')}
+              <button onclick="openPdfAtPage('${book.id}', ${targetPage}, '${escapeAttr(book.short)}')" class="flex-1 px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-bold transition">
+                Abrir pág. ${targetPage}
+              </button>
+              <label class="cursor-pointer text-center px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-300 transition" title="Substituir ou anexar PDF local manualmente">
+                ${attached ? '↻' : '📎'}
                 <input type="file" accept=".pdf,application/pdf" class="hidden" onchange="handleAttachPdf('${book.id}', this.files[0])" />
               </label>
-              ${attached ? `<button onclick="openPdfAtPage('${book.id}', 1, '${escapeAttr(book.short)}')" class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-bold">Abrir</button>` : ''}
-              ${attached ? `<button onclick="removeAttachedPdf('${book.id}')" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-red-500/20 border border-slate-700 hover:border-red-500/40 text-slate-400 hover:text-red-300 text-xs font-semibold transition" title="Remover PDF guardado">Remover</button>` : ''}
+              ${attached && isSaved ? `<button onclick="removeAttachedPdf('${book.id}')" class="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-red-500/20 border border-slate-700 hover:border-red-500/40 text-slate-400 hover:text-red-300 text-xs font-semibold transition" title="Remover PDF guardado">🗑</button>` : ''}
             </div>
           </div>
         `;
@@ -2163,3 +2465,5 @@
   </script>
 </body>
 </html>
+index-v2.html
+A apresentar index-v2.html.
