@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sopro Diário" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192_v2.png" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Fonte Inter -->
@@ -332,7 +332,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 class="text-2xl font-extrabold text-white">Prémios (100)</h2>
-              <p class="text-sm text-slate-400 mt-1">Um prémio único por cada etapa (Etapa 1 a Etapa 100), desbloqueado automaticamente ao concluir todas as 6 áreas da etapa.</p>
+              <p class="text-sm text-slate-400 mt-1">Um prémio ún por cada etapa (Etapa 1 a Etapa 100), desbloqueado automaticamente ao concluir todas as 6 áreas da etapa.</p>
             </div>
             <div class="bg-slate-900 border border-amber-500/30 rounded-xl px-4 py-2 text-center shrink-0">
               <p class="text-[11px] uppercase tracking-wider text-slate-400">Desbloqueados</p>
@@ -359,7 +359,7 @@
       <section id="view-ferramentas" class="tab-view hidden space-y-6">
         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5">
           <h2 class="text-2xl font-extrabold text-white">Ferramentas de Estudo</h2>
-          <p class="text-sm text-slate-400 mt-1">Metrónomo (40–220 BPM, Web Audio API) e Afinador Cromático com autocorrelação e transposição Si♭ (B♭) / Dó (C).</p>
+          <p class="text-sm text-slate-400 mt-1">Metrónomo (40–220 BPM, Web Audio API) e Afinador Cromát com autocorrelação e transposição Si♭ (B♭) / Dó (C).</p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div id="tools-metronome-slot"></div>
@@ -451,7 +451,7 @@
       </div>
 
       <div id="pdf-fallback-banner" class="hidden px-4 py-1.5 bg-amber-500/15 border-b border-amber-500/30 text-xs text-amber-200">
-        A usar leitor nativo do navegador (fallback automático) porque o PDF.js não está disponível ou não pôde renderizar este ficheiro.
+        A usar leitor nativo do navegador (fallback automát) porque o PDF.js não está disponível ou não pôde renderizar este ficheiro.
       </div>
 
       <div id="pdf-canvas-container" class="flex-1 bg-slate-950 overflow-auto relative flex justify-center items-start p-3 sm:p-5">
@@ -760,11 +760,11 @@
     // 2. AS 5 FASES / GRAUS (20 ETAPAS CADA) E AS 6 ÁREAS DE TREINO
     // =========================================================================
     const PHASES = [
-      { id: 1, title: 'Iniciante / Intermediário', range: 'Etapas 1–20', codePrefix: 'INI-INT', icon: '🥉', color: 'amber' },
-      { id: 2, title: 'Intermediário', range: 'Etapas 21–40', codePrefix: 'INT', icon: '🎺', color: 'sky' },
-      { id: 3, title: 'Intermediário / Avançado', range: 'Etapas 41–60', codePrefix: 'INT-AVA', icon: '⚡', color: 'emerald' },
-      { id: 4, title: 'Avançado', range: 'Etapas 61–80', codePrefix: 'AVA', icon: '🔥', color: 'purple' },
-      { id: 5, title: 'Virtuoso / Profissional', range: 'Etapas 81–100', codePrefix: 'VIR-PRO', icon: '👑', color: 'amber' }
+      { id: 1, title: 'Iniciante / Intermediário', range: 'Etapas 1–20', codePrefix: 'INI-INT', n: '🥉', color: 'amber' },
+      { id: 2, title: 'Intermediário', range: 'Etapas 21–40', codePrefix: 'INT', n: '🎺', color: 'sky' },
+      { id: 3, title: 'Intermediário / Avançado', range: 'Etapas 41–60', codePrefix: 'INT-AVA', n: '⚡', color: 'emerald' },
+      { id: 4, title: 'Avançado', range: 'Etapas 61–80', codePrefix: 'AVA', n: '🔥', color: 'purple' },
+      { id: 5, title: 'Virtuoso / Profissional', range: 'Etapas 81–100', codePrefix: 'VIR-PRO', n: '👑', color: 'amber' }
     ];
 
     const AREA_META = [
@@ -874,12 +874,12 @@
           const rBooks = ['Getchell_Bk2', 'Hering', 'Concone', 'Vizzutti_Bk3'];
           a6Book = rBooks[(i - 1) % 4];
           a6Page = 6 + ((i - 20) % 28);
-          a6Title = `${getBookById(a6Book).short}: Estudo Melódico #${i - 10}`;
+          a6Title = `${getBookById(a6Book).short}: Estudo Melód #${i - 10}`;
         } else if (phaseId === 3) {
           const rBooks = ['Nathan_OST', 'Vizzutti_Bk3', 'Concone', 'Brandt'];
           a6Book = rBooks[(i - 1) % 4];
           a6Page = a6Book === 'Brandt' ? (4 + ((i - 40) % 20)) : (15 + ((i - 40) % 30));
-          a6Title = `${getBookById(a6Book).short}: Estudo Característico (p. ${a6Page})`;
+          a6Title = `${getBookById(a6Book).short}: Estudo Característ (p. ${a6Page})`;
         } else if (phaseId === 4) {
           const rBooks = ['Brandt', 'Vizzutti_Bk3', 'Nathan_OST', 'Charlier'];
           a6Book = rBooks[(i - 1) % 4];
@@ -917,13 +917,13 @@
     // 100 Prémios (exatamente 1 por etapa 1–100)
     const BADGES = ALL_STAGES.map(st => {
       const p = PHASES[st.phaseId - 1];
-      const icons = ['🥉', '🎺', '⚡', '🔥', '👑'];
+      const ns = ['🥉', '🎺', '⚡', '🔥', '👑'];
       return {
         id: `badge_stage_${st.id}`,
         stageId: st.id,
         phaseId: st.phaseId,
         code: st.code,
-        icon: st.id === 100 ? '🏆' : icons[st.phaseId - 1],
+        n: st.id === 100 ? '🏆' : ns[st.phaseId - 1],
         title: `Medalha Etapa ${st.id}`,
         desc: `Concluir todas as 6 áreas da ${st.title}.`,
         phaseTitle: p.title
@@ -957,7 +957,7 @@
           return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
       } catch (_) {}
-      // Fallback determinístico simples caso crypto.subtle não esteja disponível
+      // Fallback determiníst simples caso crypto.subtle não esteja disponível
       let h = 2166136261;
       for (let i = 0; i < text.length; i++) {
         h ^= text.charCodeAt(i);
@@ -1527,12 +1527,12 @@
       document.getElementById('header-progress-pct').textContent = `${pct}%`;
     }
 
-    function showToast(title, subtitle, icon) {
+    function showToast(title, subtitle, n) {
       const container = document.getElementById('toast-container');
       if (!container) return;
       const el = document.createElement('div');
       el.className = 'toast-enter pointer-events-auto bg-slate-800/95 backdrop-blur border border-amber-500/40 rounded-xl p-3 shadow-2xl flex items-start gap-2.5';
-      el.innerHTML = `<span class="text-lg leading-none mt-0.5">${icon || '✨'}</span><div class="min-w-0"><p class="text-xs font-bold text-amber-300 truncate">${title}</p>${subtitle ? `<p class="text-[11px] text-slate-300 mt-0.5">${subtitle}</p>` : ''}</div>`;
+      el.innerHTML = `<span class="text-lg leading-none mt-0.5">${n || '✨'}</span><div class="min-w-0"><p class="text-xs font-bold text-amber-300 truncate">${title}</p>${subtitle ? `<p class="text-[11px] text-slate-300 mt-0.5">${subtitle}</p>` : ''}</div>`;
       container.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0';
@@ -1623,7 +1623,7 @@
         return `
           <div onclick="switchTab('plano'); document.getElementById('phase-filter-select').value='${p.id}'; onFilterChange();" class="cursor-pointer rounded-xl bg-slate-900/80 border border-slate-700 hover:border-amber-500/40 p-3 transition">
             <div class="flex items-center justify-between text-xs mb-1">
-              <span class="font-bold text-white truncate">${p.icon} ${p.range}</span>
+              <span class="font-bold text-white truncate">${p.n} ${p.range}</span>
               <span class="font-bold text-sky-300">${pPct}%</span>
             </div>
             <p class="text-[11px] text-slate-400 truncate mb-2">${p.title}</p>
@@ -1862,7 +1862,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${phase.icon} Fase ${phase.id}: ${phase.title}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${phase.n} Fase ${phase.id}: ${phase.title}</span>
               <span class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-sky-300 border border-slate-700">${stage.code}</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-extrabold text-white">${stage.title}</h2>
@@ -1895,7 +1895,7 @@
         return `
           <div onclick="document.getElementById('phase-filter-select').value='${p.id}'; onFilterChange();" class="cursor-pointer rounded-xl bg-slate-900/80 border border-slate-700 hover:border-amber-500/40 p-3 transition">
             <div class="flex items-center justify-between text-xs mb-1">
-              <span class="font-bold text-white truncate">${p.icon} ${p.range}</span>
+              <span class="font-bold text-white truncate">${p.n} ${p.range}</span>
               <span class="font-bold text-sky-300">${pct}%</span>
             </div>
             <p class="text-[11px] text-slate-400 truncate mb-2">${p.title}</p>
@@ -1981,7 +1981,7 @@
                   <div class="flex flex-wrap items-center gap-2">
                     <h3 class="text-sm sm:text-base font-extrabold text-white truncate">${stage.title}</h3>
                     <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 border border-slate-700">${stage.code}</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-400 border border-slate-700">${phase.icon} Fase ${phase.id}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-slate-400 border border-slate-700">${phase.n} Fase ${phase.id}</span>
                   </div>
                   <p class="text-xs text-slate-400 mt-0.5">${doneCount}/6 áreas concluídas • ${pct}% • ${formatMinutes(sMins)}</p>
                 </div>
@@ -2442,7 +2442,7 @@
         return `
           <div class="rounded-2xl p-4 border transition ${unlocked ? 'bg-gradient-to-br from-slate-800 to-amber-950/30 border-amber-500/50 shadow-lg shadow-amber-500/10' : 'bg-slate-800/50 border-slate-700/70 opacity-65'}">
             <div class="flex items-center gap-3 mb-1.5">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl ${unlocked ? 'bg-amber-500/20 border border-amber-500/40' : 'bg-slate-900 border border-slate-700 grayscale'}">${b.icon}</div>
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl ${unlocked ? 'bg-amber-500/20 border border-amber-500/40' : 'bg-slate-900 border border-slate-700 grayscale'}">${b.n}</div>
               <div class="min-w-0">
                 <h3 class="font-bold text-white text-xs truncate">${b.title}</h3>
                 <span class="text-[10px] font-mono ${unlocked ? 'text-amber-300' : 'text-slate-500'}">${b.code} • ${unlocked ? 'Desbloqueado' : 'Bloqueado'}</span>
